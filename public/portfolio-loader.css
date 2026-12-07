@@ -1,0 +1,108 @@
+@font-face {
+  font-family: Satoshi;
+  src: url('/fonts/Satoshi-Variable.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 300 900;
+  font-display: swap;
+}
+
+.site-loader {
+  --intro-gutter: clamp(24px, 5vw, 80px);
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  color: #242920;
+  font-family: Satoshi, system-ui, sans-serif;
+  pointer-events: none;
+}
+
+.site-loader__backdrop {
+  position: absolute;
+  inset: 0;
+  background: #f4f3eb;
+}
+
+.site-loader[hidden] { display: none; }
+
+.site-loader__reel {
+  position: relative;
+  display: block;
+  width: min(45vw, 720px, 84svh);
+  aspect-ratio: 2.23;
+  border-radius: clamp(3px, .6vw, 7px);
+  overflow: hidden;
+}
+
+.site-loader__reel img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 52%;
+  mix-blend-mode: multiply;
+  opacity: 0;
+  transition: opacity .18s linear;
+}
+
+.site-loader__reel img.is-active { opacity: 1; }
+/* Used once at handoff time to collapse an in-flight dissolve without animating. */
+.site-loader__reel[data-snap] img { transition: none; }
+
+/* Identity and caption sit at the vertical center, left and right of the reel. */
+.site-loader__identity,
+.site-loader__caption {
+  position: absolute;
+  top: 50%;
+  translate: 0 -50%;
+  display: grid;
+  gap: .3rem;
+}
+
+.site-loader__identity { left: var(--intro-gutter); }
+.site-loader__identity strong { font-size: clamp(1.05rem, 1.7vw, 1.45rem); font-weight: 710; letter-spacing: -.045em; line-height: 1.08; }
+.site-loader__identity span, .site-loader__caption { color: #555b4d; font-size: .8rem; }
+.site-loader__caption { right: var(--intro-gutter); text-align: right; }
+
+.site-loader[data-state='buffering'] :is(.site-loader__reel, .site-loader__caption) { visibility: hidden; }
+
+.site-loader[data-state='leaving'] .site-loader__backdrop { animation: intro-fade .42s ease-out both; }
+.site-loader[data-state='leaving'] :is(.site-loader__identity, .site-loader__caption) { animation: intro-fade .27s ease-out both; }
+.site-loader[data-state='leaving'] .site-loader__reel { animation: intro-fade .3s ease-out .08s both; }
+.site-loader[data-state='leaving'][data-morph] .site-loader__reel { animation: none; }
+.site-loader[data-morph] .site-loader__reel img { mix-blend-mode: normal; }
+
+@keyframes intro-fade {
+  to { opacity: 0; }
+}
+
+@media (max-width: 768px) {
+  .site-loader { --intro-gutter: 16px; }
+  .site-loader__reel { width: min(36vw, 80svh); }
+  .site-loader__identity strong { font-size: .8rem; }
+  .site-loader__identity span, .site-loader__caption { font-size: .72rem; }
+}
+
+/* Match the hero inset ratio so the morph keeps the exact same crop. */
+@media (max-width: 640px) {
+  /* Side labels cannot fit beside the reel on phones; stack a centered lockup. */
+  .site-loader { align-content: center; justify-items: center; row-gap: clamp(10px, 3vw, 16px); }
+  .site-loader__identity { grid-row: 1; }
+  .site-loader__reel { grid-row: 2; aspect-ratio: 1.89; }
+  .site-loader__caption { grid-row: 3; }
+  .site-loader__identity,
+  .site-loader__caption { position: relative; top: auto; translate: none; text-align: center; justify-items: center; }
+  .site-loader__identity strong { font-size: 1rem; }
+  .site-loader__identity span, .site-loader__caption { font-size: .76rem; }
+}
+
+@media (max-height: 460px) {
+  .site-loader__reel { width: min(48vw, 66svh); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-loader { display: none; }
+}

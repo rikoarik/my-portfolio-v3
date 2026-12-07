@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f4f3eb" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/portfolio-loader.css" />
+    <!--route-metadata-->
+    <title>Arik Riko Prasetya — Software Engineer &amp; Product Builder</title>
+  </head>
+  <body>
+    <div class="site-loader" id="site-loader" hidden aria-hidden="true">
+      <div class="site-loader__backdrop"></div>
+      <div class="site-loader__reel">
+        <img src="/images/profile/marble-and-sapling.webp" width="720" height="406" class="is-active" fetchpriority="high" alt="" />
+        <img src="/images/profile/mountain-in-mist.webp" width="720" height="329" alt="" />
+        <img src="/images/profile/amber-knight.webp" width="720" height="328" alt="" />
+        <img src="/images/profile/glass-flame.webp" width="576" height="258" alt="" />
+        <img src="/images/profile/stone-maze.webp" width="576" height="259" alt="" />
+        <img src="/images/profile/breaking-wave.webp" width="576" height="258" alt="" />
+      </div>
+      <div class="site-loader__identity">
+        <strong>Arik Riko Prasetya</strong>
+        <span>Software Engineer &amp; Product Builder</span>
+      </div>
+      <span class="site-loader__caption">Concept visualizations</span>
+    </div>
+    <script>
+      (() => {
+        const loader = document.getElementById('site-loader');
+        const reel = loader?.querySelector('.site-loader__reel');
+        const images = reel ? [...reel.querySelectorAll('img')] : [];
+        const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+        if (!loader || !images.length || location.pathname.startsWith('/admin') || location.hash || reduced.matches) {
+          loader?.remove();
+          return;
+        }
+
+        // The intro replays on every full page load; no session gating.
+        const lifecycle = new AbortController();
+        const listener = { signal: lifecycle.signal };
+        const MIN_DISPLAY = 2200;
+        const MAX_DISPLAY = 3000;
+        const MORPH_DURATION = 520;
+        let pageReady = false;
+        let shownAt = 0;
+        let active = 0;
+        let live = images;
+        let exitTimer, leaveTimer, fallbackTimer, rotateTimer;
+
+        function remove() {
+          if (lifecycle.signal.aborted) return;
+          lifecycle.abort();
+          clearTimeout(exitTimer);
+          clearTimeout(leaveTimer);
+          clearTimeout(fallbackTimer);
+          clearInterval(rotateTimer);
+          loader.remove();
+        }
+
+        function leave() {
+          if (loader.dataset.state !== 'visible') return;
+          document.documentElement.classList.add('intro-handoff');
+          loader.dataset.state = 'leaving';
+          clearInterval(rotateTimer);
+          const inset = document.querySelector('.hero-inset');
+          if (!inset) { exitTimer = setTimeout(remove, 450); return; }
+
+          // Keep the card fully opaque for the shot into the headline; the
+          // leaving-state fade only applies when there is no inset to land on.
+          loader.dataset.morph = '';
+
+          // Finish any in-flight image dissolve instantly. Without this the
+          // card can carry a double exposure for the whole flight.
+          reel.dataset.snap = '';
+          void reel.offsetWidth;
+          delete reel.dataset.snap;
+
+          // Hand the exact frame the reel is showing to the hero reel so it
+          // continues from the same image instead of hard-cutting to frame 1.
+          document.documentElement.dataset.introFrame = live[active].getAttribute('src') || '';
+
+          // The reel already shares the inset's aspect ratio (see the loader
+          // stylesheet), so a uniform scale lands on the exact same crop.
+          reel.style.borderRadius = getComputedStyle(inset).borderTopLeftRadius;
+          const from = reel.getBoundingClientRect();
+          const to = inset.getBoundingClientRect();
+          if (!from.width || !to.width) { exitTimer = setTimeout(remove, 450); return; }
+          reel.style.transformOrigin = '0 0';
+          const flight = reel.animate([
+            { transform: 'none' },
+            { transform: 'translate(' + (to.left - from.left) + 'px, ' + (to.top - from.top) + 'px) scale(' + to.width / from.width + ')' },
+          ], { duration: MORPH_DURATION, easing: 'cubic-bezier(.76, 0, .24, 1)', fill: 'forwards' });
+          flight.onfinish = () => remove();
+          exitTimer = setTimeout(remove, MORPH_DURATION + 400);
+        }
+
+        function start() {
+          if (loader.dataset.state === 'visible') return;
+          loader.dataset.state = 'visible';
+          shownAt = performance.now();
+          rotateTimer = setInterval(() => {
+            live[active].classList.remove('is-active');
+            active = (active + 1) % live.length;
+            live[active].classList.add('is-active');
+          }, 520);
+          leaveTimer = pageReady
+            ? setTimeout(leave, Math.max(0, MIN_DISPLAY - (performance.now() - shownAt)))
+            : setTimeout(leave, MAX_DISPLAY);
+        }
+
+        loader.addEventListener('portfolio:ready', () => {
+          pageReady = true;
+          if (loader.dataset.state !== 'visible') return;
+          const elapsed = performance.now() - shownAt;
+          if (elapsed >= MIN_DISPLAY) leave();
+          else { clearTimeout(leaveTimer); leaveTimer = setTimeout(leave, MIN_DISPLAY - elapsed); }
+        }, { ...listener, once: true });
+        reduced.addEventListener('change', event => { if (event.matches) remove(); }, listener);
+        document.addEventListener('pointerdown', remove, { ...listener, capture: true });
+        document.addEventListener('keydown', remove, { ...listener, capture: true });
+        document.addEventListener('wheel', remove, { ...listener, capture: true, passive: true });
+
+        loader.dataset.state = 'buffering';
+        loader.hidden = false;
+        fallbackTimer = setTimeout(start, 900);
+        void Promise.allSettled(images.map(image => image.decode())).then(results => {
+          const ready = images.filter((_, index) => results[index].status === 'fulfilled');
+          if (!ready.length) { remove(); return; }
+          if (ready[0] !== images[0]) {
+            images.forEach(image => image.classList.remove('is-active'));
+            if (loader.dataset.state === 'visible') {
+              // The fallback clock is already running; just swap the reel source.
+              active = active % ready.length;
+              ready[active].classList.add('is-active');
+              live = ready;
+              return;
+            }
+            ready[0].classList.add('is-active');
+          }
+          live = ready;
+          clearTimeout(fallbackTimer);
+          start();
+        });
+      })();
+    </script>
+    <div id="root"><!--app-html--></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

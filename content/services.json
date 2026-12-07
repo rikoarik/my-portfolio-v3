@@ -1,0 +1,168 @@
+{
+  "services": [
+    {
+      "slug": "mobile",
+      "title": "Mobile apps",
+      "summary": "Android, Flutter, and React Native products that hold up in production.",
+      "detail": "I build and maintain mobile products end to end: screens and navigation, offline and loading states, API integration, and the release work that keeps them shipping. Most of that experience sits in fintech and operational apps used every day.",
+      "includes": [
+        "Kotlin & Android SDK",
+        "Flutter & Dart",
+        "React Native & Expo",
+        "MVVM, Clean Architecture, BLoC"
+      ],
+      "proof": [
+        {
+          "slug": "member-app-ecosystem",
+          "label": "Member App Ecosystem"
+        },
+        {
+          "slug": "puas-hub",
+          "label": "PUAS Hub"
+        },
+        {
+          "slug": "digiluh",
+          "label": "DIGILUH"
+        }
+      ],
+      "media": {
+        "src": "/images/projects/member-app-ecosystem/editorial-mockup-v2.webp",
+        "alt": "Editorial mockup of MyBrawijaya, Sangu Lirboyo, and another member app"
+      }
+    },
+    {
+      "slug": "fintech",
+      "title": "Fintech & payment flows",
+      "summary": "Member apps, merchant payments, and bill payment journeys that have to be correct.",
+      "detail": "Payment and member flows leave little room for ambiguity. I have worked across multi-tenant member apps, merchant Android payments with terminal and QR flows, and prepaid bill payment products, including the edge cases around state, confirmation, and failure.",
+      "includes": [
+        "Multi-tenant member apps",
+        "Merchant & QR payments",
+        "Bill and prepaid services",
+        "Transaction state & failure handling"
+      ],
+      "proof": [
+        {
+          "slug": "merchant-solusinegeri",
+          "label": "Merchant SolusiNegeri"
+        },
+        {
+          "slug": "member-app-ecosystem",
+          "label": "Member App Ecosystem"
+        },
+        {
+          "slug": "puas-hub",
+          "label": "PUAS Hub"
+        }
+      ],
+      "media": {
+        "src": "/images/projects/merchant-solusinegeri/editorial-mockup-v2.webp",
+        "alt": "Editorial mockup of ClosePay merchant payment and top-up screens"
+      }
+    },
+    {
+      "slug": "backend",
+      "title": "Backend & APIs",
+      "summary": "APIs and data layers that mobile products can actually rely on.",
+      "detail": "I work on the server side of the products I build: REST contracts, authentication, multi-tenant data, and the boring reliability that keeps a mobile app usable. Laravel and MySQL are the usual starting point, with Node.js and TypeScript when the product calls for it.",
+      "includes": [
+        "Laravel & PHP",
+        "REST & OpenAPI",
+        "MySQL, PostgreSQL, Supabase",
+        "Auth and multi-tenant data"
+      ],
+      "proof": [
+        {
+          "slug": "dexotic-lms",
+          "label": "Dexotic LMS"
+        },
+        {
+          "slug": "member-app-ecosystem",
+          "label": "Member App Ecosystem"
+        },
+        {
+          "slug": "merchant-solusinegeri",
+          "label": "Merchant SolusiNegeri"
+        }
+      ],
+      "media": {
+        "src": "/images/projects/dexotic-lms/dashboard.webp",
+        "alt": "Dexotic LMS learner dashboard with course progress and synthetic demo data"
+      }
+    },
+    {
+      "slug": "business-software",
+      "title": "Business software",
+      "summary": "Attendance, point of sale, inventory, and the workflows around them.",
+      "detail": "Through Dexotic Factory I build software for the routines people repeat every day. That means check-in and workforce flows, a retail counter with inventory and customer ordering, and the internal tools that connect them without adding busywork.",
+      "includes": [
+        "Attendance & workforce",
+        "Point of sale & inventory",
+        "CRM and customer ordering",
+        "Internal tools & automation"
+      ],
+      "proof": [
+        {
+          "slug": "dexotic-attendance",
+          "label": "Dexotic HR"
+        },
+        {
+          "slug": "ritel-pos",
+          "label": "Ritel POS"
+        }
+      ],
+      "media": {
+        "src": "/images/projects/ritel-pos/editorial-mockup-v2.webp",
+        "alt": "Editorial mockup of the Ritel POS catalog and mobile shopping chat"
+      }
+    },
+    {
+      "slug": "interfaces",
+      "title": "Interfaces & web",
+      "summary": "Web products and interface systems built with the same care as the app.",
+      "detail": "I design and build interfaces with React, Next.js, and Tailwind, from marketing pages to operational dashboards. The work covers responsive layout, accessible states, and motion that supports the task instead of decorating it.",
+      "includes": [
+        "React & Next.js",
+        "Tailwind & design tokens",
+        "Responsive, accessible states",
+        "Motion and interaction"
+      ],
+      "proof": [
+        {
+          "slug": "rilis-by-dexotic",
+          "label": "Rilis by Dexotic"
+        },
+        {
+          "slug": "ritel-pos",
+          "label": "Ritel POS"
+        },
+        {
+          "slug": "dexotic-attendance",
+          "label": "Dexotic HR"
+        }
+      ],
+      "media": {
+        "src": "/images/projects/rilis-by-dexotic/editorial-mockup-v2.webp",
+        "alt": "Editorial mockup of the Rilis by Dexotic release intake and landing page"
+      }
+    }
+  ],
+  "processSteps": [
+    {
+      "title": "Scope",
+      "detail": "Start from the workflow, the people using it, and what has to be true when it ships."
+    },
+    {
+      "title": "Build",
+      "detail": "Small slices, working screens early, and decisions written down as the product takes shape."
+    },
+    {
+      "title": "Prove",
+      "detail": "Real devices, real data, and the failure cases that only show up once people use it."
+    },
+    {
+      "title": "Maintain",
+      "detail": "Handover, release, and the follow-through that keeps the product healthy after launch."
+    }
+  ]
+}

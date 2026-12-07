@@ -1,0 +1,320 @@
+[
+  {
+    "src": "/images/profile/glass-flame.webp",
+    "width": 576,
+    "height": 258,
+    "bytes": 8396,
+    "alt": "Small flame inside a clear glass cube",
+    "isConcept": true,
+    "provenance": "ImageGen editorial image created for the homepage"
+  },
+  {
+    "src": "/images/profile/stone-maze.webp",
+    "width": 576,
+    "height": 259,
+    "bytes": 32028,
+    "alt": "Aerial view of a stone labyrinth cast in long shadows",
+    "isConcept": true,
+    "provenance": "ImageGen editorial image created for the homepage"
+  },
+  {
+    "src": "/images/profile/monumental-arch.webp",
+    "width": 576,
+    "height": 258,
+    "bytes": 18764,
+    "alt": "A distant figure under a monumental concrete arch",
+    "isConcept": true,
+    "provenance": "ImageGen editorial image created for the homepage"
+  },
+  {
+    "src": "/images/profile/breaking-wave.webp",
+    "width": 576,
+    "height": 258,
+    "bytes": 21768,
+    "alt": "A dark green wave breaking into white foam",
+    "isConcept": true,
+    "provenance": "ImageGen editorial image created for the homepage"
+  },
+  {
+    "src": "/images/profile/cracked-hourglass.webp",
+    "width": 576,
+    "height": 258,
+    "bytes": 11368,
+    "alt": "A cracked hourglass with sand scattered on stone",
+    "isConcept": true,
+    "provenance": "ImageGen editorial image created for the homepage"
+  },
+  {
+    "src": "/images/profile/rough-diamond.webp",
+    "width": 576,
+    "height": 258,
+    "bytes": 18878,
+    "alt": "An uncut diamond emerging from dark rock",
+    "isConcept": true,
+    "provenance": "ImageGen editorial image created for the homepage"
+  },
+  {
+    "src": "/images/profile/marble-and-sapling.webp",
+    "width": 720,
+    "height": 406,
+    "bytes": 41572,
+    "alt": "Editorial illustration of an unfinished marble bust beside a sapling growing through cracked concrete",
+    "isConcept": true,
+    "provenance": "ImageGen editorial still life created for the homepage"
+  },
+  {
+    "src": "/images/profile/mountain-in-mist.webp",
+    "width": 720,
+    "height": 329,
+    "bytes": 13306,
+    "alt": "Editorial illustration of a steep mountain peak above layers of dawn fog",
+    "isConcept": true,
+    "provenance": "ImageGen editorial image created for the homepage"
+  },
+  {
+    "src": "/images/profile/amber-knight.webp",
+    "width": 720,
+    "height": 328,
+    "bytes": 35738,
+    "alt": "Editorial illustration of a translucent amber knight among dark pieces on a stone chessboard",
+    "isConcept": true,
+    "provenance": "ImageGen editorial still life created for the homepage"
+  },
+  {
+    "src": "/images/profile/workspace.webp",
+    "width": 400,
+    "height": 500,
+    "bytes": 18440,
+    "alt": "Illustrative workspace with a laptop and notebook in warm daylight",
+    "isConcept": true,
+    "provenance": "ImageGen editorial concept, contact sheet quadrant 1"
+  },
+  {
+    "src": "/images/projects/member-app-ecosystem/cover.webp",
+    "width": 768,
+    "height": 480,
+    "bytes": 32462,
+    "alt": "Three phones with illustrative member-fintech interfaces on an olive surface",
+    "isConcept": true,
+    "provenance": "ImageGen editorial concept, contact sheet quadrant 2",
+    "responsive": {
+      "src": "/images/projects/member-app-ecosystem/cover-480.webp",
+      "width": 480,
+      "bytes": 13802
+    }
+  },
+  {
+    "src": "/images/projects/member-app-ecosystem/device.webp",
+    "width": 240,
+    "height": 384,
+    "bytes": 9708,
+    "alt": "Cropped detail of an illustrative member-fintech app",
+    "isConcept": true,
+    "provenance": "ImageGen editorial concept, crop of the Member App Ecosystem cover"
+  },
+  {
+    "src": "/images/projects/merchant-solusinegeri/cover.webp",
+    "width": 768,
+    "height": 480,
+    "bytes": 44238,
+    "alt": "Phone and a generic payment terminal on a light stone counter",
+    "isConcept": true,
+    "provenance": "ImageGen editorial concept, contact sheet quadrant 3",
+    "responsive": {
+      "src": "/images/projects/merchant-solusinegeri/cover-480.webp",
+      "width": 480,
+      "bytes": 18454
+    }
+  },
+  {
+    "src": "/images/projects/dexotic-attendance/cover.webp",
+    "width": 768,
+    "height": 480,
+    "bytes": 26094,
+    "alt": "Laptop and phone with an illustrative workforce dashboard and check-in screen",
+    "isConcept": true,
+    "provenance": "ImageGen editorial concept, contact sheet quadrant 4",
+    "responsive": {
+      "src": "/images/projects/dexotic-attendance/cover-480.webp",
+      "width": 480,
+      "bytes": 12194
+    }
+  },
+  {
+    "src": "/images/projects/ritel-pos/cover.webp",
+    "width": 768,
+    "height": 480,
+    "bytes": 53142,
+    "alt": "Retail countertop with illustrative point-of-sale and ordering screens",
+    "isConcept": true,
+    "provenance": "ImageGen editorial concept, contact sheet quadrant 1",
+    "responsive": {
+      "src": "/images/projects/ritel-pos/cover-480.webp",
+      "width": 480,
+      "bytes": 24522
+    }
+  },
+  {
+    "src": "/images/projects/puas-hub/cover.webp",
+    "width": 768,
+    "height": 480,
+    "bytes": 64272,
+    "alt": "A phone with an illustrative grid of bill and prepaid services",
+    "isConcept": true,
+    "provenance": "ImageGen editorial concept, contact sheet quadrant 2",
+    "responsive": {
+      "src": "/images/projects/puas-hub/cover-480.webp",
+      "width": 480,
+      "bytes": 21590
+    }
+  },
+  {
+    "src": "/images/projects/digiluh/cover.webp",
+    "width": 768,
+    "height": 480,
+    "bytes": 32858,
+    "alt": "Rugged phone with an illustrative check-in and activity list",
+    "isConcept": true,
+    "provenance": "ImageGen editorial concept, contact sheet quadrant 3",
+    "responsive": {
+      "src": "/images/projects/digiluh/cover-480.webp",
+      "width": 480,
+      "bytes": 14426
+    }
+  },
+  {
+    "src": "/images/projects/emahawangsa/cover.webp",
+    "width": 768,
+    "height": 480,
+    "bytes": 53532,
+    "alt": "Phone with an illustrative map and attendance confirmation",
+    "isConcept": true,
+    "provenance": "ImageGen editorial concept, contact sheet quadrant 4",
+    "responsive": {
+      "src": "/images/projects/emahawangsa/cover-480.webp",
+      "width": 480,
+      "bytes": 18816
+    }
+  },
+  {
+    "src": "/images/profile/devices.webp",
+    "width": 768,
+    "height": 432,
+    "bytes": 23940,
+    "alt": "Illustrative desk with a laptop and phone",
+    "isConcept": true,
+    "provenance": "ImageGen editorial concept, contact sheet quadrant 1",
+    "responsive": {
+      "src": "/images/profile/devices-480.webp",
+      "width": 480,
+      "bytes": 9654
+    }
+  },
+  {
+    "src": "/images/projects/finance-management-ai/cover.webp",
+    "width": 768,
+    "height": 480,
+    "bytes": 48688,
+    "alt": "Illustrative personal finance interface on a phone",
+    "isConcept": true,
+    "provenance": "ImageGen editorial concept, contact sheet quadrant 2",
+    "responsive": {
+      "src": "/images/projects/finance-management-ai/cover-480.webp",
+      "width": 480,
+      "bytes": 16460
+    }
+  },
+  {
+    "src": "/images/projects/explore-bojonegoro/cover.webp",
+    "width": 768,
+    "height": 480,
+    "bytes": 69810,
+    "alt": "Phone displaying an illustrative contour map",
+    "isConcept": true,
+    "provenance": "ImageGen editorial concept, contact sheet quadrant 3",
+    "responsive": {
+      "src": "/images/projects/explore-bojonegoro/cover-480.webp",
+      "width": 480,
+      "bytes": 29118
+    }
+  },
+  {
+    "src": "/images/dexotic/workspace.webp",
+    "width": 768,
+    "height": 432,
+    "bytes": 31278,
+    "alt": "Illustrative software planning desk with an open laptop and notes",
+    "isConcept": true,
+    "provenance": "ImageGen editorial concept, contact sheet quadrant 4",
+    "responsive": {
+      "src": "/images/dexotic/workspace-480.webp",
+      "width": 480,
+      "bytes": 12550
+    }
+  },
+  {
+    "src": "/images/projects/member-app-ecosystem/detail.webp",
+    "width": 768,
+    "height": 480,
+    "bytes": 46590,
+    "alt": "Close-up of an illustrative member-fintech activity screen",
+    "isConcept": true,
+    "provenance": "ImageGen editorial concept, contact sheet quadrant 1",
+    "responsive": {
+      "src": "/images/projects/member-app-ecosystem/detail-480.webp",
+      "width": 480,
+      "bytes": 18702
+    }
+  },
+  {
+    "src": "/images/projects/merchant-solusinegeri/detail.webp",
+    "width": 768,
+    "height": 480,
+    "bytes": 37622,
+    "alt": "Close-up of a generic payment terminal",
+    "isConcept": true,
+    "provenance": "ImageGen editorial concept, contact sheet quadrant 2",
+    "responsive": {
+      "src": "/images/projects/merchant-solusinegeri/detail-480.webp",
+      "width": 480,
+      "bytes": 15982
+    }
+  },
+  {
+    "src": "/images/projects/dexotic-attendance/detail.webp",
+    "width": 768,
+    "height": 480,
+    "bytes": 36488,
+    "alt": "Close-up of an illustrative mobile check-in screen",
+    "isConcept": true,
+    "provenance": "ImageGen editorial concept, contact sheet quadrant 3",
+    "responsive": {
+      "src": "/images/projects/dexotic-attendance/detail-480.webp",
+      "width": 480,
+      "bytes": 16218
+    }
+  },
+  {
+    "src": "/images/projects/ritel-pos/detail.webp",
+    "width": 768,
+    "height": 480,
+    "bytes": 46050,
+    "alt": "Close-up of an illustrative point-of-sale interface",
+    "isConcept": true,
+    "provenance": "ImageGen editorial concept, contact sheet quadrant 4",
+    "responsive": {
+      "src": "/images/projects/ritel-pos/detail-480.webp",
+      "width": 480,
+      "bytes": 21712
+    }
+  },
+  {
+    "src": "/images/meta/og-cover.webp",
+    "width": 1200,
+    "height": 630,
+    "bytes": 10840,
+    "alt": "Arik Riko Prasetya, Software Engineer and Product Builder",
+    "isConcept": false,
+    "provenance": "Typeset in Satoshi for this portfolio"
+  }
+]

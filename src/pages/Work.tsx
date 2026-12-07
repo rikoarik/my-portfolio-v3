@@ -1,0 +1,42 @@
+import { useSearchParams } from 'react-router';
+import ProjectIndex from '../components/ProjectIndex';
+import { PageIntro } from '../components/UI';
+import { categoryNames, projects } from '../content/projects';
+
+const filters = { all: 'All work', ...categoryNames };
+
+export default function Work() {
+  const [parameters, setParameters] = useSearchParams();
+  const active = parameters.get('category') ?? 'all';
+  const items = active === 'all' ? projects : projects.filter(project => project.category === active);
+
+  function filter(category: string) {
+    if (category === active) return;
+    setParameters(previous => {
+      const next = new URLSearchParams(previous);
+      if (category === 'all') next.delete('category');
+      else next.set('category', category);
+      return next;
+    });
+  }
+
+  return <div className="shell inner-page">
+    <PageIntro description="Mobile products, business software I’m building, and experiments that help me explore new ideas.">Work</PageIntro>
+    <div className="archive-toolbar">
+      <div className="filter-bar" aria-label="Filter projects" role="group">
+        {Object.entries(filters).map(([key, label]) => <button key={key} type="button" aria-pressed={key === active} onClick={() => filter(key)}>{label}</button>)}
+      </div>
+      <p role="status" className="sr-only">{items.length} {items.length === 1 ? 'project' : 'projects'}</p>
+    </div>
+    {items.length > 0
+      ? <div className="archive-showcase"><ProjectIndex items={items} /></div>
+      : <div className="empty-state">
+          <h2 className="display">No projects in this category.</h2>
+          <button className="action action--outline" onClick={(event) => {
+            const allButton = event.currentTarget.closest('main')?.querySelector<HTMLButtonElement>('.filter-bar button');
+            allButton?.focus();
+            filter('all');
+          }}>Clear filter</button>
+        </div>}
+  </div>;
+}

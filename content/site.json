@@ -1,0 +1,39 @@
+{
+  "pages": [
+    {
+      "path": "/",
+      "title": "Arik Riko Prasetya — Software Engineer & Product Builder",
+      "description": "Portfolio of Arik Riko Prasetya, a software engineer and product builder working across mobile engineering, fintech, and business software."
+    },
+    {
+      "path": "/work",
+      "title": "Work",
+      "description": "Explore Arik’s professional mobile work, business products, and experiments."
+    },
+    {
+      "path": "/services",
+      "title": "Services",
+      "description": "Mobile apps, fintech and payment flows, backend APIs, business software, and web interfaces built by Arik Riko Prasetya."
+    },
+    {
+      "path": "/about",
+      "title": "About",
+      "description": "Meet Arik Riko Prasetya, a mobile software engineer working on fintech, Android apps, and operations software at Dexotic Factory."
+    },
+    {
+      "path": "/interest",
+      "title": "My Interest",
+      "description": "A personal archive of photography: weather, roads, and ordinary places, kept outside client work."
+    },
+    {
+      "path": "/dexotic",
+      "title": "Dexotic Factory",
+      "description": "Learn about the business software Arik is building through Dexotic Factory."
+    },
+    {
+      "path": "/contact",
+      "title": "Contact",
+      "description": "Find Arik’s professional email, GitHub, and Dexotic Factory links."
+    }
+  ]
+}

@@ -1,0 +1,90 @@
+{
+  "profile": {
+    "name": "Arik Riko Prasetya",
+    "role": "Software Engineer & Product Builder",
+    "location": "Based in Indonesia",
+    "email": "rikoarik04@gmail.com",
+    "github": "https://github.com/rikoarik",
+    "dexotic": "https://dexotic.digital/",
+    "portfolio": "https://arkdev.my.id/",
+    "intro": "My work spans mobile engineering, fintech, and business software. I’m also building products at Dexotic Factory and exploring how AI can improve the way we work.",
+    "about": "I develop and maintain mobile fintech apps at PT Teknologi Kartu Indonesia. Through Dexotic Factory, I’m building software for attendance, workforce operations, and retail."
+  },
+  "education": {
+    "degree": "Bachelor of Information Systems",
+    "school": "Universitas Trunojoyo Madura",
+    "gpa": "3.48",
+    "scale": "4.00",
+    "thesis": "For my 2024 thesis, I developed Explore Bojonegoro, an Android app for finding local tourist destinations. The Kotlin app uses Mapbox for interactive maps and shows destination details and local weather. I used Rapid Application Development and kept the Android app and its admin interface in separate repositories."
+  },
+  "background": "I studied Information Systems at Universitas Trunojoyo Madura, where I worked on mobile and web projects and learned to model the data those apps depend on. My professional work has since taken me from Android attendance check-ins to fintech apps for multiple member communities.",
+  "experience": [
+    {
+      "organization": "PT Teknologi Kartu Indonesia",
+      "role": "Mobile Developer",
+      "description": "I’ve worked on mobile development and maintenance for multi-tenant fintech products.",
+      "sourceIds": [
+        "S1",
+        "S3"
+      ],
+      "period": "2025 — Present",
+      "current": true
+    },
+    {
+      "organization": "Dexotic Factory",
+      "role": "Business software & automation",
+      "description": "I’m building tools for day-to-day business operations, including attendance and retail workflows.",
+      "sourceIds": [
+        "S3",
+        "O1"
+      ],
+      "current": true
+    },
+    {
+      "organization": "PUAS Hub",
+      "role": "Freelance mobile development",
+      "description": "I worked on a Flutter app for bill payments and prepaid services.",
+      "sourceIds": [
+        "S1",
+        "S5"
+      ],
+      "period": "2026"
+    },
+    {
+      "organization": "Diprojectin",
+      "role": "Freelance full-stack development",
+      "description": "My work included Laravel backend and web development.",
+      "sourceIds": [
+        "S1"
+      ],
+      "period": "2025 — 2026"
+    },
+    {
+      "organization": "PT Mahawangsa",
+      "role": "Freelance Android development",
+      "description": "I worked on an Android attendance app using location and selfie verification.",
+      "sourceIds": [
+        "S1"
+      ],
+      "period": "2024 — 2025"
+    }
+  ],
+  "expertise": [
+    {
+      "name": "Mobile engineering",
+      "detail": "I work with native Android and Kotlin, Flutter and Dart, and React Native with Expo. I use patterns such as MVVM and tools such as BLoC or Zustand to keep UI state and application logic easier to maintain."
+    },
+    {
+      "name": "Payments and API integration",
+      "detail": "My payment work spans QRIS, NFC and EDC integration, and bill payments. I pay attention to what happens after a user confirms a payment, including how the app communicates pending, successful, and failed transactions."
+    },
+    {
+      "name": "Backend and delivery",
+      "detail": "My freelance work has included Laravel and MySQL. I use Swagger and Postman to check REST API behavior, and I’ve worked with GitLab CI/CD, app store releases, and production issue triage."
+    },
+    {
+      "name": "Currently exploring",
+      "detail": "I’m exploring Go, TypeScript, and AI-assisted workflows. In one Flutter experiment, I can describe an expense in a chat message and review the transaction before saving it."
+    }
+  ]
+}

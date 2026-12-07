@@ -1,0 +1,770 @@
+{
+  "projects": [
+    {
+      "slug": "member-app-ecosystem",
+      "title": "Member App Ecosystem",
+      "category": "professional",
+      "status": "Professional work",
+      "discipline": "Mobile fintech",
+      "summary": "Multi-tenant mobile fintech for distinct member communities.",
+      "cover": {
+        "src": "/images/projects/member-app-ecosystem/editorial-mockup-v2.webp",
+        "alt": "Three phones showing MyBrawijaya, Sangu Lirboyo and another branded member app",
+        "width": 1536,
+        "height": 1024,
+        "isConcept": true,
+        "provenance": "Generated editorial mockup based on the earlier portfolio composition",
+        "small": "/images/projects/member-app-ecosystem/editorial-mockup-v2-480.webp",
+        "framing": "contain",
+        "caption": "Generated editorial mockup"
+      },
+      "context": "The Member App Ecosystem serves distinct communities through mobile fintech apps including MyBrawijaya and Sangu Lirboyo.",
+      "role": "I contributed to mobile development and ongoing maintenance across the member apps.",
+      "technicalApproach": "The work took place in a multi-tenant mobile environment supporting multiple member apps.",
+      "evidenceLinks": [
+        {
+          "label": "Original portfolio",
+          "href": "https://arkdev.my.id/"
+        }
+      ],
+      "sourceIds": [
+        "S1"
+      ],
+      "relatedSlugs": [
+        "merchant-solusinegeri",
+        "puas-hub"
+      ],
+      "color": "#343d28",
+      "gallery": [
+        {
+          "src": "/images/projects/member-app-ecosystem/portfolio-cover.webp",
+          "alt": "Portfolio composition of mobile fintech screens across several member app brands",
+          "width": 819,
+          "height": 1024,
+          "isConcept": true,
+          "provenance": "Portfolio composition from rikoarik/my-portfolio-v4",
+          "small": "/images/projects/member-app-ecosystem/portfolio-cover-480.webp",
+          "framing": "contain",
+          "caption": "Portfolio composition"
+        }
+      ]
+    },
+    {
+      "slug": "merchant-solusinegeri",
+      "title": "Merchant SolusiNegeri",
+      "category": "professional",
+      "status": "Professional work",
+      "discipline": "Merchant payments",
+      "summary": "Android payment workflows for merchants, spanning terminal and QR payments.",
+      "cover": {
+        "src": "/images/projects/merchant-solusinegeri/editorial-mockup-v2.webp",
+        "alt": "Three phones showing ClosePay merchant dashboard, top-up and card-payment screens",
+        "width": 1536,
+        "height": 1024,
+        "isConcept": true,
+        "provenance": "Generated editorial mockup based on the earlier portfolio composition",
+        "small": "/images/projects/merchant-solusinegeri/editorial-mockup-v2-480.webp",
+        "framing": "contain",
+        "caption": "Generated editorial mockup"
+      },
+      "context": "The project brings payment workflows to merchants through an Android app used alongside dedicated payment hardware.",
+      "role": "I worked on the Android merchant-payment application.",
+      "technicalApproach": "The work covered NFC and EDC integration in the merchant payment flow, alongside the QRIS payment domain.",
+      "evidenceLinks": [
+        {
+          "label": "Original portfolio",
+          "href": "https://arkdev.my.id/"
+        }
+      ],
+      "sourceIds": [
+        "S1"
+      ],
+      "relatedSlugs": [
+        "member-app-ecosystem",
+        "puas-hub"
+      ],
+      "color": "#d6b597",
+      "gallery": [
+        {
+          "src": "/images/projects/merchant-solusinegeri/portfolio-cover.webp",
+          "alt": "Portfolio composition of the ClosePay merchant dashboard, top-up, balance history and card payment screens",
+          "width": 819,
+          "height": 1024,
+          "isConcept": true,
+          "provenance": "Portfolio composition from rikoarik/my-portfolio-v4",
+          "small": "/images/projects/merchant-solusinegeri/portfolio-cover-480.webp",
+          "framing": "contain",
+          "caption": "Portfolio composition"
+        }
+      ]
+    },
+    {
+      "slug": "dexotic-attendance",
+      "title": "Dexotic HR",
+      "category": "products",
+      "status": "Client-specific implementation",
+      "discipline": "Attendance and workforce software",
+      "summary": "A Flutter app and web admin portal for employee attendance and day-to-day HR operations.",
+      "cover": {
+        "src": "/images/projects/dexotic-attendance/cover.webp",
+        "alt": "Laptop and phone displaying an illustrative workforce dashboard and check-in screen",
+        "width": 768,
+        "height": 480,
+        "isConcept": true,
+        "provenance": "Generated editorial illustration",
+        "small": "/images/projects/dexotic-attendance/cover-480.webp"
+      },
+      "context": "Staff check in and out on mobile with a selfie and location check, review their attendance history, and submit leave, overtime, or expense requests. The admin portal lets HR teams review attendance records and requests, configure work locations, and manage payslips.",
+      "role": "I work on the employee and admin workflows at Dexotic Factory for a client-specific implementation.",
+      "evidenceLinks": [],
+      "sourceIds": [
+        "O1"
+      ],
+      "relatedSlugs": [
+        "crm-presensi",
+        "emahawangsa"
+      ],
+      "color": "#60654c",
+      "gallery": [
+        {
+          "src": "/images/interest/ui/hris-mobile.webp",
+          "alt": "Dexotic HR mobile preview showing the current shift, check-in button, and shortcuts for leave, overtime, and the logbook",
+          "width": 780,
+          "height": 1688,
+          "isConcept": true,
+          "provenance": "Mobile UI preview from the portfolio assets",
+          "small": "/images/projects/dexotic-attendance/mobile-preview-480.webp",
+          "framing": "contain",
+          "caption": "Mobile UI preview"
+        },
+        {
+          "src": "/images/projects/dexotic-attendance/detail.webp",
+          "alt": "Close-up of an illustrative mobile check-in screen",
+          "width": 768,
+          "height": 480,
+          "isConcept": true,
+          "provenance": "Generated editorial illustration",
+          "small": "/images/projects/dexotic-attendance/detail-480.webp"
+        }
+      ],
+      "technicalApproach": "The Flutter app uses Riverpod and Drift to manage local state and queue attendance updates when connectivity drops. A Go API backed by PostgreSQL handles submitted records and serves the Next.js admin portal."
+    },
+    {
+      "slug": "dexotic-lms",
+      "title": "Dexotic LMS",
+      "category": "products",
+      "status": "Development preview",
+      "discipline": "Learning management software",
+      "summary": "A multi-tenant learning platform with separate workspaces for learning, teaching, and administration.",
+      "context": "Dexotic LMS brings multiple organizations into one platform while giving each its own workspace. Screen captures show the public demo with synthetic data. The demo includes tenant setup and a learner workspace for courses, progress, and upcoming tasks.",
+      "role": "I’m building Dexotic LMS through Dexotic Factory and developing its frontend and backend in separate repositories.",
+      "technicalApproach": "The frontend includes role-specific workspaces and a data mode for demonstrating journeys without relying on production accounts or records.",
+      "evidenceLinks": [
+        {
+          "label": "Public demo",
+          "href": "https://frontend-lms-multitenant.vercel.app/"
+        },
+        {
+          "label": "Frontend repository",
+          "href": "https://github.com/rikoarik/frontend-lms-multitenant"
+        },
+        {
+          "label": "Backend repository",
+          "href": "https://github.com/rikoarik/backend-lms-multitenant"
+        }
+      ],
+      "sourceIds": [],
+      "relatedSlugs": [
+        "ritel-pos",
+        "rilis-by-dexotic",
+        "dexotic-attendance"
+      ],
+      "color": "#435447",
+      "cover": {
+        "src": "/images/projects/dexotic-lms/editorial-mockup-v2.webp",
+        "alt": "Dexotic LMS learner dashboard in a graphite laptop frame",
+        "width": 1536,
+        "height": 1024,
+        "isConcept": true,
+        "provenance": "Generated editorial mockup based on the original public product screenshots",
+        "small": "/images/projects/dexotic-lms/editorial-mockup-v2-480.webp",
+        "framing": "contain",
+        "caption": "Generated editorial mockup"
+      },
+      "gallery": [
+        {
+          "src": "/images/projects/dexotic-lms/dashboard.webp",
+          "alt": "Dexotic LMS learner dashboard with course progress, lesson activity, and upcoming tasks",
+          "width": 1440,
+          "height": 960,
+          "isConcept": false,
+          "provenance": "Public demo with synthetic data captured at https://frontend-lms-multitenant.vercel.app/",
+          "small": "/images/projects/dexotic-lms/dashboard-480.webp",
+          "framing": "contain",
+          "caption": "Learner workspace demo screenshot"
+        },
+        {
+          "src": "/images/projects/dexotic-lms/setup.webp",
+          "alt": "Dexotic LMS workspace setup wizard with organization, template, branch and review steps",
+          "width": 1440,
+          "height": 960,
+          "isConcept": false,
+          "provenance": "Public demo with synthetic data captured at https://frontend-lms-multitenant.vercel.app/onboarding/setup",
+          "small": "/images/projects/dexotic-lms/setup-480.webp",
+          "framing": "contain",
+          "caption": "Workspace setup demo screenshot"
+        }
+      ]
+    },
+    {
+      "slug": "rilis-by-dexotic",
+      "title": "Rilis by Dexotic",
+      "category": "products",
+      "status": "Public website",
+      "discipline": "App release operations",
+      "summary": "A Google Play publishing service with an application intake form and order tracking.",
+      "context": "The public site lets developers choose release assistance, check which files are required, submit an application for review, and track the request afterward.",
+      "role": "I work on the public service site and the software that the Dexotic team uses to review and manage release requests.",
+      "evidenceLinks": [
+        {
+          "label": "Public website",
+          "href": "https://publish.dexotic.digital/"
+        }
+      ],
+      "sourceIds": [],
+      "relatedSlugs": [
+        "dexotic-lms",
+        "ritel-pos"
+      ],
+      "color": "#4a533f",
+      "cover": {
+        "src": "/images/projects/rilis-by-dexotic/editorial-mockup-v2.webp",
+        "alt": "Rilis by Dexotic submission form and public landing page in layered browser frames",
+        "width": 1536,
+        "height": 1024,
+        "isConcept": true,
+        "provenance": "Generated editorial mockup based on the original public product screenshots",
+        "small": "/images/projects/rilis-by-dexotic/editorial-mockup-v2-480.webp",
+        "framing": "contain",
+        "caption": "Generated editorial mockup"
+      },
+      "gallery": [
+        {
+          "src": "/images/projects/rilis-by-dexotic/landing.webp",
+          "alt": "Rilis by Dexotic public landing page for Google Play publishing assistance",
+          "width": 1440,
+          "height": 960,
+          "isConcept": false,
+          "provenance": "Public Rilis by Dexotic website captured at https://publish.dexotic.digital/",
+          "small": "/images/projects/rilis-by-dexotic/landing-480.webp",
+          "framing": "contain",
+          "caption": "Public site screenshot"
+        },
+        {
+          "src": "/images/projects/rilis-by-dexotic/submission.webp",
+          "alt": "Rilis by Dexotic intake form with submission steps and an asset checklist",
+          "width": 1440,
+          "height": 960,
+          "isConcept": false,
+          "provenance": "Public intake form captured at https://publish.dexotic.digital/order?paket=organization_publish",
+          "small": "/images/projects/rilis-by-dexotic/submission-480.webp",
+          "framing": "contain",
+          "caption": "Public release intake screenshot"
+        }
+      ]
+    },
+    {
+      "slug": "ritel-pos",
+      "title": "Ritel POS",
+      "category": "products",
+      "status": "In development",
+      "discipline": "Retail operations",
+      "summary": "Retail software in development for point of sale, inventory, CRM, and customer ordering.",
+      "cover": {
+        "src": "/images/projects/ritel-pos/editorial-mockup-v2.webp",
+        "alt": "Ritel POS catalog and cart on a tablet alongside the mobile shopping chat",
+        "width": 1536,
+        "height": 1024,
+        "isConcept": true,
+        "provenance": "Generated editorial mockup based on the original public product screenshots",
+        "small": "/images/projects/ritel-pos/editorial-mockup-v2-480.webp",
+        "framing": "contain",
+        "caption": "Generated editorial mockup"
+      },
+      "context": "Ritel POS brings the checkout counter, inventory, and customer workflows into the same product scope.",
+      "role": "I’m working on the product through Dexotic Factory. The scope includes point of sale, inventory, CRM, and customer ordering.",
+      "evidenceLinks": [
+        {
+          "label": "Public product preview",
+          "href": "https://frontend-eosin-eight-34.vercel.app/"
+        }
+      ],
+      "sourceIds": [
+        "O1"
+      ],
+      "relatedSlugs": [
+        "dexotic-attendance",
+        "merchant-solusinegeri"
+      ],
+      "color": "#695047",
+      "gallery": [
+        {
+          "src": "/images/projects/ritel-pos/checkout.webp",
+          "alt": "Ritel POS public walkthrough showing the store catalog, checkout and staff order queue",
+          "width": 1440,
+          "height": 831,
+          "isConcept": false,
+          "provenance": "Public Ritel POS preview captured at https://frontend-eosin-eight-34.vercel.app/",
+          "small": "/images/projects/ritel-pos/checkout-480.webp",
+          "framing": "contain",
+          "caption": "Screenshot of the public product walkthrough"
+        },
+        {
+          "src": "/images/projects/ritel-pos/shopping.webp",
+          "alt": "Ritel POS mobile storefront with a shopping chat and product lookup suggestions",
+          "width": 430,
+          "height": 900,
+          "isConcept": false,
+          "provenance": "Public Ritel POS preview captured at https://frontend-eosin-eight-34.vercel.app/s/harapan-pusat/chat",
+          "framing": "contain",
+          "caption": "Mobile storefront demo screenshot"
+        }
+      ]
+    },
+    {
+      "slug": "puas-hub",
+      "title": "PUAS Hub",
+      "category": "professional",
+      "status": "Professional work",
+      "discipline": "Digital bill payment",
+      "summary": "A Flutter app for digital bill payments and prepaid services.",
+      "cover": {
+        "src": "/images/projects/puas-hub/editorial-mockup-v2.webp",
+        "alt": "PUAS Hub mockup showing its green and gold digital products, sign-in and top-up screens",
+        "width": 1536,
+        "height": 1024,
+        "isConcept": true,
+        "provenance": "Generated editorial mockup based on the earlier portfolio composition",
+        "small": "/images/projects/puas-hub/editorial-mockup-v2-480.webp",
+        "framing": "contain",
+        "caption": "Generated editorial mockup"
+      },
+      "context": "PUAS Hub brings bill payments and prepaid services together in a mobile app.",
+      "role": "I contributed to mobile development as a freelancer.",
+      "technicalApproach": "The mobile application was built with Flutter.",
+      "evidenceLinks": [
+        {
+          "label": "Original portfolio",
+          "href": "https://arkdev.my.id/"
+        }
+      ],
+      "sourceIds": [
+        "S1",
+        "S5"
+      ],
+      "relatedSlugs": [
+        "member-app-ecosystem",
+        "merchant-solusinegeri"
+      ],
+      "color": "#bda6a1",
+      "gallery": [
+        {
+          "src": "/images/projects/puas-hub/portfolio-cover.webp",
+          "alt": "PUAS Hub portfolio composition featuring Flutter screens for digital products, payments and transactions",
+          "width": 682,
+          "height": 1024,
+          "isConcept": true,
+          "provenance": "Portfolio composition from rikoarik/my-portfolio-v4",
+          "small": "/images/projects/puas-hub/portfolio-cover-480.webp",
+          "framing": "contain",
+          "caption": "Portfolio composition"
+        }
+      ]
+    },
+    {
+      "slug": "digiluh",
+      "title": "DIGILUH",
+      "category": "professional",
+      "status": "Professional work",
+      "discipline": "Offline-first attendance",
+      "summary": "An offline-first Flutter attendance app for government use.",
+      "cover": {
+        "src": "/images/projects/digiluh/cover.webp",
+        "alt": "Rugged phone with an illustrative check-in and activity list",
+        "width": 768,
+        "height": 480,
+        "isConcept": true,
+        "provenance": "Generated editorial illustration",
+        "small": "/images/projects/digiluh/cover-480.webp"
+      },
+      "context": "DIGILUH brings attendance to a mobile workflow in a government setting.",
+      "role": "My portfolio includes DIGILUH as professional mobile work.",
+      "technicalApproach": "The Flutter app is described as offline-first.",
+      "evidenceLinks": [
+        {
+          "label": "Original portfolio",
+          "href": "https://arkdev.my.id/"
+        }
+      ],
+      "sourceIds": [
+        "S1"
+      ],
+      "relatedSlugs": [
+        "emahawangsa",
+        "dexotic-attendance"
+      ],
+      "color": "#626d78",
+      "gallery": [
+        {
+          "src": "/images/projects/digiluh/cover.webp",
+          "alt": "Rugged phone with an illustrative check-in and activity list",
+          "width": 768,
+          "height": 480,
+          "isConcept": true,
+          "provenance": "Generated editorial illustration",
+          "small": "/images/projects/digiluh/cover-480.webp"
+        }
+      ]
+    },
+    {
+      "slug": "emahawangsa",
+      "title": "eMahaWangsa",
+      "category": "professional",
+      "status": "Professional work",
+      "discipline": "Android attendance",
+      "summary": "An Android attendance app using location and selfie verification.",
+      "cover": {
+        "src": "/images/projects/emahawangsa/cover.webp",
+        "alt": "Phone showing an illustrative map marker and attendance confirmation",
+        "width": 768,
+        "height": 480,
+        "isConcept": true,
+        "provenance": "Generated editorial illustration",
+        "small": "/images/projects/emahawangsa/cover-480.webp"
+      },
+      "context": "The attendance flow pairs an employee check-in with location and identity verification.",
+      "role": "I contributed as a freelance Android developer for PT Mahawangsa.",
+      "technicalApproach": "The app uses GPS and selfie verification in the check-in workflow.",
+      "evidenceLinks": [
+        {
+          "label": "Original portfolio",
+          "href": "https://arkdev.my.id/"
+        }
+      ],
+      "sourceIds": [
+        "S1"
+      ],
+      "relatedSlugs": [
+        "digiluh",
+        "dexotic-attendance"
+      ],
+      "color": "#ab7765",
+      "gallery": [
+        {
+          "src": "/images/projects/emahawangsa/cover.webp",
+          "alt": "Phone showing an illustrative map marker and attendance confirmation",
+          "width": 768,
+          "height": 480,
+          "isConcept": true,
+          "provenance": "Generated editorial illustration",
+          "small": "/images/projects/emahawangsa/cover-480.webp"
+        }
+      ]
+    },
+    {
+      "slug": "finance-management-ai",
+      "title": "Finance Management AI",
+      "category": "experiments",
+      "status": "Experiment",
+      "discipline": "Dart repository",
+      "summary": "A personal-finance experiment with code available on GitHub.",
+      "cover": {
+        "src": "/images/projects/finance-management-ai/cover.webp",
+        "alt": "Phone and notebook on an indigo-gray desk with an illustrative personal-finance interface",
+        "width": 768,
+        "height": 480,
+        "isConcept": true,
+        "provenance": "Generated editorial illustration",
+        "small": "/images/projects/finance-management-ai/cover-480.webp"
+      },
+      "context": "I use side projects to explore ideas outside my day-to-day mobile product work. This is a public Dart repository focused on personal finance.",
+      "evidenceLinks": [
+        {
+          "label": "Browse the Dart repository",
+          "href": "https://github.com/rikoarik/finance-management-ai"
+        }
+      ],
+      "sourceIds": [
+        "S2"
+      ],
+      "relatedSlugs": [
+        "explore-bojonegoro",
+        "task-management"
+      ],
+      "color": "#625d7d",
+      "gallery": [
+        {
+          "src": "/images/projects/finance-management-ai/cover.webp",
+          "alt": "Phone and notebook on an indigo-gray desk with an illustrative personal-finance interface",
+          "width": 768,
+          "height": 480,
+          "isConcept": true,
+          "provenance": "Generated editorial illustration",
+          "small": "/images/projects/finance-management-ai/cover-480.webp"
+        }
+      ]
+    },
+    {
+      "slug": "explore-bojonegoro",
+      "title": "Explore Bojonegoro",
+      "category": "experiments",
+      "status": "Academic project",
+      "discipline": "Android GIS research",
+      "summary": "Android GIS research exploring tourism destinations in Bojonegoro.",
+      "cover": {
+        "src": "/images/projects/explore-bojonegoro/editorial-mockup-v2.webp",
+        "alt": "Three phones showing destinations, maps and saved places in Explore Bojonegoro",
+        "width": 1536,
+        "height": 1024,
+        "isConcept": true,
+        "provenance": "Generated editorial mockup based on the earlier portfolio composition",
+        "small": "/images/projects/explore-bojonegoro/editorial-mockup-v2-480.webp",
+        "framing": "contain",
+        "caption": "Generated editorial mockup"
+      },
+      "context": "I explored how a geographic information system on Android could present tourism destinations in Bojonegoro.",
+      "technicalApproach": "The academic project used Rapid Application Development. The Android application and admin code are available in separate repositories.",
+      "evidenceLinks": [
+        {
+          "label": "Android repository",
+          "href": "https://github.com/rikoarik/ExploreBojonegoro"
+        },
+        {
+          "label": "Admin repository",
+          "href": "https://github.com/rikoarik/admin-explore-bojonegoro"
+        }
+      ],
+      "sourceIds": [
+        "S2",
+        "S4"
+      ],
+      "relatedSlugs": [
+        "finance-management-ai",
+        "task-management"
+      ],
+      "color": "#575945",
+      "gallery": [
+        {
+          "src": "/images/projects/explore-bojonegoro/portfolio-cover.webp",
+          "alt": "Explore Bojonegoro portfolio composition featuring the Android destination guide, map and profile screens",
+          "width": 819,
+          "height": 1024,
+          "isConcept": true,
+          "provenance": "Portfolio composition from rikoarik/my-portfolio-v4",
+          "small": "/images/projects/explore-bojonegoro/portfolio-cover-480.webp",
+          "framing": "contain",
+          "caption": "Portfolio composition"
+        }
+      ]
+    },
+    {
+      "slug": "task-management",
+      "title": "Task Management",
+      "category": "experiments",
+      "status": "Experiment",
+      "discipline": "Kotlin repository",
+      "summary": "A small task-management project in Kotlin.",
+      "context": "I keep this Kotlin project in a public repository alongside my other mobile experiments.",
+      "evidenceLinks": [
+        {
+          "label": "Browse the Kotlin repository",
+          "href": "https://github.com/rikoarik/Task-Management"
+        }
+      ],
+      "sourceIds": [
+        "S2"
+      ],
+      "relatedSlugs": [
+        "finance-management-ai",
+        "explore-bojonegoro"
+      ],
+      "color": "#465047",
+      "gallery": []
+    },
+    {
+      "slug": "crm-presensi",
+      "title": "CRM Presensi",
+      "category": "professional",
+      "status": "Internal application",
+      "discipline": "Sales operations",
+      "summary": "An internal CRM for leads, sales follow-ups, and pipeline reporting for the attendance product.",
+      "context": "The sales team can move a lead from first contact through the pipeline, record follow-ups, and review progress in dashboards and exports.",
+      "technicalApproach": "A Next.js frontend provides the lead detail, pipeline, and reporting views, with a separate Go backend for the sales data and workflows.",
+      "evidenceLinks": [],
+      "sourceIds": [],
+      "relatedSlugs": [
+        "dexotic-attendance",
+        "ai-kopdes"
+      ],
+      "color": "#54634c",
+      "gallery": []
+    },
+    {
+      "slug": "groundwork",
+      "title": "Groundwork",
+      "category": "products",
+      "status": "In development",
+      "discipline": "Construction project software",
+      "summary": "Construction software for estimating costs, planning work, and tracking progress from the field.",
+      "cover": {
+        "src": "/images/interest/ui/construction-hero.webp",
+        "alt": "Groundwork landing page introducing construction project planning with a schedule and budget example",
+        "width": 1440,
+        "height": 900,
+        "isConcept": true,
+        "provenance": "Groundwork landing page preview from the portfolio assets",
+        "small": "/images/projects/groundwork/landing-480.webp",
+        "framing": "contain",
+        "caption": "Landing page preview with sample data"
+      },
+      "context": "Project teams can break work down into a WBS, prepare a cost estimate (RAB), and schedule the activities they need to deliver. Field reports and progress tracking are part of the same project workflow.",
+      "technicalApproach": "The web admin includes working views for the work breakdown structure, estimates, and schedules. The Go backend models estimates, field reports, and progress records.",
+      "evidenceLinks": [],
+      "sourceIds": [],
+      "relatedSlugs": [
+        "dexotic-attendance",
+        "ritel-pos"
+      ],
+      "color": "#444f47",
+      "gallery": []
+    },
+    {
+      "slug": "ai-kopdes",
+      "title": "AI Kopdes",
+      "category": "products",
+      "status": "In development",
+      "discipline": "Cooperative retail software",
+      "summary": "Retail software for village cooperatives, from checkout and inventory to members and orders.",
+      "context": "Village cooperative operators can manage point of sale, stock, and orders alongside member, customer, and supplier records.",
+      "technicalApproach": "The web app uses Next.js and a modular Go API backed by PostgreSQL. Core workflows have local implementation and test coverage.",
+      "evidenceLinks": [],
+      "sourceIds": [],
+      "relatedSlugs": [
+        "ritel-pos",
+        "groundwork"
+      ],
+      "color": "#646747",
+      "gallery": []
+    },
+    {
+      "slug": "lembar-student",
+      "title": "Lembar Student",
+      "category": "experiments",
+      "status": "Technical assessment",
+      "discipline": "Flutter e-learning",
+      "summary": "A Flutter app for browsing courses and watching lessons with a self-contained demo catalog.",
+      "cover": {
+        "src": "/images/projects/lembar-student/android.webp",
+        "alt": "Screens from the Lembar Android app showing sign-in, the course catalog, a course outline, and a video lesson",
+        "width": 1240,
+        "height": 695,
+        "isConcept": false,
+        "provenance": "Android screenshots from the Lembar Student repository README",
+        "small": "/images/projects/lembar-student/android-480.webp",
+        "framing": "contain",
+        "caption": "Android screenshots"
+      },
+      "context": "I built the student app for a technical assessment. Learners can sign in with a demo account, browse three courses, and work through nine Indonesian-language video lessons.",
+      "technicalApproach": "The app loads the demo catalog from bundled JSON, uses Riverpod for session and catalog state, and embeds YouTube for lesson playback. Switching lessons disposes of the previous player.",
+      "evidenceLinks": [
+        {
+          "label": "Browse the repository",
+          "href": "https://github.com/rikoarik/E-LEARNING-PLATFORM"
+        },
+        {
+          "label": "Android releases",
+          "href": "https://github.com/rikoarik/E-LEARNING-PLATFORM/releases/latest"
+        }
+      ],
+      "sourceIds": [],
+      "relatedSlugs": [
+        "dexotic-lms",
+        "movie-muse"
+      ],
+      "color": "#566450",
+      "gallery": []
+    },
+    {
+      "slug": "movie-muse",
+      "title": "Movie Muse",
+      "category": "experiments",
+      "status": "Technical assessment",
+      "discipline": "Flutter development",
+      "summary": "A Flutter movie browser with live search, detailed film pages, and on-device favorites.",
+      "cover": {
+        "src": "/images/projects/movie-muse/discover.webp",
+        "alt": "Discover screen in the Movie Muse Android app showing a featured film and quick search topics",
+        "width": 1080,
+        "height": 2400,
+        "isConcept": false,
+        "provenance": "Release APK captured on Android, from the Movie Muse repository",
+        "small": "/images/projects/movie-muse/discover-480.webp",
+        "framing": "contain",
+        "caption": "Android release screenshot"
+      },
+      "context": "I built Movie Muse for a mobile developer technical assessment. It lets people discover films, look up details such as ratings and cast, and save titles for later.",
+      "technicalApproach": "The Flutter app uses OMDb for film data. Search waits briefly for typing to pause and discards stale responses, while favorites are saved locally.",
+      "evidenceLinks": [
+        {
+          "label": "Browse the repository",
+          "href": "https://github.com/rikoarik/movie-muse"
+        },
+        {
+          "label": "Android releases",
+          "href": "https://github.com/rikoarik/movie-muse/releases"
+        }
+      ],
+      "sourceIds": [],
+      "relatedSlugs": [
+        "lembar-student",
+        "explore-bojonegoro"
+      ],
+      "color": "#54465c",
+      "gallery": [
+        {
+          "src": "/images/projects/movie-muse/detail.webp",
+          "alt": "Movie Muse Android detail screen with a film poster, rating, and synopsis",
+          "width": 1080,
+          "height": 2400,
+          "isConcept": false,
+          "provenance": "Release APK captured on Android, from the Movie Muse repository",
+          "small": "/images/projects/movie-muse/detail-480.webp",
+          "framing": "contain",
+          "caption": "Android release screenshot"
+        },
+        {
+          "src": "/images/projects/movie-muse/search.webp",
+          "alt": "Live search results in the Movie Muse Android app",
+          "width": 1080,
+          "height": 2400,
+          "isConcept": false,
+          "provenance": "Release APK captured on Android, from the Movie Muse repository",
+          "small": "/images/projects/movie-muse/search-480.webp",
+          "framing": "contain",
+          "caption": "Android release screenshot"
+        },
+        {
+          "src": "/images/projects/movie-muse/saved.webp",
+          "alt": "Locally saved favorites in the Movie Muse Android app",
+          "width": 1080,
+          "height": 2400,
+          "isConcept": false,
+          "provenance": "Release APK captured on Android, from the Movie Muse repository",
+          "small": "/images/projects/movie-muse/saved-480.webp",
+          "framing": "contain",
+          "caption": "Android release screenshot"
+        }
+      ]
+    }
+  ]
+}

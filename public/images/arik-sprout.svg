@@ -1,0 +1,151 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" style="overflow:visible">
+  <style>
+    .b, .s, .lf, .ey, .bl, .mo, .sh { transform-box: fill-box; }
+    .b { transform-origin: 50% 100%; animation: hop 9.6s infinite; }
+    .sh { transform-origin: 50% 50%; opacity: 0; animation: shadow 9.6s infinite; }
+    .s { transform-origin: 50% 92%; animation: sway 9.6s infinite; }
+    .lf--l { transform-origin: 100% 100%; animation: leaf-l 9.6s infinite; }
+    .lf--r { transform-origin: 0% 100%; animation: leaf-r 9.6s infinite; }
+    .ey--open { transform-origin: 50% 50%; animation: blink 4.8s infinite, face-in 9.6s steps(1, end) infinite; }
+    .ey--happy { opacity: 0; animation: face-happy 9.6s steps(1, end) infinite; }
+    .mo--soft { animation: face-in 9.6s steps(1, end) infinite; }
+    .mo--open { opacity: 0; animation: face-happy 9.6s steps(1, end) infinite; }
+    .bl { transform-origin: 50% 50%; animation: blush 9.6s infinite; }
+    @keyframes hop {
+      0%, 6% { transform: translateY(0) scale(1, 1); animation-timing-function: cubic-bezier(.25, .8, .35, 1); }
+      8% { transform: translateY(-.6px) scale(1.01, .99); animation-timing-function: cubic-bezier(.4, 0, .6, 1); }
+      10%, 43% { transform: translateY(0) scale(1, 1); animation-timing-function: cubic-bezier(.4, 0, .5, 1); }
+      45% { transform: translateY(1.8px) scale(1.06, .94); animation-timing-function: cubic-bezier(.3, 0, .5, 1); }
+      48% { transform: translateY(1.8px) scale(1.06, .94); animation-timing-function: cubic-bezier(.2, .7, .4, 1); }
+      53% { transform: translateY(-6px) scale(.97, 1.03); animation-timing-function: cubic-bezier(.4, 0, .6, 1); }
+      57% { transform: translateY(-6.4px) scale(.98, 1.02); animation-timing-function: cubic-bezier(.6, 0, .4, 1); }
+      63% { transform: translateY(0) scale(1, 1); animation-timing-function: cubic-bezier(.3, .7, .5, 1); }
+      66% { transform: translateY(2.2px) scale(1.07, .93); animation-timing-function: cubic-bezier(.35, 0, .3, 1); }
+      71% { transform: translateY(-.7px) scale(.995, 1.005); animation-timing-function: ease-out; }
+      75%, 100% { transform: translateY(0) scale(1, 1); }
+    }
+    @keyframes sway {
+      0%, 12% { transform: rotate(0deg); }
+      16% { transform: rotate(-3.4deg); }
+      20% { transform: rotate(3deg); }
+      24% { transform: rotate(-2.8deg); }
+      28% { transform: rotate(2.6deg); }
+      32% { transform: rotate(-2.2deg); }
+      36% { transform: rotate(1.6deg); }
+      40% { transform: rotate(-.9deg); }
+      44%, 49% { transform: rotate(0deg); }
+      53% { transform: rotate(-1.6deg); }
+      63% { transform: rotate(1.2deg); }
+      68% { transform: rotate(-.8deg); }
+      72%, 100% { transform: rotate(0deg); }
+    }
+    @keyframes shadow {
+      0%, 43% { transform: scaleX(.6); opacity: 0; }
+      45%, 48% { transform: scaleX(1); opacity: .18; }
+      53% { transform: scaleX(.86); opacity: .09; }
+      57% { transform: scaleX(.74); opacity: .05; }
+      63% { transform: scaleX(1); opacity: .16; }
+      66% { transform: scaleX(1.12); opacity: .22; }
+      71% { transform: scaleX(1); opacity: .12; }
+      76%, 100% { transform: scaleX(.6); opacity: 0; }
+    }
+    @keyframes leaf-r {
+      0% { transform: rotate(2deg); }
+      6% { transform: rotate(-2.5deg); }
+      12% { transform: rotate(1deg); }
+      15% { transform: rotate(-10deg); }
+      19% { transform: rotate(9deg); }
+      23% { transform: rotate(-8deg); }
+      27% { transform: rotate(7deg); }
+      31% { transform: rotate(-6deg); }
+      35% { transform: rotate(4.5deg); }
+      39% { transform: rotate(-2.5deg); }
+      43% { transform: rotate(1.5deg); }
+      49% { transform: rotate(3deg); }
+      53% { transform: rotate(-8deg); }
+      58% { transform: rotate(-4deg); }
+      63% { transform: rotate(6deg); }
+      67% { transform: rotate(-3deg); }
+      72% { transform: rotate(2.5deg); }
+      84% { transform: rotate(-1.5deg); }
+      100% { transform: rotate(2deg); }
+    }
+    @keyframes leaf-l {
+      0% { transform: rotate(-1.5deg); }
+      6% { transform: rotate(2deg); }
+      12% { transform: rotate(-.8deg); }
+      15% { transform: rotate(7deg); }
+      19% { transform: rotate(-6deg); }
+      23% { transform: rotate(5.5deg); }
+      27% { transform: rotate(-5deg); }
+      31% { transform: rotate(4deg); }
+      35% { transform: rotate(-3deg); }
+      39% { transform: rotate(2deg); }
+      43% { transform: rotate(-1deg); }
+      49% { transform: rotate(-2deg); }
+      53% { transform: rotate(6deg); }
+      58% { transform: rotate(3deg); }
+      63% { transform: rotate(-4.5deg); }
+      67% { transform: rotate(2.5deg); }
+      72% { transform: rotate(-2deg); }
+      84% { transform: rotate(1.2deg); }
+      100% { transform: rotate(-1.5deg); }
+    }
+    @keyframes blink {
+      0%, 6% { transform: scaleY(1); }
+      7.4%, 8.6% { transform: scaleY(.08); }
+      10%, 100% { transform: scaleY(1); }
+    }
+    @keyframes face-in {
+      0%, 11% { opacity: 1; }
+      15%, 66% { opacity: 0; }
+      70%, 100% { opacity: 1; }
+    }
+    @keyframes face-happy {
+      0%, 11% { opacity: 0; }
+      15%, 66% { opacity: 1; }
+      70%, 100% { opacity: 0; }
+    }
+    @keyframes blush {
+      0%, 12% { opacity: .8; transform: scale(1); }
+      18%, 60% { opacity: 1; transform: scale(1.12); }
+      70%, 100% { opacity: .8; transform: scale(1); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .b, .s, .lf--l, .lf--r, .ey--open, .ey--happy, .mo--soft, .mo--open, .bl, .sh { animation: none; }
+      .ey--happy, .mo--open { opacity: 0; }
+    }
+  </style>
+  <ellipse class="sh" cx="24" cy="45.2" rx="10.5" ry="1.4" fill="#283b2d"/>
+  <g class="b">
+    <g class="s">      <g>
+        <path class="lf lf--l" d="M23.7 16.4c-4.5-.2-9.1-3.6-10.3-10 5.4 1 9.5 4.5 10.3 10Z" fill="#a9bf77" stroke="#283b2d" stroke-width="1.7" stroke-linejoin="round"/>
+        <path class="lf lf--r" d="M24.3 15.6c.9-7 5.1-10 10.3-10.4-.2 6-4 9.8-10.3 10.4Z" fill="#dce9a3" stroke="#283b2d" stroke-width="1.7" stroke-linejoin="round"/>
+      </g>
+      <path d="M24 14.6c9.6 0 17.6 5.7 17.6 14.7 0 8.3-7.3 14.7-17.6 14.7S6.4 37.6 6.4 29.3C6.4 20.3 14.4 14.6 24 14.6Z" fill="#dce9a3" stroke="#283b2d" stroke-width="1.9" stroke-linejoin="round"/>
+      <path d="M13.4 23.6c2-4.4 6-7 10-7.2" fill="none" stroke="#f7f9df" stroke-width="2" stroke-linecap="round"/>
+      <g>
+        <g class="ey ey--open">
+          <ellipse cx="17.8" cy="29.6" rx="2.85" ry="3.3" fill="#283b2d"/>
+          <ellipse cx="30.2" cy="29.6" rx="2.85" ry="3.3" fill="#283b2d"/>
+          <circle cx="16.8" cy="28.3" r="1" fill="#f7f9df"/>
+          <circle cx="29.2" cy="28.3" r="1" fill="#f7f9df"/>
+        </g>
+        <g class="ey ey--happy" fill="none" stroke="#283b2d" stroke-width="1.9" stroke-linecap="round">
+          <path d="M15.5 29.9c1.2-2.3 3.2-2.3 4.4 0"/>
+          <path d="M28.1 29.9c1.2-2.3 3.2-2.3 4.4 0"/>
+        </g>
+        <g class="bl">
+          <ellipse cx="12.1" cy="34.4" rx="2.8" ry="1.6" fill="#eeae95"/>
+          <ellipse cx="35.9" cy="34.4" rx="2.8" ry="1.6" fill="#eeae95"/>
+        </g>
+        <g class="mo mo--soft">
+          <path d="M21.2 33.3c1.8 2.2 3.8 2.2 5.6 0" fill="none" stroke="#283b2d" stroke-width="1.6" stroke-linecap="round"/>
+        </g>
+        <g class="mo mo--open">
+          <path d="M20.5 32.6c.2 4 6.8 4 7 0Z" fill="#283b2d" stroke="#283b2d" stroke-width="1.2" stroke-linejoin="round"/>
+        </g>
+      </g>
+    </g>
+  </g>
+</svg>

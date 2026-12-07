@@ -618,7 +618,7 @@
       "sourceIds": [],
       "relatedSlugs": [
         "dexotic-attendance",
-        "ai-kopdes"
+        "ritel-pos"
       ],
       "color": "#54634c",
       "gallery": []
@@ -650,24 +650,6 @@
         "ritel-pos"
       ],
       "color": "#444f47",
-      "gallery": []
-    },
-    {
-      "slug": "ai-kopdes",
-      "title": "AI Kopdes",
-      "category": "products",
-      "status": "In development",
-      "discipline": "Cooperative retail software",
-      "summary": "Retail software for village cooperatives, from checkout and inventory to members and orders.",
-      "context": "Village cooperative operators can manage point of sale, stock, and orders alongside member, customer, and supplier records.",
-      "technicalApproach": "The web app uses Next.js and a modular Go API backed by PostgreSQL. Core workflows have local implementation and test coverage.",
-      "evidenceLinks": [],
-      "sourceIds": [],
-      "relatedSlugs": [
-        "ritel-pos",
-        "groundwork"
-      ],
-      "color": "#646747",
       "gallery": []
     },
     {

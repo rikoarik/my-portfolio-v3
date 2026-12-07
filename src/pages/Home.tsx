@@ -138,7 +138,21 @@ function HeroReel() {
 
   return <span ref={inset} className="hero-inset" title="Editorial illustrations" aria-hidden="true">
     <span className="hero-inset-frame">
-      {frames.map(({ file, width, height }, index) => <img key={file} src={'/images/profile/' + file} alt="" width={width} height={height} fetchPriority={index === 0 ? 'high' : 'low'} decoding="async" />)}
+      {frames.map(({ file, width, height }) => {
+        const base = '/images/profile/' + file.replace('.webp', '');
+        return <img
+          key={file}
+          src={'/images/profile/' + file}
+          srcSet={`${base}-180.webp 180w, ${base}-320.webp 320w, /images/profile/${file} ${width}w`}
+          sizes="(max-width: 640px) 18vw, min(18vw, 280px)"
+          alt=""
+          width={width}
+          height={height}
+          fetchPriority="low"
+          loading="lazy"
+          decoding="async"
+        />;
+      })}
     </span>
   </span>;
 }
@@ -167,6 +181,20 @@ function StackMarquee() {
     let direction = -1;
     let velocity = 0;
     let offset = 0;
+    let width = 0;
+    const firstGroup = node.firstElementChild as HTMLElement | null;
+    const measure = () => {
+      if (firstGroup) width = firstGroup.getBoundingClientRect().width;
+    };
+    const resizeObserver = firstGroup && 'ResizeObserver' in window
+      ? new ResizeObserver(entries => {
+          const entry = entries[0];
+          width = entry?.borderBoxSize?.[0]?.inlineSize ?? entry?.contentRect.width ?? 0;
+        })
+      : undefined;
+    if (firstGroup && resizeObserver) resizeObserver.observe(firstGroup);
+    else measure();
+
     const scroll = () => {
       const delta = window.scrollY - previousScroll;
       previousScroll = window.scrollY;
@@ -175,7 +203,6 @@ function StackMarquee() {
     const paint = (time: number) => {
       const elapsed = Math.min((time - (lastTime || time)) / 1000, .05);
       lastTime = time;
-      const width = node.firstElementChild?.getBoundingClientRect().width ?? 0;
       velocity *= Math.exp(-elapsed * 4);
       if (width) {
         offset = ((offset + direction * (44 + velocity) * elapsed) % width + width) % width;
@@ -185,7 +212,12 @@ function StackMarquee() {
     };
     window.addEventListener('scroll', scroll, { passive: true });
     request = requestAnimationFrame(paint);
-    return () => { cancelAnimationFrame(request); window.removeEventListener('scroll', scroll); node.style.removeProperty('transform'); };
+    return () => {
+      cancelAnimationFrame(request);
+      resizeObserver?.disconnect();
+      window.removeEventListener('scroll', scroll);
+      node.style.removeProperty('transform');
+    };
   }, [reduced]);
   return <div className="stack-strip" aria-label="Languages and frameworks">
     <div className="stack-strip-label">
@@ -196,7 +228,7 @@ function StackMarquee() {
     <div ref={track} className="stack-marquee-track">
       {[0, 1, 2].map(copy => <div className="stack-marquee-group" key={copy} aria-hidden={copy !== 0}>
         {stack.map(({ name, icon }) => <span className="stack-brand" key={name}>
-          <img src={'/images/stack/' + icon + '.svg'} alt="" width={40} height={40} />
+          <img src={'/images/stack/' + icon + '.svg'} alt="" width={40} height={40} loading="lazy" decoding="async" />
           {name}
         </span>)}
       </div>)}
@@ -228,11 +260,13 @@ export default function Home() {
   useEffect(() => {
     const content = root.current;
     if (!content || reduced) return;
+    const desktopQuery = window.matchMedia('(min-width: 641px)');
     const section = content.querySelector<HTMLElement>('.home-about');
     const visual = content.querySelector<HTMLImageElement>('.about-transition-image');
     const inset = content.querySelector<HTMLElement>('.hero-inset');
     if (!section || !visual || !inset) return;
     let frame = 0;
+    let active = false;
     let source: { top: number; left: number; width: number; height: number } | undefined;
 
     function paint() {
@@ -270,20 +304,36 @@ export default function Home() {
       });
     }
     const queue = () => { if (!frame) frame = requestAnimationFrame(paint); };
-    window.addEventListener('scroll', queue, { passive: true });
-    window.addEventListener('resize', queue);
-    paint();
-    return () => {
+
+    function attach() {
+      if (active) return;
+      active = true;
+      window.addEventListener('scroll', queue, { passive: true });
+      window.addEventListener('resize', queue);
+      queue();
+    }
+    function detach() {
+      if (!active) return;
+      active = false;
       cancelAnimationFrame(frame);
+      frame = 0;
+      source = undefined;
       window.removeEventListener('scroll', queue);
       window.removeEventListener('resize', queue);
-      delete content.dataset.aboutTransition;
-      visual.removeAttribute('style');
+      delete content!.dataset.aboutTransition;
+      visual!.removeAttribute('style');
+    }
+    const syncMode = () => { if (desktopQuery.matches) attach(); else detach(); };
+    syncMode();
+    desktopQuery.addEventListener('change', syncMode);
+    return () => {
+      desktopQuery.removeEventListener('change', syncMode);
+      detach();
     };
   }, [reduced]);
 
   return <div ref={root} className="home-content">
-    <img className="about-transition-image" src="/images/profile/marble-and-sapling.webp" alt="" aria-hidden="true" />
+    <img className="about-transition-image" src="/images/profile/marble-and-sapling.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" />
     <div className="hero-stage">
       <section className="hero shell folio-chapter" aria-labelledby="home-title">
         <h1 className="display hero-title" id="home-title" tabIndex={-1}>
@@ -310,7 +360,7 @@ export default function Home() {
       <div className="home-about-heading">
         <h2 className="display" id="home-about-title">A little<br />{' '}about <em>me.</em></h2>
         <figure className="home-about-figure">
-          <AssetImage asset={devices} sizes="(max-width: 640px) 92vw, 34vw" />
+          <AssetImage asset={devices} eager sizes="(max-width: 640px) 92vw, 34vw" />
         </figure>
         <Action to="/about">More about me</Action>
       </div>

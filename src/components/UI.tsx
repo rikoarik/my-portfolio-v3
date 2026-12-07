@@ -1,7 +1,7 @@
 import { ArrowDown, ArrowRight, ArrowUpRight } from '@phosphor-icons/react';
 import { addTransitionType, startTransition, useSyncExternalStore, type ComponentProps, type CSSProperties, type FocusEvent, type KeyboardEvent, type MouseEvent as ReactMouseEvent, type PointerEvent, type ReactNode, type AriaAttributes } from 'react';
 import { Link, useNavigate } from 'react-router';
-import type { Asset } from '../content/projects';
+import { assetSrcSet, type Asset } from '../content/projects';
 
 export const ease = [0.22, 1, 0.36, 1] as const;
 const motionQuery = '(prefers-reduced-motion: reduce)';
@@ -92,17 +92,19 @@ export function SectionHeading({ children, aside }: { children: ReactNode; aside
 export function AssetImage({ asset, eager = false, sizes = '(max-width: 700px) 92vw, 720px' }: {
   asset: Asset; eager?: boolean; sizes?: string;
 }) {
+  const srcSet = assetSrcSet(asset);
   return <div className="image-frame" data-framing={asset.framing} data-orientation={asset.height > asset.width ? 'portrait' : undefined} style={{ '--asset-ratio': asset.width + '/' + asset.height } as CSSProperties}>
     <span className="image-fallback" aria-hidden="true">Image unavailable</span>
     <img
       src={asset.src}
-      srcSet={asset.small ? asset.small + ' 480w, ' + asset.src + ' ' + asset.width + 'w' : undefined}
-      sizes={asset.small ? sizes : undefined}
+      srcSet={srcSet}
+      sizes={srcSet ? sizes : undefined}
       alt={asset.alt}
       width={asset.width}
       height={asset.height}
       loading={eager ? 'eager' : 'lazy'}
       fetchPriority={eager ? 'high' : 'auto'}
+      decoding={eager ? 'sync' : 'async'}
       onError={(event) => { event.currentTarget.dataset.failed = 'true'; }}
       className="asset-image"
     />

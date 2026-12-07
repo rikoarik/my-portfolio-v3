@@ -5,7 +5,34 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#f4f3eb" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <link rel="stylesheet" href="/portfolio-loader.css" />
+    <link rel="preload" href="/fonts/Satoshi-Variable.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/InstrumentSerif-Italic.woff2" as="font" type="font/woff2" crossorigin />
+    <style>
+      @font-face{font-family:Satoshi;src:url('/fonts/Satoshi-Variable.woff2') format('woff2');font-style:normal;font-weight:300 900;font-display:swap}
+      .site-loader{--intro-gutter:clamp(24px,5vw,80px);position:fixed;inset:0;z-index:9999;display:grid;place-items:center;overflow:hidden;color:#242920;font-family:Satoshi,system-ui,sans-serif;pointer-events:none}
+      .site-loader__backdrop{position:absolute;inset:0;background:#f4f3eb}
+      .site-loader[hidden]{display:none}
+      .site-loader__reel{position:relative;display:block;width:min(45vw,720px,84svh);aspect-ratio:2.23;border-radius:clamp(3px,.6vw,7px);overflow:hidden}
+      .site-loader__reel img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 52%;mix-blend-mode:multiply;opacity:0;transition:opacity .18s linear}
+      .site-loader__reel img.is-active{opacity:1}
+      .site-loader__reel[data-snap] img{transition:none}
+      .site-loader__identity,.site-loader__caption{position:absolute;top:50%;translate:0 -50%;display:grid;gap:.3rem}
+      .site-loader__identity{left:var(--intro-gutter)}
+      .site-loader__identity strong{font-size:clamp(1.05rem,1.7vw,1.45rem);font-weight:710;letter-spacing:-.045em;line-height:1.08}
+      .site-loader__identity span,.site-loader__caption{color:#555b4d;font-size:.8rem}
+      .site-loader__caption{right:var(--intro-gutter);text-align:right}
+      .site-loader[data-state='buffering'] :is(.site-loader__reel,.site-loader__caption){visibility:hidden}
+      .site-loader[data-state='leaving'] .site-loader__backdrop{animation:intro-fade .42s ease-out both}
+      .site-loader[data-state='leaving'] :is(.site-loader__identity,.site-loader__caption){animation:intro-fade .27s ease-out both}
+      .site-loader[data-state='leaving'] .site-loader__reel{animation:intro-fade .3s ease-out .08s both}
+      .site-loader[data-state='leaving'][data-morph] .site-loader__reel{animation:none}
+      .site-loader[data-morph] .site-loader__reel img{mix-blend-mode:normal}
+      @keyframes intro-fade{to{opacity:0}}
+      @media (max-width:768px){.site-loader{--intro-gutter:16px}.site-loader__reel{width:min(36vw,80svh)}.site-loader__identity strong{font-size:.8rem}.site-loader__identity span,.site-loader__caption{font-size:.72rem}}
+      @media (max-width:640px){.site-loader{align-content:center;justify-items:center;row-gap:clamp(10px,3vw,16px)}.site-loader__identity{grid-row:1}.site-loader__reel{grid-row:2;aspect-ratio:1.89}.site-loader__caption{grid-row:3}.site-loader__identity,.site-loader__caption{position:relative;top:auto;translate:none;text-align:center;justify-items:center}.site-loader__identity strong{font-size:1rem}.site-loader__identity span,.site-loader__caption{font-size:.76rem}}
+      @media (max-height:460px){.site-loader__reel{width:min(48vw,66svh)}}
+      @media (prefers-reduced-motion:reduce){.site-loader{display:none}}
+    </style>
     <!--route-metadata-->
     <title>Arik Riko Prasetya — Software Engineer &amp; Product Builder</title>
   </head>
@@ -13,12 +40,12 @@
     <div class="site-loader" id="site-loader" hidden aria-hidden="true">
       <div class="site-loader__backdrop"></div>
       <div class="site-loader__reel">
-        <img src="/images/profile/marble-and-sapling.webp" width="720" height="406" class="is-active" fetchpriority="high" alt="" />
-        <img src="/images/profile/mountain-in-mist.webp" width="720" height="329" alt="" />
-        <img src="/images/profile/amber-knight.webp" width="720" height="328" alt="" />
-        <img src="/images/profile/glass-flame.webp" width="576" height="258" alt="" />
-        <img src="/images/profile/stone-maze.webp" width="576" height="259" alt="" />
-        <img src="/images/profile/breaking-wave.webp" width="576" height="258" alt="" />
+        <img src="/images/profile/marble-and-sapling.webp" srcset="/images/profile/marble-and-sapling-320.webp 320w, /images/profile/marble-and-sapling.webp 720w" sizes="(max-width: 768px) 36vw, min(45vw, 720px)" width="720" height="406" class="is-active" decoding="async" alt="" />
+        <img src="/images/profile/mountain-in-mist.webp" srcset="/images/profile/mountain-in-mist-320.webp 320w, /images/profile/mountain-in-mist.webp 720w" sizes="(max-width: 768px) 36vw, min(45vw, 720px)" width="720" height="329" fetchpriority="low" decoding="async" alt="" />
+        <img src="/images/profile/amber-knight.webp" srcset="/images/profile/amber-knight-320.webp 320w, /images/profile/amber-knight.webp 720w" sizes="(max-width: 768px) 36vw, min(45vw, 720px)" width="720" height="328" fetchpriority="low" decoding="async" alt="" />
+        <img src="/images/profile/glass-flame.webp" srcset="/images/profile/glass-flame-320.webp 320w, /images/profile/glass-flame.webp 576w" sizes="(max-width: 768px) 36vw, min(45vw, 720px)" width="576" height="258" fetchpriority="low" decoding="async" alt="" />
+        <img src="/images/profile/stone-maze.webp" srcset="/images/profile/stone-maze-320.webp 320w, /images/profile/stone-maze.webp 576w" sizes="(max-width: 768px) 36vw, min(45vw, 720px)" width="576" height="259" fetchpriority="low" decoding="async" alt="" />
+        <img src="/images/profile/breaking-wave.webp" srcset="/images/profile/breaking-wave-320.webp 320w, /images/profile/breaking-wave.webp 576w" sizes="(max-width: 768px) 36vw, min(45vw, 720px)" width="576" height="258" fetchpriority="low" decoding="async" alt="" />
       </div>
       <div class="site-loader__identity">
         <strong>Arik Riko Prasetya</strong>
@@ -37,12 +64,15 @@
           return;
         }
 
-        // The intro replays on every full page load; no session gating.
+        // The intro replays on every full page load; shortened on phones for faster LCP/Speed Index.
+        const compact = matchMedia('(max-width: 640px)').matches;
         const lifecycle = new AbortController();
         const listener = { signal: lifecycle.signal };
-        const MIN_DISPLAY = 2200;
-        const MAX_DISPLAY = 3000;
-        const MORPH_DURATION = 520;
+        const MIN_DISPLAY = compact ? 550 : 2200;
+        const MAX_DISPLAY = compact ? 1050 : 3000;
+        const MORPH_DURATION = compact ? 320 : 520;
+        const ROTATE_INTERVAL = compact ? 280 : 520;
+        const FALLBACK_DELAY = compact ? 250 : 900;
         let pageReady = false;
         let shownAt = 0;
         let active = 0;
@@ -67,22 +97,13 @@
           const inset = document.querySelector('.hero-inset');
           if (!inset) { exitTimer = setTimeout(remove, 450); return; }
 
-          // Keep the card fully opaque for the shot into the headline; the
-          // leaving-state fade only applies when there is no inset to land on.
           loader.dataset.morph = '';
-
-          // Finish any in-flight image dissolve instantly. Without this the
-          // card can carry a double exposure for the whole flight.
           reel.dataset.snap = '';
           void reel.offsetWidth;
           delete reel.dataset.snap;
 
-          // Hand the exact frame the reel is showing to the hero reel so it
-          // continues from the same image instead of hard-cutting to frame 1.
           document.documentElement.dataset.introFrame = live[active].getAttribute('src') || '';
 
-          // The reel already shares the inset's aspect ratio (see the loader
-          // stylesheet), so a uniform scale lands on the exact same crop.
           reel.style.borderRadius = getComputedStyle(inset).borderTopLeftRadius;
           const from = reel.getBoundingClientRect();
           const to = inset.getBoundingClientRect();
@@ -101,10 +122,11 @@
           loader.dataset.state = 'visible';
           shownAt = performance.now();
           rotateTimer = setInterval(() => {
+            if (live.length < 2) return;
             live[active].classList.remove('is-active');
             active = (active + 1) % live.length;
             live[active].classList.add('is-active');
-          }, 520);
+          }, ROTATE_INTERVAL);
           leaveTimer = pageReady
             ? setTimeout(leave, Math.max(0, MIN_DISPLAY - (performance.now() - shownAt)))
             : setTimeout(leave, MAX_DISPLAY);
@@ -124,25 +146,35 @@
 
         loader.dataset.state = 'buffering';
         loader.hidden = false;
-        fallbackTimer = setTimeout(start, 900);
-        void Promise.allSettled(images.map(image => image.decode())).then(results => {
-          const ready = images.filter((_, index) => results[index].status === 'fulfilled');
-          if (!ready.length) { remove(); return; }
-          if (ready[0] !== images[0]) {
-            images.forEach(image => image.classList.remove('is-active'));
-            if (loader.dataset.state === 'visible') {
-              // The fallback clock is already running; just swap the reel source.
-              active = active % ready.length;
-              ready[active].classList.add('is-active');
-              live = ready;
-              return;
+        fallbackTimer = setTimeout(start, FALLBACK_DELAY);
+        if (compact) {
+          images[0].decode().then(
+            () => { live = [images[0]]; clearTimeout(fallbackTimer); start(); },
+            () => { remove(); },
+          );
+          void Promise.allSettled(images.slice(1).map(image => image.decode())).then(results => {
+            const extra = images.slice(1).filter((_, index) => results[index].status === 'fulfilled');
+            if (extra.length) live = [images[0], ...extra];
+          });
+        } else {
+          void Promise.allSettled(images.map(image => image.decode())).then(results => {
+            const ready = images.filter((_, index) => results[index].status === 'fulfilled');
+            if (!ready.length) { remove(); return; }
+            if (ready[0] !== images[0]) {
+              images.forEach(image => image.classList.remove('is-active'));
+              if (loader.dataset.state === 'visible') {
+                active = active % ready.length;
+                ready[active].classList.add('is-active');
+                live = ready;
+                return;
+              }
+              ready[0].classList.add('is-active');
             }
-            ready[0].classList.add('is-active');
-          }
-          live = ready;
-          clearTimeout(fallbackTimer);
-          start();
-        });
+            live = ready;
+            clearTimeout(fallbackTimer);
+            start();
+          });
+        }
       })();
     </script>
     <div id="root"><!--app-html--></div>

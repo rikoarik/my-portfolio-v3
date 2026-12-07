@@ -1,3 +1,4 @@
+import '../styles/inner.css';
 import { useRef } from 'react';
 import ProjectCard from '../components/ProjectCard';
 import { Action, AssetImage, PageIntro, ProjectLink, SectionHeading } from '../components/UI';

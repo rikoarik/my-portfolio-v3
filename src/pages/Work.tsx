@@ -1,4 +1,6 @@
+import '../styles/inner.css';
 import { useSearchParams } from 'react-router';
+import MotionShell from '../components/MotionShell';
 import ProjectIndex from '../components/ProjectIndex';
 import { PageIntro } from '../components/UI';
 import { categoryNames, projects } from '../content/projects';
@@ -29,7 +31,7 @@ export default function Work() {
       <p role="status" className="sr-only">{items.length} {items.length === 1 ? 'project' : 'projects'}</p>
     </div>
     {items.length > 0
-      ? <div className="archive-showcase"><ProjectIndex items={items} /></div>
+      ? <MotionShell><div className="archive-showcase"><ProjectIndex items={items} /></div></MotionShell>
       : <div className="empty-state">
           <h2 className="display">No projects in this category.</h2>
           <button className="action action--outline" onClick={(event) => {

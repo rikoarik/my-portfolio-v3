@@ -14,6 +14,9 @@ export default defineConfig(({ mode }) => {
     resolve: {
       alias: { '@': resolve(root, 'src') },
     },
+    build: {
+      manifest: true,
+    },
     plugins: [
       react(),
       tailwind(),

@@ -9,9 +9,21 @@ export type Asset = {
   isConcept: boolean;
   provenance: string;
   small?: string;
+  medium?: string;
+  large?: string;
   caption?: string;
   framing?: 'contain';
 };
+
+export function assetSrcSet(asset: Asset) {
+  const candidates: string[] = [];
+  if (asset.small) candidates.push(asset.small + ' 480w');
+  if (asset.medium) candidates.push(asset.medium + ' 720w');
+  if (asset.large) candidates.push(asset.large + ' 1080w');
+  if (!candidates.length) return undefined;
+  candidates.push(asset.src + ' ' + asset.width + 'w');
+  return candidates.join(', ');
+}
 
 export function assetCaption(asset?: Asset) {
   return asset?.caption || (asset?.isConcept ? 'Concept visualization' : undefined);

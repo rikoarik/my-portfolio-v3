@@ -1,8 +1,7 @@
 import { ArrowUpRight } from '@phosphor-icons/react';
-import { m } from 'motion/react';
-import { useId, ViewTransition, type CSSProperties } from 'react';
-import { assetCaption, projectPath, type Asset, type Project } from '../content/projects';
-import { ease, ProjectLink } from './UI';
+import { useEffect, useId, useRef, ViewTransition, type CSSProperties } from 'react';
+import { assetCaption, assetSrcSet, projectPath, type Asset, type Project } from '../content/projects';
+import { ProjectLink, useReducedMotion } from './UI';
 
 const spreads = ['lead', 'wide', 'offset', 'split'] as const;
 type Spread = (typeof spreads)[number];
@@ -17,6 +16,8 @@ const mediaSizes: Record<Spread, string> = {
 function WorkVisual({ project, detail, spread }: { project: Project; detail?: Asset; spread: Spread }) {
   const cover = project.cover;
   const sizes = mediaSizes[spread];
+  const coverSrcSet = cover ? assetSrcSet(cover) : undefined;
+  const detailSrcSet = detail ? assetSrcSet(detail) : undefined;
 
   const artwork = cover
     ? (
@@ -24,8 +25,8 @@ function WorkVisual({ project, detail, spread }: { project: Project; detail?: As
         <span className="image-fallback" aria-hidden="true">Image unavailable</span>
         <img
           src={cover.src}
-          srcSet={cover.small ? cover.small + ' 480w, ' + cover.src + ' ' + cover.width + 'w' : undefined}
-          sizes={cover.small ? sizes : undefined}
+          srcSet={coverSrcSet}
+          sizes={coverSrcSet ? sizes : undefined}
           alt=""
           width={cover.width}
           height={cover.height}
@@ -37,8 +38,8 @@ function WorkVisual({ project, detail, spread }: { project: Project; detail?: As
         {detail ? (
           <img
             src={detail.src}
-            srcSet={detail.small ? detail.small + ' 480w, ' + detail.src + ' ' + detail.width + 'w' : undefined}
-            sizes={detail.small ? sizes : undefined}
+            srcSet={detailSrcSet}
+            sizes={detailSrcSet ? sizes : undefined}
             alt=""
             width={detail.width}
             height={detail.height}
@@ -75,14 +76,11 @@ function WorkEntry({ project, index, total }: { project: Project; index: number;
   const hoverDetail = cover?.framing === 'contain' ? undefined : detail;
 
   return (
-    <m.li
+    <li
       className="work-entry"
       data-spread={spread}
       data-has-detail={hoverDetail ? 'true' : undefined}
-      initial={{ y: 26 }}
-      whileInView={{ y: 0 }}
-      viewport={{ once: true, amount: 0.12 }}
-      transition={{ duration: 0.72, delay: spread === 'offset' ? 0.08 : 0, ease }}
+      data-work-reveal=""
     >
       <article className="work-entry-article">
         <ProjectLink to={projectPath(project)} className="work-entry-link" aria-labelledby={titleId}>
@@ -121,15 +119,49 @@ function WorkEntry({ project, index, total }: { project: Project; index: number;
           </div>
         </ProjectLink>
       </article>
-    </m.li>
+    </li>
   );
 }
 
 export default function WorkShowcase({ items }: { items: Project[] }) {
+  const listRef = useRef<HTMLOListElement>(null);
+  const reduced = useReducedMotion();
+
+  useEffect(() => {
+    const list = listRef.current;
+    if (!list || reduced || !window.IntersectionObserver || !Element.prototype.animate) return;
+
+    const animations = new Set<Animation>();
+    const observer = new IntersectionObserver(entries => {
+      for (const { target, isIntersecting } of entries) {
+        if (!isIntersecting) continue;
+        observer.unobserve(target);
+        const spread = (target as HTMLElement).dataset.spread;
+        const animation = target.animate(
+          [{ transform: 'translateY(26px)' }, { transform: 'none' }],
+          {
+            duration: 720,
+            delay: spread === 'offset' ? 80 : 0,
+            easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
+            fill: 'backwards',
+          },
+        );
+        animations.add(animation);
+        animation.onfinish = () => animations.delete(animation);
+      }
+    }, { threshold: 0.12 });
+
+    list.querySelectorAll('[data-work-reveal]').forEach(el => observer.observe(el));
+    return () => {
+      observer.disconnect();
+      animations.forEach(animation => animation.cancel());
+    };
+  }, [reduced, items]);
+
   if (!items.length) return null;
 
   return (
-    <ol className="work-showcase" role="list">
+    <ol ref={listRef} className="work-showcase" role="list">
       {items.map((project, index) => (
         <WorkEntry key={project.slug} project={project} index={index} total={items.length} />
       ))}

@@ -16,7 +16,9 @@
         "provenance": "Generated editorial mockup based on the earlier portfolio composition",
         "small": "/images/projects/member-app-ecosystem/editorial-mockup-v2-480.webp",
         "framing": "contain",
-        "caption": "Generated editorial mockup"
+        "caption": "Generated editorial mockup",
+        "medium": "/images/projects/member-app-ecosystem/editorial-mockup-v2-720.webp",
+        "large": "/images/projects/member-app-ecosystem/editorial-mockup-v2-1080.webp"
       },
       "context": "The Member App Ecosystem serves distinct communities through mobile fintech apps including MyBrawijaya and Sangu Lirboyo.",
       "role": "I contributed to mobile development and ongoing maintenance across the member apps.",
@@ -65,7 +67,9 @@
         "provenance": "Generated editorial mockup based on the earlier portfolio composition",
         "small": "/images/projects/merchant-solusinegeri/editorial-mockup-v2-480.webp",
         "framing": "contain",
-        "caption": "Generated editorial mockup"
+        "caption": "Generated editorial mockup",
+        "medium": "/images/projects/merchant-solusinegeri/editorial-mockup-v2-720.webp",
+        "large": "/images/projects/merchant-solusinegeri/editorial-mockup-v2-1080.webp"
       },
       "context": "The project brings payment workflows to merchants through an Android app used alongside dedicated payment hardware.",
       "role": "I worked on the Android merchant-payment application.",
@@ -189,7 +193,9 @@
         "provenance": "Generated editorial mockup based on the original public product screenshots",
         "small": "/images/projects/dexotic-lms/editorial-mockup-v2-480.webp",
         "framing": "contain",
-        "caption": "Generated editorial mockup"
+        "caption": "Generated editorial mockup",
+        "medium": "/images/projects/dexotic-lms/editorial-mockup-v2-720.webp",
+        "large": "/images/projects/dexotic-lms/editorial-mockup-v2-1080.webp"
       },
       "gallery": [
         {
@@ -246,7 +252,9 @@
         "provenance": "Generated editorial mockup based on the original public product screenshots",
         "small": "/images/projects/rilis-by-dexotic/editorial-mockup-v2-480.webp",
         "framing": "contain",
-        "caption": "Generated editorial mockup"
+        "caption": "Generated editorial mockup",
+        "medium": "/images/projects/rilis-by-dexotic/editorial-mockup-v2-720.webp",
+        "large": "/images/projects/rilis-by-dexotic/editorial-mockup-v2-1080.webp"
       },
       "gallery": [
         {
@@ -289,7 +297,9 @@
         "provenance": "Generated editorial mockup based on the original public product screenshots",
         "small": "/images/projects/ritel-pos/editorial-mockup-v2-480.webp",
         "framing": "contain",
-        "caption": "Generated editorial mockup"
+        "caption": "Generated editorial mockup",
+        "medium": "/images/projects/ritel-pos/editorial-mockup-v2-720.webp",
+        "large": "/images/projects/ritel-pos/editorial-mockup-v2-1080.webp"
       },
       "context": "Ritel POS brings the checkout counter, inventory, and customer workflows into the same product scope.",
       "role": "I’m working on the product through Dexotic Factory. The scope includes point of sale, inventory, CRM, and customer ordering.",
@@ -347,7 +357,9 @@
         "provenance": "Generated editorial mockup based on the earlier portfolio composition",
         "small": "/images/projects/puas-hub/editorial-mockup-v2-480.webp",
         "framing": "contain",
-        "caption": "Generated editorial mockup"
+        "caption": "Generated editorial mockup",
+        "medium": "/images/projects/puas-hub/editorial-mockup-v2-720.webp",
+        "large": "/images/projects/puas-hub/editorial-mockup-v2-1080.webp"
       },
       "context": "PUAS Hub brings bill payments and prepaid services together in a mobile app.",
       "role": "I contributed to mobile development as a freelancer.",
@@ -530,7 +542,9 @@
         "provenance": "Generated editorial mockup based on the earlier portfolio composition",
         "small": "/images/projects/explore-bojonegoro/editorial-mockup-v2-480.webp",
         "framing": "contain",
-        "caption": "Generated editorial mockup"
+        "caption": "Generated editorial mockup",
+        "medium": "/images/projects/explore-bojonegoro/editorial-mockup-v2-720.webp",
+        "large": "/images/projects/explore-bojonegoro/editorial-mockup-v2-1080.webp"
       },
       "context": "I explored how a geographic information system on Android could present tourism destinations in Bojonegoro.",
       "technicalApproach": "The academic project used Rapid Application Development. The Android application and admin code are available in separate repositories.",

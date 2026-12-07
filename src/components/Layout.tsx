@@ -1,15 +1,33 @@
 import { ArrowRight, ArrowUpRight } from '@phosphor-icons/react';
-import { lazy, Suspense, useEffect, useLayoutEffect, useRef, useState, type MouseEvent } from 'react';
+import { lazy, Suspense, useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore, type MouseEvent } from 'react';
 import { Link, NavLink, Outlet, useLocation, useNavigationType } from 'react-router';
 import { profile } from '../content/profile';
 import { IrisTransitionProvider, useIrisNavigate } from './IrisTransition';
 import ArikSprout from './ArikSprout';
 import FooterReveal, { useFooterRevealState } from './FooterReveal';
 import { useFramedParallax } from './FramedParallax';
+import { useFinePointer } from './UI';
 import type { Critter } from './ui/fuzzy-critter-footer';
-import { MagneticCursor } from '@/components/ui/magnetic-cursor';
 
 const FuzzyCritterFooter = lazy(() => import('./ui/fuzzy-critter-footer'));
+const LazyMagneticCursor = lazy(() =>
+  import('@/components/ui/magnetic-cursor').then(mod => ({ default: mod.MagneticCursor })),
+);
+
+const subscribeNoop = () => () => {};
+const isNonTouch = () => !('ontouchstart' in window || navigator.maxTouchPoints > 0);
+const isNonTouchServer = () => false;
+
+function DesktopMagneticCursor({ refreshKey }: { refreshKey: string }) {
+  const finePointer = useFinePointer();
+  const nonTouch = useSyncExternalStore(subscribeNoop, isNonTouch, isNonTouchServer);
+  if (!finePointer || !nonTouch) return null;
+  return <Suspense fallback={null}>
+    <LazyMagneticCursor refreshKey={refreshKey} cursorSize={24} magneticFactor={0.2} blendMode="exclusion">
+      {null}
+    </LazyMagneticCursor>
+  </Suspense>;
+}
 
 const navLinks = [
   { to: '/work', label: 'Work' },
@@ -73,8 +91,8 @@ const footerColumns = [
     title: 'Elsewhere',
     links: [
       { label: 'GitHub', href: profile.github },
-      { label: 'Dexotic', href: profile.dexotic },
-      { label: 'Portfolio', href: profile.portfolio },
+      { label: 'LinkedIn', href: profile.linkedin },
+      { label: 'Instagram', href: profile.instagram },
     ],
   },
   {
@@ -168,9 +186,24 @@ function RouteFocus() {
   useLayoutEffect(() => {
     const last = previous.current;
     previous.current = location;
+    let observer: MutationObserver | undefined;
     if (last?.key !== location.key && last) {
       if (last.pathname !== location.pathname) {
-        document.querySelector<HTMLElement>('main h1')?.focus({ preventScroll: true });
+        const focusHeading = () => {
+          const heading = document.querySelector<HTMLElement>('main h1');
+          if (!heading) return false;
+          heading.focus({ preventScroll: true });
+          return true;
+        };
+        if (!focusHeading()) {
+          const main = document.getElementById('main');
+          if (main) {
+            observer = new MutationObserver(() => {
+              if (focusHeading()) observer?.disconnect();
+            });
+            observer.observe(main, { childList: true, subtree: true });
+          }
+        }
       }
       if (!location.hash && (navigation === 'POP' || last.pathname !== location.pathname)) {
         window.scrollTo(0, navigation === 'POP' ? (positions.current.get(location.key) ?? 0) : 0);
@@ -181,11 +214,14 @@ function RouteFocus() {
       target?.focus({ preventScroll: true });
       target?.scrollIntoView();
     }
+    return () => observer?.disconnect();
+  }, [location, navigation]);
+
+  useEffect(() => {
     const save = () => { positions.current.set(location.key, window.scrollY); };
-    save();
     window.addEventListener('scroll', save, { passive: true });
     return () => window.removeEventListener('scroll', save);
-  }, [location, navigation]);
+  }, [location.key]);
   return null;
 }
 
@@ -193,14 +229,15 @@ export default function Layout() {
   const { pathname } = useLocation();
   useFramedParallax(pathname);
   return <IrisTransitionProvider>
-    <MagneticCursor refreshKey={pathname} cursorSize={24} magneticFactor={0.2} blendMode="exclusion">
-      <a className="skip-link" href="#main">Skip to content</a>
-      <Header />
-      <main id="main" tabIndex={-1} key={pathname}>
+    <DesktopMagneticCursor refreshKey={pathname} />
+    <a className="skip-link" href="#main">Skip to content</a>
+    <Header />
+    <main id="main" tabIndex={-1} key={pathname}>
+      <Suspense fallback={null}>
         <Outlet />
-      </main>
-      <FooterReveal><Footer /></FooterReveal>
-      <RouteFocus />
-    </MagneticCursor>
+      </Suspense>
+    </main>
+    <FooterReveal><Footer /></FooterReveal>
+    <RouteFocus />
   </IrisTransitionProvider>;
 }

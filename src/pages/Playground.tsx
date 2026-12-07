@@ -1,8 +1,10 @@
+import '../styles/interest.css';
 import { ArrowDown, ArrowLeft, ArrowRight, X } from '@phosphor-icons/react';
 import { m } from 'motion/react';
 import { useRef, useState, useSyncExternalStore, type KeyboardEvent } from 'react';
 import { flushSync } from 'react-dom';
 import { Action, useReducedMotion } from '../components/UI';
+import MotionShell from '../components/MotionShell';
 import { useArchiveMotion, useInterestMotion } from '../components/InterestMotion';
 import { TiltedGridHero } from '../components/ui/tilted-grid-hero';
 import { bandOrder, chapters, journey, photos, photoSmall, photoSrc, type Photo } from '../content/interest';
@@ -40,7 +42,6 @@ function Hero() {
       <div className="interest-hero-backdrop" aria-hidden="true">
         <div className="interest-hero-band">
           <TiltedGridHero
-            className="h-full w-full"
             images={bandImages}
             speed={preset === 'short' ? 3.4 : preset === 'narrow' ? 3.6 : preset === 'mid' ? 4.1 : 4.4}
             tileHeight={preset === 'short' ? 18 : preset === 'narrow' ? 21 : preset === 'mid' ? 23 : 25}
@@ -217,7 +218,7 @@ export default function Playground() {
     move(event.key === 'ArrowLeft' ? -1 : 1);
   }
 
-  return <div ref={root} className="interest-page">
+  return <MotionShell><div ref={root} className="interest-page">
     <Hero />
     <ChapterRail active={chapter} />
 
@@ -308,5 +309,5 @@ export default function Playground() {
         </div>
       </div>
     </dialog>
-  </div>;
+  </div></MotionShell>;
 }

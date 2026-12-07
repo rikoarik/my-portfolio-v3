@@ -1,4 +1,3 @@
-import { animate } from 'motion/react';
 import { createContext, useCallback, useContext, useLayoutEffect, useRef, type ReactNode } from 'react';
 import { useLocation, useNavigate } from 'react-router';
 import { useReducedMotion } from './UI';
@@ -8,16 +7,20 @@ type IrisNavigate = (to: string, point?: IrisPoint) => void;
 
 const IrisContext = createContext<IrisNavigate | null>(null);
 
-const COVER = { duration: 0.46, ease: [0.76, 0, 0.24, 1] as [number, number, number, number] };
-const REVEAL = { duration: 0.56, ease: [0.22, 1, 0.36, 1] as [number, number, number, number] };
+const COVER = { duration: 460, easing: 'cubic-bezier(0.76, 0, 0.24, 1)' };
+const REVEAL = { duration: 560, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' };
 
 const frame = () => new Promise<void>(resolve => requestAnimationFrame(() => resolve()));
 const nextPaint = () => new Promise<void>(resolve => requestAnimationFrame(() => requestAnimationFrame(() => resolve())));
 const pathOf = (to: string) => to.split(/[?#]/)[0] || '/';
 
-async function play(node: HTMLElement, clipPath: string, transition: { duration: number; ease: [number, number, number, number] }) {
+async function play(node: HTMLElement, from: string, to: string, timing: { duration: number; easing: string }) {
+  if (!node.animate) { node.style.clipPath = to; return; }
   try {
-    await animate(node, { clipPath }, transition).finished;
+    const animation = node.animate([{ clipPath: from }, { clipPath: to }], { ...timing, fill: 'forwards' });
+    await animation.finished;
+    node.style.clipPath = to;
+    animation.cancel();
   } catch {
     // An interrupted animation should never trap the page behind the curtain.
   }
@@ -60,15 +63,15 @@ export function IrisTransitionProvider({ children }: { children: ReactNode }) {
     node.dataset.phase = 'cover';
 
     try {
-      await play(node, covered, COVER);
+      await play(node, closed, covered, COVER);
       navigate(to);
 
       const deadline = performance.now() + 1600;
-      while (pathRef.current !== pathOf(to) && performance.now() < deadline) await frame();
+      while ((pathRef.current !== pathOf(to) || !document.querySelector('main h1')) && performance.now() < deadline) await frame();
       await nextPaint();
 
       node.dataset.phase = 'reveal';
-      await play(node, closed, REVEAL);
+      await play(node, covered, closed, REVEAL);
     } finally {
       node.style.clipPath = 'circle(0px at 50% 50%)';
       node.dataset.phase = 'idle';

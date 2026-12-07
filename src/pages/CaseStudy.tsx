@@ -1,3 +1,4 @@
+import '../styles/inner.css';
 import { CaretRight as ChevronRight } from '@phosphor-icons/react';
 import { Link, useParams } from 'react-router';
 import Gallery, { GalleryGrid, GalleryImage } from '../components/Gallery';

@@ -1,5 +1,4 @@
 import * as React from 'react';
-import { cn } from '@/lib/utils';
 
 /* ── the curved row ──────────────────────────────────────────────
  * Scroll Tilted Grid turned on its side, with the tilt drawn as a curve.
@@ -228,7 +227,7 @@ export function TiltedGridHero({
   return (
     <div
       ref={ref}
-      className={cn('relative overflow-hidden', className)}
+      className={className ? `tgh-root ${className}` : 'tgh-root'}
       {...props}
       style={{ containerType: 'size', ...props.style }}
     >
@@ -236,7 +235,7 @@ export function TiltedGridHero({
 
       <div
         aria-hidden
-        className="pointer-events-none absolute inset-0 transition-opacity duration-500"
+        className="tgh-stage"
         style={{
           opacity: layout ? 1 : 0,
           // A shared vanishing point on the row's centre line, so the ends
@@ -257,7 +256,7 @@ export function TiltedGridHero({
           return (
             <div
               key={t}
-              className={cn(tile, 'absolute')}
+              className={`${tile} tgh-tile`}
               style={{
                 left: `calc(50% - ${u(aspectRatio / 2)})`,
                 top: `calc(${axis}% - ${u(0.5)})`,
@@ -290,11 +289,11 @@ export function TiltedGridHero({
               {Array.from({ length: SLICES }, (_, k) => (
                 <div
                   key={k}
-                  className={cn(
-                    'absolute top-0 overflow-hidden bg-white/10',
-                    k === 0 && 'rounded-l-[3px]',
-                    k === SLICES - 1 && 'rounded-r-[3px]',
-                  )}
+                  className={
+                    'tgh-slice' +
+                    (k === 0 ? ' tgh-slice--first' : '') +
+                    (k === SLICES - 1 ? ' tgh-slice--last' : '')
+                  }
                   style={{
                     // Every strip starts at the tile's centre and is turned
                     // round the axis to its own place on the arc.
@@ -315,7 +314,7 @@ export function TiltedGridHero({
                       src={img.src}
                       alt={k === 0 ? (img.alt ?? '') : ''}
                       draggable={false}
-                      className="absolute top-0 max-w-none object-cover"
+                      className="tgh-slice-img"
                       style={{
                         left: u(-k * share),
                         width: u(aspectRatio),

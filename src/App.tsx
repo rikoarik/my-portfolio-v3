@@ -1,19 +1,23 @@
-import { Suspense, lazy } from 'react';
-import { LazyMotion, domMax, MotionConfig } from 'motion/react';
+import { Suspense, type ComponentType } from 'react';
 import { Navigate, Route, Routes, useLocation } from 'react-router';
 import Layout from './components/Layout';
-import { useReducedMotion } from './components/UI';
 import { getMetadata } from './content/routes';
-import CaseStudy from './pages/CaseStudy';
-import Home from './pages/Home';
-import { About, Contact, Dexotic, NotFound, Services } from './pages/OtherPages';
-import Playground from './pages/Playground';
-import Work from './pages/Work';
 
-const Admin = lazy(() => import('./pages/Admin'));
+export type AppPages = {
+  Home: ComponentType;
+  Work: ComponentType;
+  CaseStudy: ComponentType;
+  About: ComponentType;
+  Services: ComponentType;
+  Dexotic: ComponentType;
+  Contact: ComponentType;
+  NotFound: ComponentType;
+  Playground: ComponentType;
+  Admin: ComponentType;
+};
 
 function AdminLoading() {
-  return <div className="grid min-h-dvh place-items-center bg-[#f4f3eb] text-sm text-[#555b4d]">Loading the content manager…</div>;
+  return <div className="admin-loading">Loading the content manager…</div>;
 }
 
 /** Keeps the old /playground URL working without tripping StaticRouter during prerender. */
@@ -43,26 +47,24 @@ function Metadata({ origin }: { origin?: string }) {
   </>;
 }
 
-export default function App({ origin }: { origin?: string }) {
-  const reduced = useReducedMotion();
-  return <LazyMotion features={domMax} strict>
-    <MotionConfig reducedMotion={reduced ? 'always' : 'never'}>
-      <Metadata origin={origin} />
-      <Routes>
-        <Route path="admin" element={<Suspense fallback={<AdminLoading />}><Admin /></Suspense>} />
-        <Route element={<Layout />}>
-          <Route index element={<Home />} />
-          <Route path="work" element={<Work />} />
-          <Route path="work/:slug" element={<CaseStudy />} />
-          <Route path="services" element={<Services />} />
-          <Route path="about" element={<About />} />
-          <Route path="interest" element={<Playground />} />
-          <Route path="playground" element={<LegacyInterest />} />
-          <Route path="dexotic" element={<Dexotic />} />
-          <Route path="contact" element={<Contact />} />
-          <Route path="*" element={<NotFound />} />
-        </Route>
-      </Routes>
-    </MotionConfig>
-  </LazyMotion>;
+export default function App({ origin, pages }: { origin?: string; pages: AppPages }) {
+  const { Home, Work, CaseStudy, About, Services, Dexotic, Contact, NotFound, Playground, Admin } = pages;
+  return <>
+    <Metadata origin={origin} />
+    <Routes>
+      <Route path="admin" element={<Suspense fallback={<AdminLoading />}><Admin /></Suspense>} />
+      <Route element={<Layout />}>
+        <Route index element={<Home />} />
+        <Route path="work" element={<Work />} />
+        <Route path="work/:slug" element={<CaseStudy />} />
+        <Route path="services" element={<Services />} />
+        <Route path="about" element={<About />} />
+        <Route path="interest" element={<Playground />} />
+        <Route path="playground" element={<LegacyInterest />} />
+        <Route path="dexotic" element={<Dexotic />} />
+        <Route path="contact" element={<Contact />} />
+        <Route path="*" element={<NotFound />} />
+      </Route>
+    </Routes>
+  </>;
 }

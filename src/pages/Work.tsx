@@ -21,7 +21,7 @@ export default function Work() {
   }
 
   return <div className="shell inner-page">
-    <PageIntro description="Mobile products, business software I’m building, and experiments that help me explore new ideas.">Work</PageIntro>
+    <PageIntro description="Case studies from my work on Android and Flutter apps, fintech payments, and business software for attendance and retail.">Work</PageIntro>
     <div className="archive-toolbar">
       <div className="filter-bar" aria-label="Filter projects" role="group">
         {Object.entries(filters).map(([key, label]) => <button key={key} type="button" aria-pressed={key === active} onClick={() => filter(key)}>{label}</button>)}

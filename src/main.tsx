@@ -10,12 +10,12 @@ if (!root) throw new Error('Missing application root');
 // Pre-rendered pages provide correct content and metadata on direct entry.
 document.head.querySelectorAll('[data-prerender], title').forEach(node => node.remove());
 
-function ClientApp() {
+function ClientApp({ origin }: { origin?: string }) {
   useLayoutEffect(() => {
     document.getElementById('site-loader')?.dispatchEvent(new Event('portfolio:ready'));
   }, []);
 
-  return <BrowserRouter useTransitions><App /></BrowserRouter>;
+  return <BrowserRouter useTransitions><App origin={origin} /></BrowserRouter>;
 }
 
-createRoot(root).render(<ClientApp />);
+createRoot(root).render(<ClientApp origin={root.dataset.siteOrigin} />);

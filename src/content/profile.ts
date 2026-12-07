@@ -6,6 +6,8 @@ export type Profile = {
   location: string;
   email: string;
   github: string;
+  linkedin: string;
+  instagram: string;
   dexotic: string;
   portfolio: string;
   intro: string;

@@ -21,29 +21,33 @@ function LegacyInterest() {
   return typeof window === 'undefined' ? null : <Navigate to="/interest" replace />;
 }
 
-function Metadata() {
+function Metadata({ origin }: { origin?: string }) {
   const { pathname } = useLocation();
-  const meta = getMetadata(pathname);
+  const meta = getMetadata(pathname, origin);
   return <>
     <title>{meta.title}</title>
     <meta name="description" content={meta.description} />
+    {meta.canonical && <link rel="canonical" href={meta.canonical} />}
     <meta property="og:title" content={meta.title} />
     <meta property="og:description" content={meta.description} />
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content={meta.type} />
     <meta property="og:site_name" content={meta.siteName} />
+    {meta.canonical && <meta property="og:url" content={meta.canonical} />}
     <meta property="og:image" content={meta.image} />
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta property="og:image:alt" content="Arik Riko Prasetya — Software Engineer and Product Builder" />
-    {meta.noIndex && <meta name="robots" content="noindex" />}
-    {meta.person && <script type="application/ld+json">{JSON.stringify(meta.person)}</script>}
+    <meta property="og:image:alt" content={meta.imageAlt} />
+    <meta property="og:image:width" content={String(meta.imageWidth)} />
+    <meta property="og:image:height" content={String(meta.imageHeight)} />
+    <meta name="twitter:card" content={meta.imageHeight > meta.imageWidth ? 'summary' : 'summary_large_image'} />
+    <meta name="robots" content={!origin || meta.noIndex ? 'noindex' : 'max-image-preview:large'} />
+    {meta.structuredData && <script type="application/ld+json">{JSON.stringify(meta.structuredData).replace(/</g, '\\u003c')}</script>}
   </>;
 }
 
-export default function App() {
+export default function App({ origin }: { origin?: string }) {
   const reduced = useReducedMotion();
   return <LazyMotion features={domMax} strict>
     <MotionConfig reducedMotion={reduced ? 'always' : 'never'}>
-      <Metadata />
+      <Metadata origin={origin} />
       <Routes>
         <Route path="admin" element={<Suspense fallback={<AdminLoading />}><Admin /></Suspense>} />
         <Route element={<Layout />}>

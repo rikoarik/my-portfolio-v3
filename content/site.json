@@ -2,23 +2,23 @@
   "pages": [
     {
       "path": "/",
-      "title": "Arik Riko Prasetya — Software Engineer & Product Builder",
-      "description": "Portfolio of Arik Riko Prasetya, a software engineer and product builder working across mobile engineering, fintech, and business software."
+      "title": "Arik Riko Prasetya — Mobile Software Engineer",
+      "description": "Arik Riko Prasetya builds Flutter and Android apps for fintech and payments, plus attendance and retail software through Dexotic Factory."
     },
     {
       "path": "/work",
-      "title": "Work",
-      "description": "Explore Arik’s professional mobile work, business products, and experiments."
+      "title": "Mobile, Fintech & Business Software Projects",
+      "description": "Explore case studies on multi-tenant fintech apps, QRIS merchant payments, the Dexotic HR attendance app, and retail software."
     },
     {
       "path": "/services",
-      "title": "Services",
+      "title": "Mobile App & Fintech Development Services",
       "description": "Mobile apps, fintech and payment flows, backend APIs, business software, and web interfaces built by Arik Riko Prasetya."
     },
     {
       "path": "/about",
-      "title": "About",
-      "description": "Meet Arik Riko Prasetya, a mobile software engineer working on fintech, Android apps, and operations software at Dexotic Factory."
+      "title": "About & Experience",
+      "description": "Get to know Arik Riko Prasetya, an Indonesia-based mobile engineer working on fintech at PT Teknologi Kartu Indonesia and workforce software at Dexotic Factory."
     },
     {
       "path": "/interest",
@@ -28,7 +28,7 @@
     {
       "path": "/dexotic",
       "title": "Dexotic Factory",
-      "description": "Learn about the business software Arik is building through Dexotic Factory."
+      "description": "Explore Dexotic Factory products for employee attendance, retail checkout, course delivery, and Android app releases."
     },
     {
       "path": "/contact",

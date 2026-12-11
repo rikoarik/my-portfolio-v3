@@ -6,6 +6,7 @@ import { IrisTransitionProvider, useIrisNavigate } from './IrisTransition';
 import ArikSprout from './ArikSprout';
 import FooterReveal, { useFooterRevealState } from './FooterReveal';
 import { useFramedParallax } from './FramedParallax';
+import StaggeredMenu from './StaggeredMenu';
 import { useFinePointer } from './UI';
 import type { Critter } from './ui/fuzzy-critter-footer';
 
@@ -55,6 +56,17 @@ function useSiteLinkHandoff() {
   };
 }
 
+const mobileMenuItems = [
+  ...navLinks.map(link => ({ label: link.label, ariaLabel: link.label, link: link.to })),
+  { label: 'Get in touch', ariaLabel: 'Get in touch', link: '/contact' },
+];
+
+const mobileSocialItems = [
+  { label: 'GitHub', link: profile.github },
+  { label: 'LinkedIn', link: profile.linkedin },
+  { label: 'Instagram', link: profile.instagram },
+];
+
 function Header() {
   const contactLabel = 'Get in touch';
   const handoff = useSiteLinkHandoff();
@@ -64,7 +76,7 @@ function Header() {
       <Link to="/" className="wordmark" aria-label="Arik Riko Prasetya, home" data-magnetic="">
         <ArikSprout />arik<span>.</span>
       </Link>
-      <nav className="header-nav" aria-label="Primary">
+      <nav className="header-nav header-nav--desktop" aria-label="Primary">
         {navLinks.map(link => <NavLink key={link.to} to={link.to} data-magnetic="">
           <span className="header-nav-label"><span>{link.label}</span></span>
         </NavLink>)}
@@ -74,6 +86,25 @@ function Header() {
           <span className="header-contact-reveal" aria-hidden="true" data-label={contactLabel}><ArrowRight size={16} weight="bold" /></span>
         </NavLink>
       </nav>
+      <div className="header-mobile-menu">
+        <StaggeredMenu
+          position="right"
+          isFixed
+          className="site-mobile-menu"
+          items={mobileMenuItems}
+          socialItems={mobileSocialItems}
+          displaySocials
+          displayItemNumbering
+          colors={['#dce9a3', '#ced0c2', '#3d533d']}
+          menuButtonColor="#242920"
+          openMenuButtonColor="#242920"
+          accentColor="#3d533d"
+          changeMenuColorOnOpen={false}
+          headerLeft={<Link to="/" className="wordmark mobile-wordmark" aria-label="Arik Riko Prasetya, home">
+            <ArikSprout />arik<span>.</span>
+          </Link>}
+        />
+      </div>
     </div>
   </header>;
 }

@@ -102,20 +102,32 @@ test('project covers and screenshots use a shared gallery without duplicating th
 test('mobile header links open Playground and Contact', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/');
-  const nav = page.getByRole('navigation', { name: 'Primary' });
-  await expect(nav.getByRole('link')).toHaveText(['Work', 'Services', 'About', 'My Interest', 'Get in touch']);
-  const interest = nav.getByRole('link', { name: 'My Interest' });
+  await expect(page.getByRole('button', { name: 'Open menu' })).toBeVisible();
+  await page.getByRole('button', { name: 'Open menu' }).click();
+  await expect(page.getByRole('button', { name: 'Close menu' })).toHaveAttribute('aria-expanded', 'true');
+  const panel = page.getByRole('complementary', { name: 'Mobile navigation' });
+  await expect(panel).toBeVisible();
+  await expect(panel.getByRole('link')).toHaveText(['Work', 'Services', 'About', 'My Interest', 'Get in touch', 'GitHub', 'LinkedIn', 'Instagram']);
+  const interest = panel.getByRole('link', { name: 'My Interest' });
   await interest.click();
   await expect(page.getByRole('heading', { name: /off the clock/i, level: 1 })).toBeFocused();
-  await expect(interest).toHaveAttribute('aria-current', 'page');
+  await page.getByRole('button', { name: 'Open menu' }).click();
+  await expect(page.getByRole('button', { name: 'Close menu' })).toHaveAttribute('aria-expanded', 'true');
+  await expect(page.getByRole('complementary', { name: 'Mobile navigation' }).getByRole('link', { name: 'My Interest' })).toHaveAttribute('aria-current', 'page');
+  await page.getByRole('button', { name: 'Close menu' }).click();
+  await expect(page.getByRole('button', { name: 'Open menu' })).toHaveAttribute('aria-expanded', 'false');
+  await expect(page.locator('#staggered-menu-panel')).toHaveAttribute('aria-hidden', 'true');
   await expect(page.locator('.interest-hero-pin')).toBeVisible();
   await expect(page.locator('.archive-card')).toHaveCount(interestPhotos.length);
   await expect(page.locator('.iris-curtain')).toHaveAttribute('data-active', 'false');
-  const contact = nav.getByRole('link', { name: 'Get in touch' });
+  await page.getByRole('button', { name: 'Open menu' }).click();
+  await expect(page.getByRole('button', { name: 'Close menu' })).toHaveAttribute('aria-expanded', 'true');
+  const contact = page.getByRole('complementary', { name: 'Mobile navigation' }).getByRole('link', { name: 'Get in touch' });
   await contact.click();
   await expect(page).toHaveURL(/\/contact$/);
   await expect(page.getByRole('heading', { name: 'Let’s get in touch', level: 1 })).toBeFocused();
-  await expect(contact).toHaveAttribute('aria-current', 'page');
+  await page.getByRole('button', { name: 'Open menu' }).click();
+  await expect(page.getByRole('complementary', { name: 'Mobile navigation' }).getByRole('link', { name: 'Get in touch' })).toHaveAttribute('aria-current', 'page');
 });
 
 test('archive keeps every frame at its native ratio in a multi-column wall', async ({ page }) => {
@@ -359,6 +371,21 @@ test('header navigation covers the page with an iris from the click', async ({ p
   await expect(page.getByRole('heading', { level: 1 })).toBeFocused();
   await expect(curtain).toHaveAttribute('data-phase', 'idle');
   await expect(curtain).toHaveAttribute('data-active', 'false');
+});
+
+test('mobile staggered menu closes with Escape and locks scroll, without slide under reduced motion', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/');
+  await page.getByRole('button', { name: 'Open menu' }).click();
+  await expect(page.getByRole('button', { name: 'Close menu' })).toHaveAttribute('aria-expanded', 'true');
+  await expect(page.getByRole('complementary', { name: 'Mobile navigation' })).toBeVisible();
+  expect(await page.evaluate(() => document.body.style.overflow)).toBe('hidden');
+  expect(await page.locator('.staggered-menu-panel').evaluate(node => getComputedStyle(node).transform)).toBe('matrix(1, 0, 0, 1, 0, 0)');
+  await page.keyboard.press('Escape');
+  await expect(page.getByRole('button', { name: 'Open menu' })).toHaveAttribute('aria-expanded', 'false');
+  await expect.poll(() => page.evaluate(() => document.body.style.overflow)).not.toBe('hidden');
+  await expect(page.getByRole('button', { name: 'Open menu' })).toBeFocused();
 });
 
 test('header navigation skips the curtain when motion is reduced', async ({ page }) => {

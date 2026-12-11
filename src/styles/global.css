@@ -751,11 +751,17 @@ main:focus, h1:focus { outline: none; }
   .footer-static-copy { grid-column: 1/-1; }
 }
 
-/* Five nav items need a second row on phones before they collide. */
-@media (max-width: 520px) {
-  :root { --nav-height: 88px; }
-  .header-inner { display: grid; grid-template: repeat(2, 44px) / minmax(0, 1fr); gap: 0; }
-  .header-nav { justify-content: space-between; }
+@media (min-width: 771px) {
+  .header-mobile-menu { display: none; }
+}
+
+@media (max-width: 770px) {
+  .site-header .header-nav--desktop { display: none; }
+  /* The mobile menu renders its own wordmark above the panel; hide the in-flow one. */
+  .header-inner > .wordmark { display: none; }
+  .header-mobile-menu { display: block; width: 100%; height: var(--nav-height); }
+  .site-mobile-menu { font-family: var(--sans); }
+  .mobile-wordmark { pointer-events: auto; }
 }
 
 @media (prefers-reduced-motion: reduce) {

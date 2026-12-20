@@ -1,8 +1,8 @@
 # Content manager
 
-A small local CMS for the portfolio. It runs inside the Vite dev server at
-`http://127.0.0.1:5173/admin`, edits the JSON files in `content/`, and never
-ships a write API to the production build.
+[Production admin](https://arkdev.my.id/admin) manages AI Chat. Sign in with the production password, update the connection or Markdown, then click **Simpan**. No rebuild is needed. See [AI configuration](CHAT.md) for storage, access and recovery.
+
+The local CMS at `http://127.0.0.1:5173/admin` also edits portfolio content and uploads images. The instructions below describe this local CMS.
 
 ## Start
 
@@ -31,9 +31,12 @@ chunk is fetched. The site's intro reel is skipped on `/admin`.
 | Profile | `content/profile.json` | Home, About, footer |
 | Services | `content/services.json` | `/services` |
 | Pages & SEO | `content/site.json` | browser titles and descriptions |
+| AI Chat | `content/chat/rules.md`, `content/chat/knowledge.md` and a private local connection file | Floating portfolio assistant |
+
+See [Chat settings](CHAT.md) for provider configuration and how to update the assistant. The CMS never returns a stored API key. Configure the live provider separately in the production admin.
 
 The photography archive on `/interest` is still code-managed in
-`src/content/interest.ts` (an Instagram export with 49 frames, chapters, and
+`src/content/interest.ts` (an Instagram export with 37 unique frames, chapters, and
 scattered hero positions). It is intentionally left out of the CMS until that
 page's redesign settles; wiring it up would mean moving that data into JSON.
 
@@ -42,6 +45,10 @@ the site as soon as a file changes, so edits are visible immediately in dev.
 
 Renaming a project slug also updates `relatedSlugs` and service proof links in
 the draft. Both sections are marked unsaved, so save them together.
+
+## Find and edit content
+
+Use **Search projects** to filter by title, slug, category or status. On narrow screens click **Switch** first. Use **Overview** for card details, **Story** for your contribution, **Media** for the cover and gallery, and **Links** to select related projects by name. **Pages & SEO** shows a search preview for the selected page.
 
 ## Images
 
@@ -57,7 +64,7 @@ The content manager edits files; it does not deploy. For production:
 npm run build
 ```
 
-Or use **Build site** in the sidebar, which runs the same command and shows the
+Or use **Build & file details → Build site** in the sidebar, which runs the same command and shows the
 last lines of output. The build prerenders every page from `content/*.json`
 into `dist/`.
 
@@ -73,8 +80,7 @@ into `dist/`.
 - The dev server binds to `127.0.0.1`. Do not expose it on a public network
   while the CMS is enabled.
 
-The static production build contains the admin route, but it shows a
-"runs locally" notice instead of the panel, and the API does not exist there.
+The live admin uses a separate Vercel Function at `/api/admin`. The local file, upload and build endpoints are unavailable there.
 
 ## Smoke test
 

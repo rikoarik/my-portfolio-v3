@@ -3,8 +3,8 @@
     {
       "slug": "mobile",
       "title": "Mobile apps",
-      "summary": "Android, Flutter, and React Native products that hold up in production.",
-      "detail": "I build and maintain mobile products end to end: screens and navigation, offline and loading states, API integration, and the release work that keeps them shipping. Most of that experience sits in fintech and operational apps used every day.",
+      "summary": "I can build a new app or pick up where your team left off.",
+      "detail": "Most of my work is in Android, Flutter, and React Native. I can build the screens, connect them to your API, and get the app ready for release. I also work through what people see when data loads slowly or the connection drops.",
       "includes": [
         "Kotlin & Android SDK",
         "Flutter & Dart",
@@ -21,6 +21,10 @@
           "label": "PUAS Hub"
         },
         {
+          "slug": "emahawangsa",
+          "label": "eMahaWangsa"
+        },
+        {
           "slug": "digiluh",
           "label": "DIGILUH"
         }
@@ -32,14 +36,14 @@
     },
     {
       "slug": "fintech",
-      "title": "Fintech & payment flows",
-      "summary": "Member apps, merchant payments, and bill payment journeys that have to be correct.",
-      "detail": "Payment and member flows leave little room for ambiguity. I have worked across multi-tenant member apps, merchant Android payments with terminal and QR flows, and prepaid bill payment products, including the edge cases around state, confirmation, and failure.",
+      "title": "Fintech & payments",
+      "summary": "I help people pay bills and shops accept payments.",
+      "detail": "I’ve worked on member apps, prepaid services, and Android apps that take payments by QR code or card terminal. I pay close attention to what happens when a payment stalls, so people can tell whether to wait or try again.",
       "includes": [
-        "Multi-tenant member apps",
+        "Member apps for multiple organizations",
         "Merchant & QR payments",
-        "Bill and prepaid services",
-        "Transaction state & failure handling"
+        "Bill payments and prepaid services",
+        "Payment status and failed transactions"
       ],
       "proof": [
         {
@@ -63,13 +67,13 @@
     {
       "slug": "backend",
       "title": "Backend & APIs",
-      "summary": "APIs and data layers that mobile products can actually rely on.",
-      "detail": "I work on the server side of the products I build: REST contracts, authentication, multi-tenant data, and the boring reliability that keeps a mobile app usable. Laravel and MySQL are the usual starting point, with Node.js and TypeScript when the product calls for it.",
+      "summary": "I build the APIs that connect your app to its data.",
+      "detail": "That can mean setting up sign-in or making sure each organization can only see its own records. I usually start with Laravel and MySQL. I also work with Node.js and TypeScript.",
       "includes": [
         "Laravel & PHP",
         "REST & OpenAPI",
         "MySQL, PostgreSQL, Supabase",
-        "Auth and multi-tenant data"
+        "Sign-in and data separation"
       ],
       "proof": [
         {
@@ -93,10 +97,10 @@
     {
       "slug": "business-software",
       "title": "Business software",
-      "summary": "Attendance, point of sale, inventory, and the workflows around them.",
-      "detail": "Through Dexotic Factory I build software for the routines people repeat every day. That means check-in and workforce flows, a retail counter with inventory and customer ordering, and the internal tools that connect them without adding busywork.",
+      "summary": "Tools for the people behind the counter and in the office.",
+      "detail": "At Dexotic Factory, I build apps that let employees clock in and HR staff review attendance. For shops, I work on checkout software that keeps sales, stock, and customer orders together.",
       "includes": [
-        "Attendance & workforce",
+        "Attendance and HR tools",
         "Point of sale & inventory",
         "CRM and customer ordering",
         "Internal tools & automation"
@@ -118,14 +122,14 @@
     },
     {
       "slug": "interfaces",
-      "title": "Interfaces & web",
-      "summary": "Web products and interface systems built with the same care as the app.",
-      "detail": "I design and build interfaces with React, Next.js, and Tailwind, from marketing pages to operational dashboards. The work covers responsive layout, accessible states, and motion that supports the task instead of decorating it.",
+      "title": "Web design & development",
+      "summary": "I build sites that work on a phone as well as a desktop.",
+      "detail": "I use React, Next.js, and Tailwind for public websites and internal dashboards. I check how each page reads on a small screen, how it works with a keyboard, and whether the animation makes a change easier to follow.",
       "includes": [
         "React & Next.js",
         "Tailwind & design tokens",
-        "Responsive, accessible states",
-        "Motion and interaction"
+        "Responsive layouts and accessibility",
+        "Animation and interaction"
       ],
       "proof": [
         {
@@ -142,27 +146,27 @@
         }
       ],
       "media": {
-        "src": "/images/projects/rilis-by-dexotic/editorial-mockup-v2.webp",
-        "alt": "Editorial mockup of the Rilis by Dexotic release intake and landing page"
+        "src": "/images/projects/rilis-by-dexotic/landing.webp",
+        "alt": "Rilis by Dexotic homepage showing Google Play and App Store publishing options beside a blue and orange phone graphic"
       }
     }
   ],
   "processSteps": [
     {
-      "title": "Scope",
-      "detail": "Start from the workflow, the people using it, and what has to be true when it ships."
+      "title": "Plan",
+      "detail": "We talk through how your team works today and what people need to do with the first version."
     },
     {
       "title": "Build",
-      "detail": "Small slices, working screens early, and decisions written down as the product takes shape."
+      "detail": "I build one part at a time so you can try it early. I keep notes on what we decide along the way."
     },
     {
-      "title": "Prove",
-      "detail": "Real devices, real data, and the failure cases that only show up once people use it."
+      "title": "Test",
+      "detail": "I test on real devices with real data, including what happens when a request fails."
     },
     {
-      "title": "Maintain",
-      "detail": "Handover, release, and the follow-through that keeps the product healthy after launch."
+      "title": "Launch and support",
+      "detail": "I help with the release and handover, then follow up on bugs that come up once people start using the app."
     }
   ]
 }

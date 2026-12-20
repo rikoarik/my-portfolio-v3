@@ -24,6 +24,7 @@ function collectCss(manifest, key, seen = new Set(), out = new Set()) {
 
 function routeEntryKey(route) {
   if (route === '/') return undefined;
+  if (route === '/admin') return 'src/pages/Admin.tsx';
   if (route === '/work') return 'src/pages/Work.tsx';
   if (route.startsWith('/work/')) return 'src/pages/CaseStudy.tsx';
   if (route === '/interest' || route === '/playground') return 'src/pages/Playground.tsx';
@@ -38,7 +39,7 @@ try {
   if (origin) template = template.replace('<div id="root">', '<div id="root" data-site-origin="' + origin + '">');
   const manifest = JSON.parse(await readFile('dist/.vite/manifest.json', 'utf8').catch(() => '{}'));
 
-  for (const route of [...sitePaths, ...legacyPaths, '/404']) {
+  for (const route of [...sitePaths, ...legacyPaths, '/admin', '/404']) {
     const html = render(route, origin);
     const metadata = [];
     const body = html.replace(/<title\b[^>]*>[\s\S]*?<\/title>|<script type="application\/ld\+json">[\s\S]*?<\/script>|<meta\b[^>]*\/>|<link\s+rel="(?:canonical|preload)"[^>]*\/>/g, tag => {

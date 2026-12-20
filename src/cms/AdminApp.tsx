@@ -1,6 +1,7 @@
 import { useCallback, useMemo, useState, useEffect } from 'react';
 import { ArrowSquareOut, CheckCircle, CloudArrowUp, SignOut, WarningCircle, X } from '@phosphor-icons/react';
 import { fetchSession, loadContent, login, logout, publish, saveSection } from './api';
+import AiPanel from './AiPanel';
 import { Button } from './fields';
 import { ProfilePanel, ProjectsPanel, ServicesPanel, SitePanel } from './panels';
 import { SECTION_LABELS, type ContentSections, type SectionKey } from './types';
@@ -8,7 +9,7 @@ import { SECTION_LABELS, type ContentSections, type SectionKey } from './types';
 type Notice = { tone: 'ok' | 'error'; text: string } | null;
 type Phase = 'loading' | 'login' | 'ready';
 
-const NAV: SectionKey[] = ['projects', 'profile', 'services', 'site'];
+const NAV: SectionKey[] = ['projects', 'profile', 'services', 'site', 'ai'];
 
 export default function AdminApp() {
   const [phase, setPhase] = useState<Phase>('loading');
@@ -21,7 +22,6 @@ export default function AdminApp() {
   const [notice, setNotice] = useState<Notice>(null);
   const [publishing, setPublishing] = useState(false);
   const [publishOutput, setPublishOutput] = useState<string | null>(null);
-  const isDev = import.meta.env.DEV;
 
   const authenticate = useCallback(async () => {
     try {
@@ -40,7 +40,7 @@ export default function AdminApp() {
 
   // Fetch the session once on mount; every state update happens after an await.
   // eslint-disable-next-line react-hooks/set-state-in-effect
-  useEffect(() => { if (isDev) void authenticate(); }, [authenticate, isDev]);
+  useEffect(() => { void authenticate(); }, [authenticate]);
 
   useEffect(() => {
     if (!notice) return;
@@ -60,7 +60,15 @@ export default function AdminApp() {
     }
   }
 
+  useEffect(() => {
+    if (!dirty.size) return;
+    const warn = (event: BeforeUnloadEvent) => event.preventDefault();
+    window.addEventListener('beforeunload', warn);
+    return () => window.removeEventListener('beforeunload', warn);
+  }, [dirty]);
+
   async function signOut() {
+    if (saving || (dirty.size && !confirm('Discard unsaved changes and sign out?'))) return;
     await logout().catch(() => undefined);
     setSections(null);
     setDirty(new Set());
@@ -94,13 +102,22 @@ export default function AdminApp() {
     setDirty(previous => new Set(previous).add('projects').add('services'));
   }, []);
 
+  async function persist(key: SectionKey, snapshot: ContentSections) {
+    const result = await saveSection(key, snapshot[key]);
+    if (result.ai) {
+      const ai = result.ai;
+      setSections(current => current ? { ...current, ai } : current);
+    }
+    setDirty(previous => { const next = new Set(previous); next.delete(key); return next; });
+    return result;
+  }
+
   async function save(key: SectionKey) {
-    if (!sections) return;
+    if (!sections || saving || !dirty.has(key)) return;
     setSaving(key);
     setNotice(null);
     try {
-      const result = await saveSection(key, sections[key]);
-      setDirty(previous => { const next = new Set(previous); next.delete(key); return next; });
+      const result = await persist(key, sections);
       setNotice({ tone: 'ok', text: SECTION_LABELS[key] + ' saved at ' + new Date(result.savedAt).toLocaleTimeString() + '.' });
     } catch (error) {
       setNotice({ tone: 'error', text: error instanceof Error ? error.message : 'Save failed.' });
@@ -110,16 +127,15 @@ export default function AdminApp() {
   }
 
   async function saveAll() {
-    if (!sections || !dirty.size) return;
+    if (!sections || saving || !dirty.size) return;
     setSaving('all');
     setNotice(null);
     const failed: string[] = [];
     for (const key of [...dirty]) {
       try {
-        await saveSection(key, sections[key]);
-        setDirty(previous => { const next = new Set(previous); next.delete(key); return next; });
-      } catch {
-        failed.push(SECTION_LABELS[key]);
+        await persist(key, sections);
+      } catch (error) {
+        failed.push(SECTION_LABELS[key] + (error instanceof Error ? ' — ' + error.message : ''));
       }
     }
     setSaving(null);
@@ -159,21 +175,10 @@ export default function AdminApp() {
       case 'projects': return <ProjectsPanel value={sections.projects} onChange={value => update('projects', value)} onSlugChange={renameProjectSlug} />;
       case 'profile': return <ProfilePanel value={sections.profile} onChange={value => update('profile', value)} />;
       case 'services': return <ServicesPanel value={sections.services} onChange={value => update('services', value)} />;
+      case 'ai': return <AiPanel value={sections.ai} onChange={value => update('ai', value)} saving={saving === 'ai' || saving === 'all'} />;
       case 'site': return <SitePanel value={sections.site} onChange={value => update('site', value)} />;
     }
-  }, [active, sections, update, renameProjectSlug]);
-
-  if (!isDev) {
-    return <div className="grid min-h-dvh place-items-center bg-[#24352b] px-6 text-center text-[#f4f3eb]">
-      <div className="max-w-md">
-        <p className="text-2xl font-extrabold tracking-[-.085em]">arik<span className="text-[#dce9a3]">.</span></p>
-        <h1 className="mt-6 text-xl font-medium">The content manager runs locally</h1>
-        <p className="mt-2 text-sm leading-relaxed text-[#cbd5c5]">Start the dev server and open <code className="bg-black/25 px-1">/admin</code>:</p>
-        <pre className="mt-3 bg-black/25 px-3 py-2 text-sm text-[#dce9a3]">npm run dev</pre>
-        <a href="/" className="mt-6 inline-block text-sm text-[#cbd5c5] underline underline-offset-4 hover:text-[#f4f3eb]">Back to the site</a>
-      </div>
-    </div>;
-  }
+  }, [active, sections, update, renameProjectSlug, saving]);
 
   if (phase === 'loading') {
     return <div className="grid min-h-dvh place-items-center bg-[#f4f3eb] text-[#555b4d]"><p className="animate-pulse text-sm uppercase tracking-[.2em]">Loading content…</p></div>;
@@ -216,7 +221,7 @@ export default function AdminApp() {
     </div>;
   }
 
-  return <div className="min-h-dvh bg-[#f4f3eb] text-[#242920]">
+  return <div className="cms-local min-h-dvh bg-[#f4f3eb] text-[#242920]">
     <header className="sticky top-0 z-30 border-b border-[#ced0c2] bg-[#f4f3eb]/90 backdrop-blur">
       <div className="mx-auto flex max-w-[1440px] flex-wrap items-center justify-between gap-3 px-4 py-3 md:px-8">
         <div className="flex items-baseline gap-3">
@@ -224,33 +229,35 @@ export default function AdminApp() {
           <span className="text-[.62rem] font-semibold uppercase tracking-[.22em] text-[#555b4d]">Content manager</span>
         </div>
         <div className="flex flex-wrap items-center gap-1.5">
-          <span className={'mr-1 text-xs ' + (dirty.size ? 'text-[#8a6a3f]' : 'text-[#6b7063]')}>{dirty.size ? dirty.size + ' unsaved section' + (dirty.size > 1 ? 's' : '') : 'All changes saved'}</span>
+          <span className={'hidden lg:inline mr-1 text-xs ' + (dirty.size ? 'text-[#8a6a3f]' : 'text-[#6b7063]')}>{dirty.size ? dirty.size + ' unsaved section' + (dirty.size > 1 ? 's' : '') : 'All changes saved'}</span>
           <Button type="button" onClick={() => void saveAll()} disabled={!dirty.size || saving !== null}><CloudArrowUp size={15} /> {saving === 'all' ? 'Saving…' : 'Save all'}</Button>
-          <Button type="button" variant="primary" onClick={() => void save(active)} disabled={!dirty.has(active) || saving !== null}>{saving === active ? 'Saving…' : 'Save ' + (active === 'site' ? 'page metadata' : SECTION_LABELS[active].toLowerCase())}</Button>
-          <a href="/" target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 rounded-[2px] px-3 py-2 text-sm text-[#555b4d] transition hover:bg-[#e8eadc]"><ArrowSquareOut size={15} /> View site</a>
+          <Button type="button" variant="primary" onClick={() => void save(active)} disabled={!dirty.has(active) || saving !== null}>{saving === active ? 'Saving…' : 'Save ' + (active === 'site' ? 'page metadata' : active === 'ai' ? 'AI Chat' : SECTION_LABELS[active].toLowerCase())}</Button>
+          <a href="/" target="_blank" rel="noreferrer" className="hidden lg:inline-flex items-center gap-1.5 rounded-[2px] px-3 py-2 text-sm text-[#555b4d] transition hover:bg-[#e8eadc]"><ArrowSquareOut size={15} /> View site</a>
           <Button type="button" variant="quiet" onClick={() => void signOut()} aria-label="Sign out"><SignOut size={15} /></Button>
         </div>
       </div>
     </header>
 
-    <div className="mx-auto grid max-w-[1440px] gap-6 px-4 py-6 md:grid-cols-[210px_minmax(0,1fr)] md:px-8">
+    <div className="mx-auto grid min-w-0 grid-cols-1 max-w-[1440px] gap-4 px-4 py-6 md:grid-cols-[210px_minmax(0,1fr)] md:px-8">
       <aside className="min-w-0 md:sticky md:top-[4.6rem] md:self-start">
-        <nav aria-label="Content sections" className="flex gap-1 overflow-x-auto md:flex-col">
-          {NAV.map(key => <button key={key} type="button" onClick={() => { setActive(key); window.scrollTo({ top: 0, behavior: 'smooth' }); }} className={'flex shrink-0 items-center justify-between gap-2 border px-3 py-2 text-left text-sm transition md:w-full ' + (active === key ? 'border-[#3d533d] bg-[#e8eadc] font-medium' : 'border-transparent text-[#555b4d] hover:bg-[#eceee2]')}>
+        <nav aria-label="Content sections" className="flex flex-wrap gap-1 md:flex-col">
+          {NAV.map(key => <button key={key} aria-current={active === key ? "page" : undefined} type="button" onClick={() => { setActive(key); window.scrollTo({ top: 0, behavior: 'instant' }); }} className={'flex shrink-0 items-center justify-between gap-2 border px-3 py-2 text-left text-sm transition md:w-full ' + (active === key ? 'border-[#3d533d] bg-[#e8eadc] font-medium' : 'border-transparent text-[#555b4d] hover:bg-[#eceee2]')}>
             <span>{SECTION_LABELS[key]}</span>
             {dirty.has(key) && <span aria-label="Unsaved" className="size-1.5 rounded-full bg-[#b07a3c]" />}
           </button>)}
         </nav>
-        <div className="mt-4 border border-[#ced0c2] bg-white/40 p-3 text-xs leading-relaxed text-[#6b7063]">
-          <p>Files: <code className="text-[#242920]">content/*.json</code></p>
-          <p className="mt-1">Uploads: <code className="text-[#242920]">public/images/cms/</code></p>
-          <p className="mt-2">Press <kbd className="border border-[#ced0c2] bg-white px-1">⌘S</kbd> to save the open section.</p>
-          <Button type="button" className="mt-3 w-full" onClick={() => void runPublish()} disabled={publishing}>{publishing ? 'Building…' : 'Build site'}</Button>
-          <p className="mt-1.5 text-[.68rem]">Runs <code>npm run build</code> and prerenders every page.</p>
-        </div>
+        <details className="mt-3 text-xs leading-relaxed text-[#555b4d]">
+          <summary className="cursor-pointer px-3 py-2">Build &amp; file details</summary>
+          <div className="space-y-2 px-3 py-2">
+            <p>Content in <code>{active === 'ai' ? 'content/chat/*.md' : 'content/*.json'}</code></p>
+            <p>Images in <code>public/images/cms/</code></p>
+            <Button type="button" className="w-full" onClick={() => void runPublish()} disabled={publishing || !!saving}>{publishing ? 'Building…' : 'Build site'}</Button>
+            <p>Builds the saved files locally. The live site stays unchanged.</p>
+          </div>
+        </details>
       </aside>
 
-      <main className="min-w-0">{activePanel}</main>
+      <main className="min-w-0"><fieldset className="min-w-0" disabled={!!saving}>{activePanel}</fieldset></main>
     </div>
 
     {publishOutput !== null && <div role="dialog" aria-modal="true" className="fixed inset-0 z-40 grid place-items-center bg-[#24352b]/45 p-4">

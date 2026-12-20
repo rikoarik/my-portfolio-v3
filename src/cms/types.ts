@@ -8,7 +8,19 @@ export type PageMeta = {
   description: string;
 };
 
+export type AiSettings = {
+  baseUrl: string;
+  model: string;
+  hasKey: boolean;
+  apiKey?: string;
+  removeKey?: boolean;
+  rules: string;
+  knowledge: string;
+  revision: string;
+};
+
 export type ContentSections = {
+  ai: AiSettings;
   projects: { projects: Project[] };
   profile: {
     profile: Profile;
@@ -28,4 +40,5 @@ export const SECTION_LABELS: Record<SectionKey, string> = {
   profile: 'Profile',
   services: 'Services',
   site: 'Pages & SEO',
+  ai: 'AI Chat',
 };

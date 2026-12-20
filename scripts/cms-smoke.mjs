@@ -23,7 +23,7 @@ await page.getByRole('button', { name: 'Continue' }).click();
 await page.getByRole('heading', { name: 'Projects' }).waitFor({ timeout: 15000 });
 await page.screenshot({ path: '/tmp/cms-projects.png' });
 
-for (const section of ['Profile', 'Services', 'Pages & SEO']) {
+for (const section of ['Profile', 'Services', 'Pages & SEO', 'AI Chat']) {
   await page.getByRole('button', { name: section, exact: true }).click();
   await page.waitForTimeout(250);
   await page.screenshot({ path: '/tmp/cms-' + section.toLowerCase().replace(/[^a-z]+/g, '-') + '.png' });

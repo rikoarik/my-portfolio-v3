@@ -49,6 +49,17 @@
 .case-cover .image-frame, .case-cover .type-cover { max-height: min(61vw, 650px); }
 .case-cover .image-frame[data-framing='contain'][data-orientation='portrait'] { aspect-ratio: 5 / 4; max-height: min(74vw, 680px); }
 .case-cover .gallery-image > .project-arrow { inset: 13px 13px auto auto; }
+.case-opening[data-pair] {
+  grid-template-columns: repeat(2, minmax(0, 320px)) minmax(160px, 1fr);
+  gap: clamp(12px, 3vw, 40px);
+}
+.case-opening[data-pair='wide'] { grid-template-columns: minmax(0, 1.9fr) minmax(0, 1fr) minmax(160px, .95fr); }
+.case-opening[data-pair] .case-cover { align-self: start; }
+.case-opening[data-pair] .image-frame[data-orientation='portrait'] { aspect-ratio: var(--asset-ratio); max-height: none; }
+.case-opening[data-pair] .gallery-image { overflow: visible; }
+.case-opening[data-pair] .gallery-image > .project-arrow { inset: calc(100% + 4px) 0 auto auto; width: 28px; height: 28px; border: 1px solid var(--line); }
+.case-opening[data-pair] .image-caption { padding-right: 34px; min-height: 26px; }
+.case-opening[data-pair] .project-arrow svg { width: 16px; height: 16px; }
 .case-facts { border-top: 1px solid var(--line); padding: 1rem 0 1.8rem; }
 .case-facts dl { display: grid; gap: 1.15rem; }
 .case-facts dt { color: var(--muted); font-size: .8rem; font-weight: 620; }
@@ -308,6 +319,9 @@
   .feature-pair, .gallery-grid { grid-template-columns: minmax(0, 1fr); gap: 32px; }
   .page-intro h1 { font-size: clamp(3rem, 11vw, 4.6rem); }
   .case-opening, .case-narrative { grid-template-columns: minmax(0, 1fr); gap: 1.1rem; }
+  .case-opening[data-pair] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .case-opening[data-pair='wide'] { grid-template-columns: minmax(0, 1.9fr) minmax(0, 1fr); }
+  .case-opening[data-pair] .case-facts { grid-column: 1 / -1; }
   .case-cover .image-frame[data-framing='contain'][data-orientation='portrait'] { aspect-ratio: var(--asset-ratio); max-height: none; }
   .case-cover .gallery-image > .project-arrow { inset: 9px 9px auto auto; }
   .case-facts { padding-bottom: 0; }

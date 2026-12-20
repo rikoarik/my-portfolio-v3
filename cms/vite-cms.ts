@@ -4,6 +4,7 @@ import { join, resolve } from 'node:path';
 import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
 import type { IncomingMessage, ServerResponse } from 'node:http';
+import { SettingsError, type aiSettings } from './ai-settings.ts';
 import type { Plugin } from 'vite';
 
 const run = promisify(execFile);
@@ -156,7 +157,7 @@ function decodeImage(dataUrl: unknown) {
   return buffer;
 }
 
-export function cmsPlugin(options: { password: string; root: string }): Plugin {
+export function cmsPlugin(options: { password: string; root: string; ai: ReturnType<typeof aiSettings> }): Plugin {
   const root = resolve(options.root);
   const contentDir = join(root, 'content');
   const imageDir = join(root, 'public', 'images', 'cms');
@@ -265,7 +266,15 @@ export function cmsPlugin(options: { password: string; root: string }): Plugin {
 
           if (path === '/api/cms/content' && method === 'GET') {
             const sections = Object.fromEntries(await Promise.all(SECTIONS.map(async section => [section, await readSection(section)])));
-            send(response, 200, { sections });
+            send(response, 200, { sections: { ...sections, ai: await options.ai.read() } });
+            return;
+          }
+
+          if (path === '/api/cms/content/ai' && method === 'PUT') {
+            requireSameOrigin(request);
+            const body = await readJson(request);
+            const ai = await options.ai.save(body.value);
+            send(response, 200, { ok: true, savedAt: new Date().toISOString(), ai });
             return;
           }
 
@@ -321,7 +330,8 @@ export function cmsPlugin(options: { password: string; root: string }): Plugin {
 
           throw new HttpError(404, 'Unknown CMS endpoint.');
         } catch (error) {
-          if (error instanceof HttpError) send(response, error.status, { error: error.message });
+          if (error instanceof SettingsError) send(response, 422, { error: error.message });
+          else if (error instanceof HttpError) send(response, error.status, { error: error.message });
           else {
             console.error('[cms]', error);
             send(response, 500, { error: 'Unexpected CMS error.' });

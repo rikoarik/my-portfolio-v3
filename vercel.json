@@ -4,7 +4,11 @@
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
   "redirects": [
-    { "source": "/playground", "destination": "/interest", "permanent": true }
+    {
+      "source": "/playground",
+      "destination": "/interest",
+      "permanent": true
+    }
   ],
   "headers": [
     {
@@ -48,6 +52,28 @@
           "value": "public, max-age=31536000, immutable"
         }
       ]
+    },
+    {
+      "source": "/admin",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "private, no-store"
+        }
+      ]
     }
-  ]
+  ],
+  "functions": {
+    "api/chat.ts": {
+      "includeFiles": "content/**",
+      "maxDuration": 45
+    },
+    "api/admin.ts": {
+      "includeFiles": "content/chat/**"
+    }
+  }
 }

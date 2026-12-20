@@ -127,17 +127,17 @@
     }
   },
   {
-    "src": "/images/projects/dexotic-attendance/cover.webp",
-    "width": 768,
-    "height": 480,
-    "bytes": 26094,
-    "alt": "Laptop and phone with an illustrative workforce dashboard and check-in screen",
-    "isConcept": true,
-    "provenance": "ImageGen editorial concept, contact sheet quadrant 4",
+    "src": "/images/projects/dexotic-attendance/dashboard.webp",
+    "width": 1280,
+    "height": 1460,
+    "bytes": 100260,
+    "alt": "Dexotic HR admin dashboard with attendance totals, pending approvals, weekly trends and a map of work locations",
+    "isConcept": false,
+    "provenance": "Dexotic HR demo dashboard from the Sudah Masuk product assets, admin-dashboard.png",
     "responsive": {
-      "src": "/images/projects/dexotic-attendance/cover-480.webp",
+      "src": "/images/projects/dexotic-attendance/dashboard-480.webp",
       "width": 480,
-      "bytes": 12194
+      "bytes": 25164
     }
   },
   {
@@ -169,31 +169,59 @@
     }
   },
   {
-    "src": "/images/projects/digiluh/cover.webp",
-    "width": 768,
-    "height": 480,
-    "bytes": 32858,
-    "alt": "Rugged phone with an illustrative check-in and activity list",
-    "isConcept": true,
-    "provenance": "ImageGen editorial concept, contact sheet quadrant 3",
+    "src": "/images/projects/digiluh/overview.webp",
+    "width": 1080,
+    "height": 1920,
+    "bytes": 86788,
+    "alt": "DIGILUH home screen with attendance, work plans, activities, reports and groups",
+    "isConcept": false,
+    "provenance": "DIGILUH promotional screenshot 1 from the official Google Play listing, https://play.google.com/store/apps/details?id=id.go.kkp.digiluh&hl=id",
     "responsive": {
-      "src": "/images/projects/digiluh/cover-480.webp",
+      "src": "/images/projects/digiluh/overview-480.webp",
       "width": 480,
-      "bytes": 14426
+      "bytes": 24496
     }
   },
   {
-    "src": "/images/projects/emahawangsa/cover.webp",
-    "width": 768,
-    "height": 480,
-    "bytes": 53532,
-    "alt": "Phone with an illustrative map and attendance confirmation",
-    "isConcept": true,
-    "provenance": "ImageGen editorial concept, contact sheet quadrant 4",
+    "src": "/images/projects/digiluh/attendance.webp",
+    "width": 1080,
+    "height": 1920,
+    "bytes": 91888,
+    "alt": "DIGILUH attendance log for March with workdays, holidays and daily arrival and departure times",
+    "isConcept": false,
+    "provenance": "DIGILUH promotional screenshot 2 from the official Google Play listing, https://play.google.com/store/apps/details?id=id.go.kkp.digiluh&hl=id",
     "responsive": {
-      "src": "/images/projects/emahawangsa/cover-480.webp",
+      "src": "/images/projects/digiluh/attendance-480.webp",
       "width": 480,
-      "bytes": 18816
+      "bytes": 27242
+    }
+  },
+  {
+    "src": "/images/projects/emahawangsa/home.webp",
+    "width": 780,
+    "height": 1560,
+    "bytes": 59148,
+    "alt": "eMahaWangsa home screen showing check-in and check-out times, hours worked and shortcuts for patrols, leave and forms",
+    "isConcept": false,
+    "provenance": "Android layout rendered with Robolectric from masaditya/hrm-mobile@0f30c97, activity_main.xml and fragment_home.xml, using sample attendance data",
+    "responsive": {
+      "src": "/images/projects/emahawangsa/home-480.webp",
+      "width": 480,
+      "bytes": 26326
+    }
+  },
+  {
+    "src": "/images/projects/emahawangsa/history.webp",
+    "width": 780,
+    "height": 1560,
+    "bytes": 74648,
+    "alt": "January attendance history in eMahaWangsa, with daily start and end times and a month selector",
+    "isConcept": false,
+    "provenance": "Android layout rendered with Robolectric from masaditya/hrm-mobile@0f30c97, activity_main.xml and fragment_history.xml with history_item.xml, using sample attendance data",
+    "responsive": {
+      "src": "/images/projects/emahawangsa/history-480.webp",
+      "width": 480,
+      "bytes": 32964
     }
   },
   {
@@ -281,17 +309,17 @@
     }
   },
   {
-    "src": "/images/projects/dexotic-attendance/detail.webp",
-    "width": 768,
-    "height": 480,
-    "bytes": 36488,
-    "alt": "Close-up of an illustrative mobile check-in screen",
-    "isConcept": true,
-    "provenance": "ImageGen editorial concept, contact sheet quadrant 3",
+    "src": "/images/interest/ui/hris-mobile.webp",
+    "width": 780,
+    "height": 1688,
+    "bytes": 31040,
+    "alt": "Dexotic HR mobile preview showing the current shift, check-in button, and shortcuts for leave, overtime, and the logbook",
+    "isConcept": false,
+    "provenance": "Dexotic HR employee home screen from the portfolio UI archive, hris-mobile.webp",
     "responsive": {
-      "src": "/images/projects/dexotic-attendance/detail-480.webp",
+      "src": "/images/projects/dexotic-attendance/mobile-preview-480.webp",
       "width": 480,
-      "bytes": 16218
+      "bytes": 19032
     }
   },
   {
@@ -316,5 +344,145 @@
     "alt": "Arik Riko Prasetya, Software Engineer and Product Builder",
     "isConcept": false,
     "provenance": "Typeset in Satoshi for this portfolio"
+  },
+  {
+    "src": "/images/projects/task-management/overview.webp",
+    "width": 780,
+    "height": 1560,
+    "bytes": 27698,
+    "alt": "Android task overview grouped into pending, ongoing and done tasks",
+    "isConcept": false,
+    "provenance": "Android layout rendered with Robolectric from rikoarik/Task-Management@4bbccb7, activity_main.xml and fragment_home.xml",
+    "responsive": {
+      "src": "/images/projects/task-management/overview-480.webp",
+      "width": 480,
+      "bytes": 13622
+    }
+  },
+  {
+    "src": "/images/projects/task-management/detail.webp",
+    "width": 780,
+    "height": 1560,
+    "bytes": 29214,
+    "alt": "Android task editor showing a sample task, its description, date and time",
+    "isConcept": false,
+    "provenance": "Android layout rendered with Robolectric from rikoarik/Task-Management@4bbccb7, activity_detail_task.xml",
+    "responsive": {
+      "src": "/images/projects/task-management/detail-480.webp",
+      "width": 480,
+      "bytes": 14564
+    }
+  },
+  {
+    "src": "/images/projects/crm-presensi/dashboard.webp",
+    "width": 1440,
+    "height": 940,
+    "bytes": 76816,
+    "alt": "CRM Presensi dashboard showing lead counts, conversion rates and the sales funnel",
+    "isConcept": false,
+    "provenance": "Local CRM Presensi demo at /dashboard with a new database populated by the project seed script",
+    "responsive": {
+      "src": "/images/projects/crm-presensi/dashboard-480.webp",
+      "width": 480,
+      "bytes": 16602
+    }
+  },
+  {
+    "src": "/images/projects/crm-presensi/pipeline.webp",
+    "width": 1340,
+    "height": 840,
+    "bytes": 87102,
+    "alt": "CRM Presensi pipeline board showing leads by stage, with owners and follow-up dates",
+    "isConcept": false,
+    "provenance": "Local CRM Presensi demo at /pipeline with a new database populated by the project seed script",
+    "responsive": {
+      "src": "/images/projects/crm-presensi/pipeline-480.webp",
+      "width": 480,
+      "bytes": 19578
+    }
+  },
+  {
+    "src": "/images/projects/finance-management-ai/welcome.webp",
+    "width": 780,
+    "height": 1560,
+    "bytes": 31288,
+    "alt": "Finance Chat welcome screen introducing its AI assistant in Indonesian",
+    "isConcept": false,
+    "provenance": "Flutter widget rendered from rikoarik/finance-management-ai@bbc732e, lib/screens/onboarding_screen.dart",
+    "responsive": {
+      "src": "/images/projects/finance-management-ai/welcome-480.webp",
+      "width": 480,
+      "bytes": 13016
+    }
+  },
+  {
+    "src": "/images/projects/finance-management-ai/category.webp",
+    "width": 864,
+    "height": 1728,
+    "bytes": 25790,
+    "alt": "Finance Chat expense category form with the name Transportasi and a red car icon",
+    "isConcept": false,
+    "provenance": "Flutter widget rendered from rikoarik/finance-management-ai@bbc732e, lib/screens/category_form_dialog.dart",
+    "responsive": {
+      "src": "/images/projects/finance-management-ai/category-480.webp",
+      "width": 480,
+      "bytes": 10648
+    }
+  },
+  {
+    "src": "/images/interest/ui/ritel-reports.webp",
+    "width": 1440,
+    "height": 1037,
+    "bytes": 58116,
+    "alt": "Ritel POS report with hourly sales, open orders and store filters",
+    "isConcept": false,
+    "provenance": "Existing Ritel POS report capture from the portfolio UI archive",
+    "responsive": {
+      "src": "/images/projects/ritel-pos/reports-480.webp",
+      "width": 480,
+      "bytes": 13676
+    }
+  },
+  {
+    "src": "/images/projects/rilis-by-dexotic/landing.webp",
+    "width": 1680,
+    "height": 903,
+    "bytes": 128122,
+    "alt": "Rilis by Dexotic homepage showing Google Play and App Store publishing options beside a blue and orange phone graphic",
+    "isConcept": false,
+    "provenance": "Public website screenshot from https://publish.dexotic.digital/",
+    "responsive": {
+      "src": "/images/projects/rilis-by-dexotic/landing-480.webp",
+      "width": 480,
+      "bytes": 23498
+    }
+  },
+  {
+    "src": "/images/projects/rilis-by-dexotic/submission.webp",
+    "width": 1600,
+    "height": 1375,
+    "bytes": 80158,
+    "alt": "Google Play release request form with four steps, a package summary and an asset checklist",
+    "isConcept": false,
+    "provenance": "Public website screenshot from https://publish.dexotic.digital/order?paket=organization_publish",
+    "responsive": {
+      "src": "/images/projects/rilis-by-dexotic/submission-480.webp",
+      "width": 480,
+      "bytes": 15206
+    }
+  },
+  {
+    "src": "/images/projects/rilis-by-dexotic/packages.webp",
+    "width": 828,
+    "height": 1890,
+    "bytes": 110118,
+    "alt": "Mobile comparison of the Publish Only and Terima Beres packages for the App Store",
+    "isConcept": false,
+    "provenance": "Public website screenshot from https://publish.dexotic.digital/#harga",
+    "responsive": {
+      "src": "/images/projects/rilis-by-dexotic/packages-480.webp",
+      "width": 480,
+      "bytes": 55318
+    }
   }
 ]

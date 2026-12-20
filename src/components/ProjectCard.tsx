@@ -1,3 +1,4 @@
+import { useLanguage } from '../content/language';
 import { ArrowUpRight } from '@phosphor-icons/react';
 import { useId, ViewTransition } from 'react';
 import { assetCaption, projectPath, type Project } from '../content/projects';
@@ -17,6 +18,7 @@ export function ProjectVisual({ project, eager, sizes }: { project: Project; eag
 export default function ProjectCard({ project, layout = 'standard', heading: Heading = 'h3', eager }: {
   project: Project; layout?: 'standard' | 'lead'; heading?: 'h2' | 'h3'; eager?: boolean;
 }) {
+  const { t } = useLanguage();
   const titleId = useId();
   const caption = assetCaption(project.cover);
   return <article className={'project-card project-card--' + layout}>
@@ -27,9 +29,9 @@ export default function ProjectCard({ project, layout = 'standard', heading: Hea
       </div>
       <div className="project-info">
         <Heading className="display" id={titleId}>{project.title}</Heading>
-        <p className="project-category">{project.discipline} <span aria-hidden="true">·</span> {project.status}</p>
-        <p className="project-summary">{project.summary}</p>
-        {caption && <p className="image-caption">{caption}</p>}
+        <p className="project-category">{t(project.discipline)} <span aria-hidden="true">·</span> {t(project.status)}</p>
+        <p className="project-summary">{t(project.summary)}</p>
+        {caption && <p className="image-caption">{t(caption)}</p>}
       </div>
     </ProjectLink>
   </article>;

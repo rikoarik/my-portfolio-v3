@@ -1,3 +1,5 @@
+import { useLanguage } from '../content/language';
+import PortfolioChat, { LanguageToggle } from './PortfolioChat';
 import { ArrowRight, ArrowUpRight } from '@phosphor-icons/react';
 import { lazy, Suspense, useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore, type MouseEvent } from 'react';
 import { Link, NavLink, Outlet, useLocation, useNavigationType } from 'react-router';
@@ -34,7 +36,7 @@ const navLinks = [
   { to: '/work', label: 'Work' },
   { to: '/services', label: 'Services' },
   { to: '/about', label: 'About' },
-  { to: '/interest', label: 'My Interest' },
+  { to: '/interest', label: 'Outside work' },
 ];
 
 function useSiteLinkHandoff() {
@@ -68,18 +70,20 @@ const mobileSocialItems = [
 ];
 
 function Header() {
-  const contactLabel = 'Get in touch';
+  const { t } = useLanguage();
+  const contactLabel = t('Get in touch');
   const handoff = useSiteLinkHandoff();
 
   return <header className="site-header" onClickCapture={handoff}>
     <div className="shell header-inner">
-      <Link to="/" className="wordmark" aria-label="Arik Riko Prasetya, home" data-magnetic="">
+      <Link to="/" className="wordmark" aria-label={t("Arik Riko Prasetya, home")} data-magnetic="">
         <ArikSprout />arik<span>.</span>
       </Link>
-      <nav className="header-nav header-nav--desktop" aria-label="Primary">
+      <nav className="header-nav header-nav--desktop" aria-label={t("Primary")}>
         {navLinks.map(link => <NavLink key={link.to} to={link.to} data-magnetic="">
-          <span className="header-nav-label"><span>{link.label}</span></span>
+          <span className="header-nav-label"><span>{t(link.label)}</span></span>
         </NavLink>)}
+        <LanguageToggle />
         <NavLink className="header-contact" to="/contact" data-magnetic="">
           <span className="header-contact-dot" aria-hidden="true" />
           <span className="header-contact-label">{contactLabel}</span>
@@ -91,7 +95,7 @@ function Header() {
           position="right"
           isFixed
           className="site-mobile-menu"
-          items={mobileMenuItems}
+          items={mobileMenuItems.map(item => ({ ...item, label: t(item.label), ariaLabel: t(item.ariaLabel) }))}
           socialItems={mobileSocialItems}
           displaySocials
           displayItemNumbering
@@ -100,9 +104,9 @@ function Header() {
           openMenuButtonColor="#242920"
           accentColor="#3d533d"
           changeMenuColorOnOpen={false}
-          headerLeft={<Link to="/" className="wordmark mobile-wordmark" aria-label="Arik Riko Prasetya, home">
+          headerLeft={<><Link to="/" className="wordmark mobile-wordmark" aria-label={t("Arik Riko Prasetya, home")}>
             <ArikSprout />arik<span>.</span>
-          </Link>}
+          </Link><LanguageToggle /></>}
         />
       </div>
     </div>
@@ -115,7 +119,7 @@ const footerColumns = [
     links: [
       { label: 'Work', href: '/work' },
       { label: 'About', href: '/about' },
-      { label: 'My Interest', href: '/interest' },
+      { label: 'Outside work', href: '/interest' },
     ],
   },
   {
@@ -131,7 +135,7 @@ const footerColumns = [
     links: [
       { label: 'Contact', href: '/contact' },
       { label: 'Email', href: 'mailto:' + profile.email },
-      { label: 'Start a brief', href: 'mailto:' + profile.email + '?subject=Project%20enquiry' },
+      { label: 'Discuss a project', href: 'mailto:' + profile.email + '?subject=Project%20enquiry' },
     ],
   },
 ];
@@ -146,15 +150,16 @@ const footerCritters: Critter[] = [
 ];
 
 function StaticFooter() {
-  return <footer className="site-footer portfolio-footer" aria-label="Footer">
+  const { t } = useLanguage();
+  return <footer className="site-footer portfolio-footer" aria-label={t("Footer")}>
     <div className="shell footer-inner">
       <div className="footer-static-copy">
-        <a className="footer-static-contact" href={'mailto:' + profile.email}>Let’s talk <ArrowUpRight size={24} aria-hidden="true" /></a>
-        <p>{profile.role}</p>
+        <a className="footer-static-contact" href={'mailto:' + profile.email}>{t("Let’s talk")} <ArrowUpRight size={24} aria-hidden="true" /></a>
+        <p>{t(profile.role)}</p>
       </div>
-      {footerColumns.map(column => <nav key={column.title} aria-label={column.title} className="footer-links">
-        <p>{column.title}</p>
-        {column.links.map(({ label, href }) => href.startsWith('/') ? <Link key={href} to={href}>{label}</Link> : <a key={href} href={href}>{label}</a>)}
+      {footerColumns.map(column => <nav key={column.title} aria-label={t(column.title)} className="footer-links">
+        <p>{t(column.title)}</p>
+        {column.links.map(({ label, href }) => href.startsWith('/') ? <Link key={href} to={href}>{t(label)}</Link> : <a key={href} href={href}>{t(label)}</a>)}
       </nav>)}
       <Link to="/" className="footer-signature" aria-label={profile.name + ', home'}>{profile.name}</Link>
     </div>
@@ -162,6 +167,7 @@ function StaticFooter() {
 }
 
 function Footer() {
+  const { t } = useLanguage();
   const handoff = useSiteLinkHandoff();
   const reveal = useFooterRevealState();
   const pinned = reveal?.pinned ?? false;
@@ -189,13 +195,13 @@ function Footer() {
               className="portfolio-footer"
               wordmark="arik."
               name={profile.name}
-              tagline={profile.role}
-              columns={footerColumns}
+              tagline={t(profile.role)}
+              columns={footerColumns.map(column => ({ title: t(column.title), links: column.links.map(link => ({ ...link, label: t(link.label) })) }))}
               legal={[]}
               copyright={'© ' + new Date().getFullYear() + ' ' + profile.name}
               critters={footerCritters}
               sound={false}
-              dropLabel="Drop them again"
+              dropLabel={t("Drop them again")}
             />
           </div>
         </Suspense>
@@ -257,11 +263,12 @@ function RouteFocus() {
 }
 
 export default function Layout() {
+  const { t } = useLanguage();
   const { pathname } = useLocation();
   useFramedParallax(pathname);
   return <IrisTransitionProvider>
     <DesktopMagneticCursor refreshKey={pathname} />
-    <a className="skip-link" href="#main">Skip to content</a>
+    <a className="skip-link" href="#main">{t("Skip to content")}</a>
     <Header />
     <main id="main" tabIndex={-1} key={pathname}>
       <Suspense fallback={null}>
@@ -269,6 +276,7 @@ export default function Layout() {
       </Suspense>
     </main>
     <FooterReveal><Footer /></FooterReveal>
+    <PortfolioChat />
     <RouteFocus />
   </IrisTransitionProvider>;
 }

@@ -1,1 +1,19 @@
 @import "tailwindcss" source(".");
+
+.cms-local main section { border-radius: 12px; }
+.cms-local :is(button, input, textarea, select) { border-radius: 7px; }
+.cms-local button:not(:disabled), .cms-local select { cursor: pointer; }
+.cms-local main { overflow-wrap: anywhere; }
+.cms-local :is(input, textarea, select, fieldset) { min-width: 0; }
+.cms-local [aria-current=page] { box-shadow: inset 3px 0 #3d533d; }
+@media (max-width: 767px) {
+  .cms-local > header > div { gap: 4px; padding-block: 8px; }
+  .cms-local > header > div > div:first-child span { display: none; }
+  .cms-local > header button { font-size: 13px; padding-inline: 8px; }
+  .cms-local :is(input, textarea, select) { font-size: 16px; }
+}
+@media (max-width: 480px) {
+  .cms-local nav button, .cms-local [aria-label="Project sections"] button { padding: 9px 6px; font-size: 12px; gap: 3px; }
+  .cms-local nav { justify-content: space-between; }
+  .cms-local main section > header { align-items: center; }
+}

@@ -2,7 +2,7 @@
  * My Interest — personal photography from Arik's own Instagram archive.
  *
  * Source: an Instagram export. Frames with people in them were removed, so
- * 39 photographs remain. Files live in public/images/interest/instagram/ as
+ * 37 unique photographs remain. Files live in public/images/interest/instagram/ as
  * <name>.webp plus a <name>-480.webp thumbnail. Captions describe the frame
  * itself; no location is claimed because the export carries none.
  */
@@ -49,10 +49,8 @@ export const photos: Photo[] = [
   frame('ig-36', 900, 1200, 'place', 'Rice field', 'A wide green rice field under a pale sky'),
   frame('ig-37', 901, 1200, 'place', 'Timber stairs', 'An open doorway and timber staircase in a white building'),
   frame('ig-39', 901, 1200, 'place', 'Hill path', 'A green path leading toward hills under a bright sky'),
-  frame('ig-40', 688, 815, 'sky', 'Still branches', 'A dark tree silhouette against a bright pale sky'),
   frame('ig-41', 901, 1200, 'place', 'Old walkway', 'A concrete walkway framed by trees'),
   frame('ig-42', 900, 1200, 'place', 'House and fence', 'A modest house behind a painted fence under trees'),
-  frame('ig-43', 901, 1200, 'sky', 'Breeze', 'Leaves moving against a pale sky'),
   frame('ig-44', 902, 1200, 'place', 'Green field', 'A wide green field under a flat sky'),
   frame('ig-45', 900, 1200, 'sky', 'Wires and leaves', 'Overhead cables and leaves against bright sky'),
   frame('ig-46', 884, 1200, 'place', 'Shaded yard', 'A shaded yard with dense green trees and a low fence'),
@@ -93,8 +91,8 @@ export const bandOrder = [
 ];
 
 export const journey = [
-  { year: '2024', title: 'Android, on site', note: 'Attendance apps with location and selfie verification.' },
-  { year: '2025', title: 'Fintech at scale', note: 'Multi-tenant member apps, plus Laravel and web work.' },
-  { year: '2026', title: 'Products of my own', note: 'PUAS Hub, then attendance and retail software at Dexotic Factory.' },
-  { year: 'Now', title: 'Off the clock', note: 'Photography, motion, and the practice of looking.' },
+  { year: '2024', title: 'Clocking in on Android', note: 'Employees check in with a selfie and their phone’s location.' },
+  { year: '2025', title: 'Working in fintech', note: 'I worked on apps for different member communities and built websites with Laravel.' },
+  { year: '2026', title: 'Apps for work', note: 'I worked on PUAS Hub, then on attendance and retail apps at Dexotic Factory.' },
+  { year: 'Now', title: 'Off the clock', note: 'I take photos on walks and play around with animation.' },
 ];

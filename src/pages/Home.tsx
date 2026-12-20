@@ -1,3 +1,4 @@
+import { useLanguage } from '../content/language';
 import { Fragment, useEffect, useRef, type CSSProperties } from 'react';
 import { ArrowRight } from '@phosphor-icons/react';
 import { useHomeMotion } from '../components/HomeMotion';
@@ -37,6 +38,7 @@ function shuffled<T>(items: readonly T[]) {
 }
 
 function HeroReel() {
+  const { t } = useLanguage();
   const inset = useRef<HTMLSpanElement>(null);
   const reduced = useReducedMotion();
 
@@ -136,7 +138,7 @@ function HeroReel() {
 
   const frames = reduced ? heroFrames.slice(0, 1) : heroFrames;
 
-  return <span ref={inset} className="hero-inset" title="Editorial illustrations" aria-hidden="true">
+  return <span ref={inset} className="hero-inset" title={t("Editorial illustrations")} aria-hidden="true">
     <span className="hero-inset-frame">
       {frames.map(({ file, width, height }) => {
         const base = '/images/profile/' + file.replace('.webp', '');
@@ -170,6 +172,7 @@ const stack = [
 ];
 
 function StackMarquee() {
+  const { t } = useLanguage();
   const track = useRef<HTMLDivElement>(null);
   const reduced = useReducedMotion();
   useEffect(() => {
@@ -219,10 +222,10 @@ function StackMarquee() {
       node.style.removeProperty('transform');
     };
   }, [reduced]);
-  return <div className="stack-strip" aria-label="Languages and frameworks">
+  return <div className="stack-strip" aria-label={t("Languages and frameworks")}>
     <div className="stack-strip-label">
       <ToolboxMascot />
-      <p>Tools I<br />build with</p>
+      <p>{t("Tools")}<br />{t("I use")}</p>
     </div>
     <div className="stack-marquee">
     <div ref={track} className="stack-marquee-track">
@@ -253,6 +256,7 @@ function HeroWords({ words, offset = 0 }: { words: string[]; offset?: number }) 
 }
 
 export default function Home() {
+  const { t } = useLanguage();
   const root = useRef<HTMLDivElement>(null);
   const reduced = useReducedMotion();
   useHomeMotion(root, reduced);
@@ -337,20 +341,20 @@ export default function Home() {
     <div className="hero-stage">
       <section className="hero shell folio-chapter" aria-labelledby="home-title">
         <h1 className="display hero-title" id="home-title" tabIndex={-1}>
-          <span className="hero-line"><HeroWords words={['I', 'build', 'mobile']} /></span>{' '}
+          <span className="hero-line"><HeroWords words={t('I build mobile').split(' ')} /></span>{' '}
           <span className="hero-line hero-line--media">
-            <HeroWords words={['products']} offset={3} />{' '}
+            <HeroWords words={[t('apps')]} offset={3} />{' '}
             <HeroReel />{' '}
-            <HeroWords words={['and']} offset={4} />
+            <HeroWords words={[t('for')]} offset={4} />
           </span>{' '}
-          <span className="hero-line"><HeroWords words={['payment', 'experiences.']} offset={5} /></span>
+          <span className="hero-line"><HeroWords words={t('everyday payments.').split(' ')} offset={5} /></span>
         </h1>
         <div className="hero-top">
           <p className="hero-byline">{profile.name}</p>
-          <p>{profile.role}</p>
-          <p>{profile.location}</p>
+          <p>{t(profile.role)}</p>
+          <p>{t(profile.location)}</p>
         </div>
-        <p className="hero-lede">Thoughtful interfaces. Reliable software. Built for everyday life.</p>
+        <p className="hero-lede">{t("I work mostly with Kotlin and Flutter. At Dexotic, I also build apps people use to clock in and run their shops.")}</p>
       </section>
       <StackMarquee />
     </div>
@@ -358,27 +362,27 @@ export default function Home() {
     <section className="home-about folio-chapter" aria-labelledby="home-about-title">
       <div className="shell home-about-inner">
       <div className="home-about-heading">
-        <h2 className="display" id="home-about-title">A little<br />{' '}about <em>me.</em></h2>
+        <h2 className="display" id="home-about-title">{t("A bit")}<br />{' '}{t("about")} <em>{t("me.")}</em></h2>
         <figure className="home-about-figure">
           <AssetImage asset={devices} eager sizes="(max-width: 640px) 92vw, 34vw" />
         </figure>
-        <Action to="/about">More about me</Action>
+        <Action to="/about">{t("Get to know me")}</Action>
       </div>
       <div className="home-about-copy">
-        <p className="home-about-intro">I started with mobile development and grew curious about the systems behind everyday products.</p>
-        <p>I care about reliable software, thoughtful interfaces, and solving problems that matter in real workflows.</p>
+        <p className="home-about-intro">{t("I started out building Android apps. Before long, I was just as curious about what happened on the server.")}</p>
+        <p>{t("Take a QR payment. If your connection drops right after you tap Pay, how do you know whether the money went through?")}</p>
         <dl className="home-about-facts">
           <div>
-            <dt>Now</dt>
-            <dd>Maintaining multi-tenant fintech apps and building attendance, POS, and retail tools at Dexotic Factory.</dd>
+            <dt>{t("Now")}</dt>
+            <dd>{t("I work on fintech apps at PT Teknologi Kartu Indonesia and on attendance and retail software at Dexotic Factory.")}</dd>
           </div>
           <div>
-            <dt>Focus</dt>
-            <dd>Android and Flutter products, plus the APIs, databases, and workflows behind them.</dd>
+            <dt>{t("Focus")}</dt>
+            <dd>{t("Android and Flutter, plus the APIs and databases behind the apps.")}</dd>
           </div>
           <div>
-            <dt>Exploring</dt>
-            <dd>Go, TypeScript, and how AI-assisted development changes the way products get built.</dd>
+            <dt>{t("Learning")}</dt>
+            <dd>{t("Go, TypeScript, and ways to use AI in my day-to-day work.")}</dd>
           </div>
         </dl>
       </div>
@@ -387,30 +391,30 @@ export default function Home() {
 
     <section className="shell home-work folio-chapter" aria-labelledby="selected-work">
       <div className="section-heading">
-        <h2 className="display" id="selected-work" tabIndex={-1}>Selected <em>work</em></h2>
-        <Action to="/work">View archive</Action>
+        <h2 className="display" id="selected-work" tabIndex={-1}>{t("Selected")} <em>{t("work")}</em></h2>
+        <Action to="/work">{t("See all projects")}</Action>
       </div>
       <WorkShowcase items={featured} />
     </section>
 
     <section className="shell home-experience home-ledger-section folio-chapter" id="experience" aria-labelledby="experience-title" tabIndex={-1}>
       <div className="home-ledger-heading" data-home-reveal>
-        <h2 className="display" id="experience-title">Experience</h2>
-        <p className="experience-rail-copy">Mobile engineering, fintech products, and business software, built inside teams and on my own.</p>
-        <Action to="/about" direction="diagonal">Profile and experience</Action>
+        <h2 className="display" id="experience-title">{t("Experience")}</h2>
+        <p className="experience-rail-copy">{t("Some of these projects were team efforts. Others I took on as a freelancer.")}</p>
+        <Action to="/about" direction="diagonal">{t("More about my work")}</Action>
       </div>
       <ol className="experience-ledger" role="list">
         {experience.map(item => <li className="experience-row" key={item.organization} data-home-reveal>
           <div className="experience-org">
             <div className="experience-org-heading">
               <h3>{item.organization}</h3>
-              {item.current ? <span className="experience-now">Now</span> : null}
+              {item.current ? <span className="experience-now">{t("Now")}</span> : null}
             </div>
-            <p className="experience-detail">{item.description}</p>
+            <p className="experience-detail">{t(item.description)}</p>
           </div>
           <div className="experience-meta">
-            <p className="experience-role">{item.role}</p>
-            {item.period ? <p className="experience-period">{item.period}</p> : null}
+            <p className="experience-role">{t(item.role)}</p>
+            {item.period ? <p className="experience-period">{t(item.period)}</p> : null}
           </div>
         </li>)}
       </ol>
@@ -418,9 +422,9 @@ export default function Home() {
 
     <section className="shell home-current home-ledger-section folio-chapter" id="dexotic-factory" aria-labelledby="home-current-title" tabIndex={-1}>
       <div className="home-ledger-heading" data-home-reveal>
-        <p className="kicker">Currently building</p>
-        <h2 className="display" id="home-current-title">What I’m<br />{' '}building <em>now.</em></h2>
-        <Action to="/dexotic" direction="right">About Dexotic</Action>
+        <p className="kicker">{t("At Dexotic Factory")}</p>
+        <h2 className="display" id="home-current-title">{t("What I’m")}<br />{' '}{t("working on")} <em>{t("now.")}</em></h2>
+        <Action to="/dexotic" direction="right">{t("More about Dexotic")}</Action>
       </div>
       <ol className="home-current-list" role="list">
         {currentProducts.map(product => <li key={product.slug} data-home-reveal>
@@ -430,8 +434,8 @@ export default function Home() {
             </div>}
             <div className="home-current-copy">
               <h3 className="home-current-item-title">{product.title}</h3>
-              <p className="home-current-item-summary">{product.summary}</p>
-              <p className="home-current-item-meta">{product.status}</p>
+              <p className="home-current-item-summary">{t(product.summary)}</p>
+              <p className="home-current-item-meta">{t(product.status)}</p>
             </div>
             <span className="home-current-arrow" aria-hidden="true"><ArrowRight size={19} weight="bold" /></span>
           </ProjectLink>

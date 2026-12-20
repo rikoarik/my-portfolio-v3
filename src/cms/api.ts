@@ -1,4 +1,4 @@
-import type { SectionKey } from './types';
+import type { AiSettings, SectionKey } from './types';
 
 type Sections = Record<SectionKey, unknown>;
 
@@ -36,7 +36,7 @@ export function loadContent() {
 }
 
 export function saveSection(section: SectionKey, value: unknown) {
-  return request<{ ok: true; savedAt: string }>('/content/' + section, { method: 'PUT', body: JSON.stringify({ value }) });
+  return request<{ ok: true; savedAt: string; ai?: AiSettings }>('/content/' + section, { method: 'PUT', body: JSON.stringify({ value }) });
 }
 
 export function publish() {

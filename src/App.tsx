@@ -1,3 +1,4 @@
+import { LanguageProvider, useLanguage } from './content/language';
 import { Suspense, type ComponentType } from 'react';
 import { Navigate, Route, Routes, useLocation } from 'react-router';
 import Layout from './components/Layout';
@@ -27,18 +28,20 @@ function LegacyInterest() {
 
 function Metadata({ origin }: { origin?: string }) {
   const { pathname } = useLocation();
+  const { t } = useLanguage();
   const meta = getMetadata(pathname, origin);
+  const title = meta.title.split(' — ').map(t).join(' — ');
   return <>
-    <title>{meta.title}</title>
-    <meta name="description" content={meta.description} />
+    <title>{title}</title>
+    <meta name="description" content={t(meta.description)} />
     {meta.canonical && <link rel="canonical" href={meta.canonical} />}
-    <meta property="og:title" content={meta.title} />
-    <meta property="og:description" content={meta.description} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={t(meta.description)} />
     <meta property="og:type" content={meta.type} />
     <meta property="og:site_name" content={meta.siteName} />
     {meta.canonical && <meta property="og:url" content={meta.canonical} />}
     <meta property="og:image" content={meta.image} />
-    <meta property="og:image:alt" content={meta.imageAlt} />
+    <meta property="og:image:alt" content={t(meta.imageAlt)} />
     <meta property="og:image:width" content={String(meta.imageWidth)} />
     <meta property="og:image:height" content={String(meta.imageHeight)} />
     <meta name="twitter:card" content={meta.imageHeight > meta.imageWidth ? 'summary' : 'summary_large_image'} />
@@ -49,7 +52,7 @@ function Metadata({ origin }: { origin?: string }) {
 
 export default function App({ origin, pages }: { origin?: string; pages: AppPages }) {
   const { Home, Work, CaseStudy, About, Services, Dexotic, Contact, NotFound, Playground, Admin } = pages;
-  return <>
+  return <LanguageProvider>
     <Metadata origin={origin} />
     <Routes>
       <Route path="admin" element={<Suspense fallback={<AdminLoading />}><Admin /></Suspense>} />
@@ -66,5 +69,5 @@ export default function App({ origin, pages }: { origin?: string; pages: AppPage
         <Route path="*" element={<NotFound />} />
       </Route>
     </Routes>
-  </>;
+  </LanguageProvider>;
 }

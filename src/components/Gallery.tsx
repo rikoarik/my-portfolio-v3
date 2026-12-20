@@ -1,3 +1,4 @@
+import { useLanguage } from '../content/language';
 import { ArrowLeft, ArrowRight, ArrowsOut as Maximize2, X } from '@phosphor-icons/react';
 import { createContext, useContext, useRef, useState, type KeyboardEvent, type ReactNode } from 'react';
 import { flushSync } from 'react-dom';
@@ -15,14 +16,15 @@ export function GalleryImage({ asset, label, children }: { asset: Asset; label: 
 }
 
 export function GalleryGrid({ title, assets }: { title: string; assets: Asset[] }) {
-  return <section className="case-gallery" aria-label={title + ' gallery'}>
-    <h2 className="display">Gallery</h2>
+  const { t, language } = useLanguage();
+  return <section className="case-gallery" aria-label={language === 'id' ? 'Galeri ' + title : title + ' gallery'}>
+    <h2 className="display">{t("Gallery")}</h2>
     <div className="gallery-grid" data-single={assets.length === 1 ? 'true' : undefined}>
       {assets.map((asset, index) => {
         const caption = assetCaption(asset);
         return <figure key={asset.src}>
-          <GalleryImage asset={asset} label={'Enlarge image ' + (index + 1) + ': ' + asset.alt} />
-          {caption && <figcaption className="image-caption">{caption}</figcaption>}
+          <GalleryImage asset={asset} label={t('Enlarge image ') + (index + 1) + ': ' + t(asset.alt)} />
+          {caption && <figcaption className="image-caption">{t(caption)}</figcaption>}
         </figure>;
       })}
     </div>
@@ -30,6 +32,7 @@ export function GalleryGrid({ title, assets }: { title: string; assets: Asset[] 
 }
 
 export default function Gallery({ title, assets, children }: { title: string; assets: Asset[]; children: ReactNode }) {
+  const { t, language } = useLanguage();
   const dialog = useRef<HTMLDialogElement>(null);
   const [active, setActive] = useState(0);
   const reduced = useReducedMotion();
@@ -67,21 +70,21 @@ export default function Gallery({ title, assets, children }: { title: string; as
 
   return <OpenGallery.Provider value={open}>
     {children}
-    {selected && <dialog ref={dialog} className="lightbox" aria-label={title + ' image gallery'} onKeyDown={keys}
+    {selected && <dialog ref={dialog} className="lightbox" aria-label={language === 'id' ? 'Galeri gambar ' + title : title + ' image gallery'} onKeyDown={keys}
       onClick={(event) => { if (event.target === event.currentTarget) event.currentTarget.close(); }}>
       <div className="lightbox-panel">
         <div className="lightbox-top">
           <h3>{title}</h3>
-          <button className="icon-button" onClick={() => dialog.current?.close()} aria-label="Close gallery" autoFocus><X size={25} aria-hidden="true" /></button>
+          <button className="icon-button" onClick={() => dialog.current?.close()} aria-label={t("Close gallery")} autoFocus><X size={25} aria-hidden="true" /></button>
         </div>
         <figure key={selected.src} className="lightbox-image">
           <AssetImage asset={selected} sizes="(max-width: 780px) 88vw, 760px" />
-          {caption && <figcaption className="image-caption">{caption}</figcaption>}
+          {caption && <figcaption className="image-caption">{t(caption)}</figcaption>}
         </figure>
         {count > 1 && <div className="lightbox-controls">
-          <button className="icon-button" onClick={() => move(-1)} aria-label="Previous image"><ArrowLeft size={22} aria-hidden="true" /></button>
-          <p aria-live="polite">{active + 1} of {count}</p>
-          <button className="icon-button" onClick={() => move(1)} aria-label="Next image"><ArrowRight size={22} aria-hidden="true" /></button>
+          <button className="icon-button" onClick={() => move(-1)} aria-label={t("Previous image")}><ArrowLeft size={22} aria-hidden="true" /></button>
+          <p aria-live="polite">{active + 1} {t("of")} {count}</p>
+          <button className="icon-button" onClick={() => move(1)} aria-label={t("Next image")}><ArrowRight size={22} aria-hidden="true" /></button>
         </div>}
       </div>
     </dialog>}

@@ -1,7 +1,7 @@
 {
   "profile": {
     "name": "Arik Riko Prasetya",
-    "role": "Software Engineer & Product Builder",
+    "role": "Software engineer",
     "location": "Based in Indonesia",
     "email": "rikoarik04@gmail.com",
     "github": "https://github.com/rikoarik",
@@ -9,22 +9,22 @@
     "instagram": "https://www.instagram.com/yth_reko/",
     "dexotic": "https://dexotic.digital/",
     "portfolio": "https://arkdev.my.id/",
-    "intro": "My work spans mobile engineering, fintech, and business software. I’m also building products at Dexotic Factory and exploring how AI can improve the way we work.",
-    "about": "I develop and maintain mobile fintech apps at PT Teknologi Kartu Indonesia. Through Dexotic Factory, I’m building software for attendance, workforce operations, and retail."
+    "intro": "I build mobile apps for payments, attendance, and retail. I’m also trying out ways to use AI in the products I work on at Dexotic Factory.",
+    "about": "I work on fintech apps at PT Teknologi Kartu Indonesia. At Dexotic Factory, I build tools that help HR teams track attendance and shop staff handle sales."
   },
   "education": {
     "degree": "Bachelor of Information Systems",
     "school": "Universitas Trunojoyo Madura",
     "gpa": "3.48",
     "scale": "4.00",
-    "thesis": "For my 2024 thesis, I developed Explore Bojonegoro, an Android app for finding local tourist destinations. The Kotlin app uses Mapbox for interactive maps and shows destination details and local weather. I used Rapid Application Development and kept the Android app and its admin interface in separate repositories."
+    "thesis": "For my 2024 thesis, I built Explore Bojonegoro in Kotlin. You can find places to visit on a Mapbox map and check the local weather before you go. I used Rapid Application Development and kept the Android app and admin panel in separate repositories."
   },
-  "background": "I studied Information Systems at Universitas Trunojoyo Madura, where I worked on mobile and web projects and learned to model the data those apps depend on. My professional work has since taken me from Android attendance check-ins to fintech apps for multiple member communities.",
+  "background": "I studied Information Systems at Universitas Trunojoyo Madura. That’s where I learned to build mobile and web apps and plan how to store their data. After graduation, I worked on an Android attendance app, then moved into fintech.",
   "experience": [
     {
       "organization": "PT Teknologi Kartu Indonesia",
       "role": "Mobile Developer",
-      "description": "I’ve worked on mobile development and maintenance for multi-tenant fintech products.",
+      "description": "I help build and maintain a family of fintech apps for different member communities.",
       "sourceIds": [
         "S1",
         "S3"
@@ -35,7 +35,7 @@
     {
       "organization": "Dexotic Factory",
       "role": "Business software & automation",
-      "description": "I’m building tools for day-to-day business operations, including attendance and retail workflows.",
+      "description": "I work on attendance apps for HR teams and checkout software for shops.",
       "sourceIds": [
         "S3",
         "O1"
@@ -44,7 +44,7 @@
     },
     {
       "organization": "PUAS Hub",
-      "role": "Freelance mobile development",
+      "role": "Freelance mobile developer",
       "description": "I worked on a Flutter app for bill payments and prepaid services.",
       "sourceIds": [
         "S1",
@@ -54,8 +54,8 @@
     },
     {
       "organization": "Diprojectin",
-      "role": "Freelance full-stack development",
-      "description": "My work included Laravel backend and web development.",
+      "role": "Freelance full-stack developer",
+      "description": "I built websites and backends with Laravel.",
       "sourceIds": [
         "S1"
       ],
@@ -63,8 +63,8 @@
     },
     {
       "organization": "PT Mahawangsa",
-      "role": "Freelance Android development",
-      "description": "I worked on an Android attendance app using location and selfie verification.",
+      "role": "Freelance Android developer",
+      "description": "I worked on an Android app that lets employees clock in with a selfie and their location.",
       "sourceIds": [
         "S1"
       ],
@@ -74,19 +74,19 @@
   "expertise": [
     {
       "name": "Mobile engineering",
-      "detail": "I work with native Android and Kotlin, Flutter and Dart, and React Native with Expo. I use patterns such as MVVM and tools such as BLoC or Zustand to keep UI state and application logic easier to maintain."
+      "detail": "I use Kotlin for native Android apps, Dart with Flutter, and Expo with React Native. I’ve used MVVM, BLoC, and Zustand to keep track of what’s happening on screen as the data changes."
     },
     {
       "name": "Payments and API integration",
-      "detail": "My payment work spans QRIS, NFC and EDC integration, and bill payments. I pay attention to what happens after a user confirms a payment, including how the app communicates pending, successful, and failed transactions."
+      "detail": "I’ve worked on QRIS payments, NFC, card terminals, and bill payments. One detail I care about is what you see after you tap Pay. You should know if the payment went through, failed, or is still pending."
     },
     {
-      "name": "Backend and delivery",
-      "detail": "My freelance work has included Laravel and MySQL. I use Swagger and Postman to check REST API behavior, and I’ve worked with GitLab CI/CD, app store releases, and production issue triage."
+      "name": "Backends and releases",
+      "detail": "On freelance projects, I’ve built backends with Laravel and MySQL. I use Swagger and Postman to test APIs. I’ve also worked with GitLab CI/CD, handled app store releases, and tracked down bugs in live apps."
     },
     {
-      "name": "Currently exploring",
-      "detail": "I’m exploring Go, TypeScript, and AI-assisted workflows. In one Flutter experiment, I can describe an expense in a chat message and review the transaction before saving it."
+      "name": "What I’m learning",
+      "detail": "I’m learning Go and TypeScript and trying out a few ideas with AI. In one Flutter project, I can type an expense into a chat, check the amount, and save it."
     }
   ]
 }

@@ -22,6 +22,30 @@ test('every route opens directly with metadata and a real missing-route status',
   expect(exceptions).toEqual([]);
 });
 
+test('every published project has a working thumbnail and distinct case study images', async ({ page }) => {
+  const loadImages = (selector: string) => page.locator(selector).evaluateAll(elements =>
+    Promise.all(elements.map(async element => {
+      const image = element as HTMLImageElement;
+      image.loading = 'eager';
+      await image.decode();
+      return image.src;
+    })),
+  );
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/work');
+  await expect(page.locator('.project-index-thumb img')).toHaveCount(projects.length);
+  await loadImages('.project-index-thumb img');
+
+  for (const project of projects) {
+    await page.goto(projectPath(project));
+    await expect(page.locator('.case-cover img').first()).toBeVisible();
+    const sources = await loadImages('.case-cover img, .case-gallery img');
+    expect(sources, project.slug).toHaveLength(1 + project.gallery.length);
+    expect(new Set(sources).size, project.slug).toBe(sources.length);
+  }
+});
+
 test('sticky navigation and showcase index', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto('/');
@@ -48,14 +72,19 @@ test('filter URL, history, case entry and lightbox controls', async ({ page }) =
   await expect(page.locator('.archive-showcase .project-index-row')).toHaveCount(productProjects.length);
   await page.reload();
   await expect(products).toHaveAttribute('aria-pressed', 'true');
-  await page.getByRole('link', { name: /Dexotic HR/ }).click();
+  const hrLink = page.getByRole('link', { name: /Dexotic HR/ });
+  await expect(hrLink.locator('img')).toHaveAttribute('src', '/images/projects/dexotic-attendance/dashboard-480.webp');
+  await hrLink.click();
   await expect(page.getByRole('heading', { name: 'Dexotic HR' })).toBeFocused();
-  const firstImage = page.getByRole('button', { name: /Enlarge image 1/ });
+  const firstImage = page.getByRole('button', { name: /Enlarge cover image/ });
+  await expect(firstImage.locator('img')).toHaveAttribute('src', '/images/projects/dexotic-attendance/dashboard.webp');
   await firstImage.click();
   const lightbox = page.getByRole('dialog', { name: 'Dexotic HR image gallery' });
   await expect(lightbox).toBeVisible();
-  await expect(lightbox.getByText('Mobile UI preview')).toBeVisible();
+  await expect(lightbox.getByText('Attendance dashboard · Demo data')).toBeVisible();
   await page.keyboard.press('ArrowRight');
+  await expect(lightbox.locator('img')).toHaveAttribute('src', '/images/interest/ui/hris-mobile.webp');
+  await expect(lightbox.getByText('Mobile check-in · Demo data')).toBeVisible();
   await expect(lightbox.getByText('2 of 2')).toBeVisible();
   await page.keyboard.press('Escape');
   await expect(lightbox).not.toBeVisible();
@@ -107,13 +136,13 @@ test('mobile header links open Playground and Contact', async ({ page }) => {
   await expect(page.getByRole('button', { name: 'Close menu' })).toHaveAttribute('aria-expanded', 'true');
   const panel = page.getByRole('complementary', { name: 'Mobile navigation' });
   await expect(panel).toBeVisible();
-  await expect(panel.getByRole('link')).toHaveText(['Work', 'Services', 'About', 'My Interest', 'Get in touch', 'GitHub', 'LinkedIn', 'Instagram']);
-  const interest = panel.getByRole('link', { name: 'My Interest' });
+  await expect(panel.getByRole('link')).toHaveText(['Work', 'Services', 'About', 'Outside work', 'Get in touch', 'GitHub', 'LinkedIn', 'Instagram']);
+  const interest = panel.getByRole('link', { name: 'Outside work' });
   await interest.click();
-  await expect(page.getByRole('heading', { name: /off the clock/i, level: 1 })).toBeFocused();
+  await expect(page.getByRole('heading', { name: /on my walks/i, level: 1 })).toBeFocused();
   await page.getByRole('button', { name: 'Open menu' }).click();
   await expect(page.getByRole('button', { name: 'Close menu' })).toHaveAttribute('aria-expanded', 'true');
-  await expect(page.getByRole('complementary', { name: 'Mobile navigation' }).getByRole('link', { name: 'My Interest' })).toHaveAttribute('aria-current', 'page');
+  await expect(page.getByRole('complementary', { name: 'Mobile navigation' }).getByRole('link', { name: 'Outside work' })).toHaveAttribute('aria-current', 'page');
   await page.getByRole('button', { name: 'Close menu' }).click();
   await expect(page.getByRole('button', { name: 'Open menu' })).toHaveAttribute('aria-expanded', 'false');
   await expect(page.locator('#staggered-menu-panel')).toHaveAttribute('aria-hidden', 'true');
@@ -188,10 +217,10 @@ test('Services tabs switch with the keyboard and stay still under reduced motion
 
   await page.getByRole('tab', { name: 'Mobile apps' }).focus();
   await page.keyboard.press('ArrowDown');
-  const fintech = page.getByRole('tab', { name: 'Fintech & payment flows' });
+  const fintech = page.getByRole('tab', { name: 'Fintech & payments' });
   await expect(fintech).toBeFocused();
   await expect(fintech).toHaveAttribute('aria-selected', 'true');
-  const panel = page.getByRole('tabpanel', { name: 'Fintech & payment flows' });
+  const panel = page.getByRole('tabpanel', { name: 'Fintech & payments' });
   await expect(panel.locator('.service-panel-copy')).toHaveCSS('animation-name', 'none');
   await expect(panel.getByRole('link', { name: 'Merchant SolusiNegeri' })).toBeVisible();
 });
@@ -334,7 +363,7 @@ test('image intro plays on every reload, handoffs with a hero reveal and exits i
   release();
   await expect(page.locator('#site-loader')).toHaveCount(0);
   await expect(page.locator('html')).toHaveClass(/intro-handoff/);
-  await expect(page.getByRole('heading', { name: 'I build mobile products and payment experiences.' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'I build mobile apps for everyday payments.' })).toBeVisible();
 
   // Every full reload replays the intro; nothing is gated per session.
   await page.reload();
@@ -350,7 +379,7 @@ test('image intro plays on every reload, handoffs with a hero reveal and exits i
   await page.route('**/images/profile/*.webp', route => route.abort());
   await page.reload();
   await expect(page.locator('#site-loader')).toHaveCount(0);
-  await expect(page.getByRole('heading', { name: 'I build mobile products and payment experiences.' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'I build mobile apps for everyday payments.' })).toBeVisible();
 });
 
 test('header navigation covers the page with an iris from the click', async ({ page }) => {
@@ -398,3 +427,74 @@ test('header navigation skips the curtain when motion is reduced', async ({ page
   await expect(page.locator('.iris-curtain')).toHaveAttribute('data-active', 'false');
 });
 
+
+test('the interest archive contains unique originals and thumbnails', async () => {
+  const { readFile } = await import('node:fs/promises');
+  const { photoSrc, photoSmall } = await import('../src/content/interest');
+  for (const path of [photoSrc, photoSmall]) {
+    const files = await Promise.all(interestPhotos.map(photo => readFile('public' + path(photo))));
+    for (let i = 0; i < files.length; i++) {
+      expect(files.findIndex(file => file.equals(files[i])), path(interestPhotos[i])).toBe(i);
+    }
+  }
+});
+
+test('language persists and the portfolio assistant answers general questions', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/interest');
+  await page.getByRole('button', { name: 'Ganti ke Bahasa Indonesia' }).click();
+  await expect(page.locator('html')).toHaveAttribute('lang', 'id');
+  await expect(page.locator('#archive-title')).toContainText(interestPhotos.length + ' foto');
+  await page.goto('/work/digiluh');
+  await expect(page.getByRole('heading', { name: 'Bagian yang aku kerjakan' })).toBeVisible();
+  await expect(page.getByText(/Waktu aku ikut, aplikasi Flutter-nya sudah jalan/)).toBeVisible();
+  const launcher = page.getByRole('button', { name: 'Tanya AI tentang Arik' });
+  await expect(launcher).toHaveCSS('position', 'fixed');
+  await expect(page.locator('.site-header .ask-trigger')).toHaveCount(0);
+  await page.evaluate(() => window.scrollTo(0, 480));
+  await expect(launcher).toBeInViewport();
+  await launcher.click();
+  const chat = page.getByRole('dialog', { name: 'Tentang Arik' });
+  await expect(chat).toContainText('Mau tanya apa soal Arik?');
+  await expect(chat).not.toContainText('DIGILUH');
+  await expect(chat).toBeInViewport({ ratio: 0.99 });
+  await chat.getByRole('button', { name: /Proyek apa/ }).click();
+  await expect(chat.locator('.chat-assistant')).toContainText(/./, { timeout: 22000 });
+  await chat.getByRole('button', { name: 'Hapus percakapan' }).click();
+  await expect(chat.locator('.chat-assistant')).toHaveCount(0);
+  await page.keyboard.press('Escape');
+  await expect(chat).toHaveCount(0);
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.getByRole('button', { name: 'Switch to English' }).click();
+  await expect(page.getByRole('heading', { name: 'What I worked on' })).toBeVisible();
+  await page.getByRole('button', { name: 'Ask AI about Arik' }).click();
+  await expect(page.locator('.chat-welcome')).not.toContainText('DIGILUH');
+});
+
+test('chat motion follows the dialog lifecycle and the motion preference', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await page.goto('/work/digiluh');
+  await page.evaluate(() => {
+    const names: string[] = [];
+    document.addEventListener('animationstart', event => {
+      if (event.animationName.startsWith('chat-')) {
+        names.push(event.animationName);
+        document.body.dataset.chatMotion = names.join(' ');
+      }
+    });
+  });
+  const trigger = page.locator('.ask-trigger');
+  await trigger.click();
+  await expect(page.locator('body')).toHaveAttribute('data-chat-motion', /chat-in/);
+  const dialog = page.locator('.portfolio-chat');
+  await page.keyboard.press('Escape');
+  await expect(dialog).toHaveCount(0);
+  await expect(page.locator('body')).toHaveAttribute('data-chat-motion', /chat-out/);
+  await expect(trigger).toBeFocused();
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await trigger.click();
+  await expect(dialog).toHaveCSS('animation-name', 'none');
+  await page.getByRole('button', { name: 'Close chat' }).click();
+  await expect(dialog).toHaveCount(0);
+});

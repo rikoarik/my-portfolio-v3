@@ -1,5 +1,6 @@
 'use client';
 
+import { useLanguage } from '../content/language';
 import React, { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { NavLink, useLocation } from 'react-router';
 import { gsap } from 'gsap';
@@ -55,6 +56,7 @@ export const StaggeredMenu: React.FC<StaggeredMenuProps> = ({
   onMenuOpen,
   onMenuClose
 }: StaggeredMenuProps) => {
+  const { t } = useLanguage();
   const [open, setOpen] = useState(false);
   const reducedMotion = useReducedMotion();
   const { pathname } = useLocation();
@@ -535,12 +537,12 @@ export const StaggeredMenu: React.FC<StaggeredMenuProps> = ({
           return arr.map((c, i) => <div key={i} className="sm-prelayer" style={{ background: c }} />);
         })()}
       </div>
-      <header className="staggered-menu-header" aria-label="Main navigation header">
+      <header className="staggered-menu-header" aria-label={t('Main navigation header')}>
         {headerLeft}
         <button
           ref={toggleBtnRef}
           className="sm-toggle"
-          aria-label={open ? 'Close menu' : 'Open menu'}
+          aria-label={t(open ? 'Close menu' : 'Open menu')}
           aria-expanded={open}
           aria-controls="staggered-menu-panel"
           onClick={toggleMenu}
@@ -550,7 +552,7 @@ export const StaggeredMenu: React.FC<StaggeredMenuProps> = ({
             <span ref={textInnerRef} className="sm-toggle-textInner">
               {textLines.map((l, i) => (
                 <span className="sm-toggle-line" key={i}>
-                  {l}
+                  {t(l)}
                 </span>
               ))}
             </span>
@@ -566,7 +568,7 @@ export const StaggeredMenu: React.FC<StaggeredMenuProps> = ({
         id="staggered-menu-panel"
         ref={panelRef}
         className="staggered-menu-panel"
-        aria-label="Mobile navigation"
+        aria-label={t('Mobile navigation')}
         aria-hidden={!open}
         inert={!open ? true : undefined}
       >
@@ -607,8 +609,8 @@ export const StaggeredMenu: React.FC<StaggeredMenuProps> = ({
             )}
           </ul>
           {displaySocials && socialItems && socialItems.length > 0 && (
-            <div className="sm-socials" aria-label="Social links">
-              <h3 className="sm-socials-title">Socials</h3>
+            <div className="sm-socials" aria-label={t('Social links')}>
+              <h3 className="sm-socials-title">{t('Socials')}</h3>
               <ul className="sm-socials-list" role="list">
                 {socialItems.map((s, i) => (
                   <li key={s.label + i} className="sm-socials-item">

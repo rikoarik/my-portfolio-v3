@@ -1,16 +1,22 @@
+import { createAdminHandler } from './api/admin.ts';
+import { createChatHandler } from './api/chat.ts';
 import { readFile, stat } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { defineConfig, loadEnv } from 'vite';
 import react from '@vitejs/plugin-react';
 import tailwind from '@tailwindcss/vite';
+import { aiSettings } from './cms/ai-settings.ts';
 import { cmsPlugin } from './cms/vite-cms.ts';
 
 const root = fileURLToPath(new URL('.', import.meta.url));
 
 export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, root, '');
+  const ai = aiSettings(root, env);
+  const chat = createChatHandler({}, ai.runtime);
   return {
+    server: { fs: { deny: ['.env', '.env.*', '*.{crt,pem}', '**/.git/**', '**/content/chat/**'] } },
     resolve: {
       alias: { '@': resolve(root, 'src') },
     },
@@ -19,8 +25,16 @@ export default defineConfig(({ mode }) => {
     },
     plugins: [
       react(),
+      {
+        name: 'portfolio-chat',
+        configureServer(server) { server.middlewares.use('/api/chat', chat); },
+        configurePreviewServer(server) {
+          server.middlewares.use('/api/chat', chat);
+          server.middlewares.use('/api/admin', createAdminHandler({}));
+        },
+      },
       tailwind(),
-      cmsPlugin({ password: env.CMS_PASSWORD ?? '', root }),
+      cmsPlugin({ password: env.CMS_PASSWORD ?? '', root, ai }),
       {
         name: 'portfolio-preview-404',
         configurePreviewServer(server) {

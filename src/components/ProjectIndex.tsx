@@ -1,3 +1,4 @@
+import { useLanguage } from '../content/language';
 import { ArrowUpRight } from '@phosphor-icons/react';
 import { AnimatePresence, m, useMotionValue, useSpring } from 'motion/react';
 import { useState, type PointerEvent as ReactPointerEvent } from 'react';
@@ -11,6 +12,7 @@ import { projectPath, type Project } from '../content/projects';
  * instead, so nothing depends on hover.
  */
 export default function ProjectIndex({ items }: { items: Project[] }) {
+  const { t } = useLanguage();
   const fine = useFinePointer();
   const reduced = useReducedMotion();
   const [active, setActive] = useState<number | null>(null);
@@ -34,14 +36,14 @@ export default function ProjectIndex({ items }: { items: Project[] }) {
   return <div className="project-index-wrap">
     <ul className="project-index" onPointerMove={track} onPointerLeave={() => setActive(null)}>
       {items.map((project, index) => <li key={project.slug} onPointerEnter={() => { if (follow) setActive(index); }}>
-        <ProjectLink to={projectPath(project)} className="project-index-row" aria-label={project.title + ' — ' + project.discipline}>
+        <ProjectLink to={projectPath(project)} className="project-index-row" aria-label={project.title + ' — ' + t(project.discipline)}>
           <span className="project-index-num" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
           <span className="project-index-thumb" data-framing={project.cover?.framing} aria-hidden="true">
             {project.cover ? <img src={project.cover.small ?? project.cover.src} alt="" width={project.cover.width} height={project.cover.height} loading="lazy" decoding="async" /> : null}
           </span>
           <span className="project-index-title">{project.title}</span>
-          <span className="project-index-discipline">{project.discipline}</span>
-          <span className="project-index-status">{project.status}</span>
+          <span className="project-index-discipline">{t(project.discipline)}</span>
+          <span className="project-index-status">{t(project.status)}</span>
           <span className="project-index-arrow" aria-hidden="true"><ArrowUpRight size={18} weight="bold" /></span>
         </ProjectLink>
       </li>)}
@@ -70,7 +72,7 @@ export default function ProjectIndex({ items }: { items: Project[] }) {
             transition={{ duration: .4, ease: [.22, 1, .36, 1] }}
           />
         </AnimatePresence>
-        <span className="project-index-preview-label">{hovered.discipline}</span>
+        <span className="project-index-preview-label">{t(hovered.discipline)}</span>
       </m.div>}
     </AnimatePresence>}
   </div>;

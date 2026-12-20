@@ -1,3 +1,4 @@
+import { useLanguage } from '../content/language';
 import '../styles/inner.css';
 import { useSearchParams } from 'react-router';
 import MotionShell from '../components/MotionShell';
@@ -8,6 +9,7 @@ import { categoryNames, projects } from '../content/projects';
 const filters = { all: 'All work', ...categoryNames };
 
 export default function Work() {
+  const { t } = useLanguage();
   const [parameters, setParameters] = useSearchParams();
   const active = parameters.get('category') ?? 'all';
   const items = active === 'all' ? projects : projects.filter(project => project.category === active);
@@ -23,22 +25,22 @@ export default function Work() {
   }
 
   return <div className="shell inner-page">
-    <PageIntro description="Case studies from my work on Android and Flutter apps, fintech payments, and business software for attendance and retail.">Work</PageIntro>
+    <PageIntro description={t("Here’s what I worked on, from QR payments on Android to the tools shop staff use at checkout.")}>{t("Work")}</PageIntro>
     <div className="archive-toolbar">
-      <div className="filter-bar" aria-label="Filter projects" role="group">
-        {Object.entries(filters).map(([key, label]) => <button key={key} type="button" aria-pressed={key === active} onClick={() => filter(key)}>{label}</button>)}
+      <div className="filter-bar" aria-label={t("Filter projects")} role="group">
+        {Object.entries(filters).map(([key, label]) => <button key={key} type="button" aria-pressed={key === active} onClick={() => filter(key)}>{t(label)}</button>)}
       </div>
-      <p role="status" className="sr-only">{items.length} {items.length === 1 ? 'project' : 'projects'}</p>
+      <p role="status" className="sr-only">{items.length} {t(items.length === 1 ? 'project' : 'projects')}</p>
     </div>
     {items.length > 0
       ? <MotionShell><div className="archive-showcase"><ProjectIndex items={items} /></div></MotionShell>
       : <div className="empty-state">
-          <h2 className="display">No projects in this category.</h2>
+          <h2 className="display">{t("No projects here yet.")}</h2>
           <button className="action action--outline" onClick={(event) => {
             const allButton = event.currentTarget.closest('main')?.querySelector<HTMLButtonElement>('.filter-bar button');
             allButton?.focus();
             filter('all');
-          }}>Clear filter</button>
+          }}>{t("Clear filter")}</button>
         </div>}
   </div>;
 }

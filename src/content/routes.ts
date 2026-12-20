@@ -70,7 +70,7 @@ export function getMetadata(pathname: string, origin?: string) {
   const item = findProject(path.match(/^\/work\/([^/]+)$/)?.[1]);
   const page = pagesByPath.get(path);
   const fallback = path === '/admin'
-    ? { title: 'Content manager', description: 'Local content manager for the portfolio.' }
+    ? { title: 'Content manager', description: 'Portfolio administration.' }
     : { title: 'Page not found', description: 'This portfolio page is unavailable. Browse the work archive.' };
   const title = item?.title ?? page?.title ?? fallback.title;
   const description = item?.summary ?? page?.description ?? fallback.description;

@@ -1,3 +1,4 @@
+import { useLanguage } from '../content/language';
 import { ArrowUpRight } from '@phosphor-icons/react';
 import { useEffect, useId, useRef, ViewTransition, type CSSProperties } from 'react';
 import { assetCaption, assetSrcSet, projectPath, type Asset, type Project } from '../content/projects';
@@ -14,6 +15,7 @@ const mediaSizes: Record<Spread, string> = {
 };
 
 function WorkVisual({ project, detail, spread }: { project: Project; detail?: Asset; spread: Spread }) {
+  const { t } = useLanguage();
   const cover = project.cover;
   const sizes = mediaSizes[spread];
   const coverSrcSet = cover ? assetSrcSet(cover) : undefined;
@@ -22,7 +24,7 @@ function WorkVisual({ project, detail, spread }: { project: Project; detail?: As
   const artwork = cover
     ? (
       <div className="image-frame" data-framing={cover.framing} data-orientation={cover.height > cover.width ? 'portrait' : undefined} style={{ '--asset-ratio': cover.width + '/' + cover.height } as CSSProperties}>
-        <span className="image-fallback" aria-hidden="true">Image unavailable</span>
+        <span className="image-fallback" aria-hidden="true">{t("Image unavailable")}</span>
         <img
           src={cover.src}
           srcSet={coverSrcSet}
@@ -66,6 +68,7 @@ function WorkVisual({ project, detail, spread }: { project: Project; detail?: As
 }
 
 function WorkEntry({ project, index, total }: { project: Project; index: number; total: number }) {
+  const { t } = useLanguage();
   const titleId = useId();
   const spread = spreads[index % spreads.length];
   const number = String(index + 1).padStart(2, '0');
@@ -100,18 +103,18 @@ function WorkEntry({ project, index, total }: { project: Project; index: number;
               ) : (
                 <span className="work-entry-index" aria-hidden="true">{number}</span>
               )}
-              <span className="work-entry-discipline">{project.discipline}</span>
+              <span className="work-entry-discipline">{t(project.discipline)}</span>
               <span className="work-entry-arrow" aria-hidden="true">
                 <ArrowUpRight size={19} weight="bold" />
               </span>
             </div>
             <div className="work-entry-content">
               <h3 className="display work-entry-title" id={titleId}>{project.title}</h3>
-              <p className="work-entry-summary">{project.summary}</p>
-              {caption && <p className="image-caption work-entry-asset-caption">{caption}</p>}
+              <p className="work-entry-summary">{t(project.summary)}</p>
+              {caption && <p className="image-caption work-entry-asset-caption">{t(caption)}</p>}
               {(spread === 'lead' || spread === 'split') && (
                 <span className="work-entry-cue" aria-hidden="true">
-                  <span>Open case study</span>
+                  <span>{t("Open case study")}</span>
                   <ArrowUpRight size={16} weight="bold" />
                 </span>
               )}

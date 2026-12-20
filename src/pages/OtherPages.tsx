@@ -1,3 +1,4 @@
+import { usePortfolio } from '../content/portfolio';
 import { useLanguage } from '../content/language';
 import '../styles/inner.css';
 import { useRef } from 'react';
@@ -6,15 +7,8 @@ import { Action, AssetImage, PageIntro, ProjectLink, SectionHeading } from '../c
 import ServicesTabs, { ServicesProcess } from '../components/ServicesTabs';
 import { useEditorialMotion } from '../components/EditorialMotion';
 import { photos, photoSmall, photoSrc } from '../content/interest';
-import { background, education, experience, expertise, profile } from '../content/profile';
-import { assetCaption, currentProducts, devices, findProject, products, projectPath, workspace } from '../content/projects';
-import { services } from '../content/services';
+import { assetCaption, devices, projectPath, workspace } from '../content/projects';
 
-const aboutCases = ['member-app-ecosystem', 'merchant-solusinegeri', 'puas-hub']
-  .map(findProject)
-  .filter(project => project !== undefined);
-const thesisProject = findProject('explore-bojonegoro');
-const financeExperiment = findProject('finance-management-ai');
 const aboutPhoto = photos.find(photo => photo.name === 'ig-25');
 
 function EditorialTitle({ first, last }: { first: string; last?: string }) {
@@ -25,6 +19,7 @@ function EditorialTitle({ first, last }: { first: string; last?: string }) {
 }
 
 function ExperienceTimeline() {
+  const { experience } = usePortfolio();
   const { t } = useLanguage();
   return <div className="experience-timeline" data-editorial-rail>
     <span className="experience-timeline-rail" aria-hidden="true">
@@ -44,6 +39,12 @@ function ExperienceTimeline() {
 }
 
 export function About() {
+  const { findProject, profile, education, expertise, currentProducts, background } = usePortfolio();
+  const aboutCases = ['member-app-ecosystem', 'merchant-solusinegeri', 'puas-hub']
+    .map(findProject)
+    .filter(project => project !== undefined);
+  const thesisProject = findProject('explore-bojonegoro');
+  const financeExperiment = findProject('finance-management-ai');
   const { t } = useLanguage();
   const root = useRef<HTMLDivElement>(null);
   useEditorialMotion(root);
@@ -170,6 +171,7 @@ export function About() {
 }
 
 export function Dexotic() {
+  const { profile, products } = usePortfolio();
   const { t } = useLanguage();
   return <div className="shell inner-page product-intro">
     <PageIntro description={t("A cashier needs to check stock during a sale. Someone in HR needs to review a leave request. At Dexotic Factory, I build tools for both.")}>Dexotic <em>Factory</em></PageIntro>
@@ -181,6 +183,7 @@ export function Dexotic() {
 }
 
 export function Services() {
+  const { services, profile } = usePortfolio();
   const { t } = useLanguage();
   const root = useRef<HTMLDivElement>(null);
   useEditorialMotion(root);
@@ -220,6 +223,7 @@ export function Services() {
 }
 
 export function Contact() {
+  const { profile } = usePortfolio();
   const { t } = useLanguage();
   return <div className="shell inner-page contact-page">
     <PageIntro description={t("If you’re building an app or need a hand with payments, send me a note. A few lines about what you’re working on are plenty.")}>{t("Let’s get")} <em>{t("in touch")}</em></PageIntro>

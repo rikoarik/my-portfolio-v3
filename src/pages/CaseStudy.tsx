@@ -1,3 +1,4 @@
+import { usePortfolio } from '../content/portfolio';
 import { useLanguage } from '../content/language';
 import '../styles/inner.css';
 import { CaretRight as ChevronRight } from '@phosphor-icons/react';
@@ -5,10 +6,11 @@ import { Link, useParams } from 'react-router';
 import Gallery, { GalleryGrid, GalleryImage } from '../components/Gallery';
 import ProjectCard, { ProjectVisual } from '../components/ProjectCard';
 import { Action, AssetImage, PageIntro, SectionHeading } from '../components/UI';
-import { assetCaption, findProject, type Project } from '../content/projects';
+import { assetCaption, type Project } from '../content/projects';
 import { NotFound } from './OtherPages';
 
 export default function CaseStudy() {
+  const { findProject } = usePortfolio();
   const { t } = useLanguage();
   const { slug } = useParams();
   const project = findProject(slug);

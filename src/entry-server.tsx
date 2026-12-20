@@ -7,8 +7,10 @@ import { About, Contact, Dexotic, NotFound, Services } from './pages/OtherPages'
 import Playground from './pages/Playground';
 import Work from './pages/Work';
 
-export { sitePaths, legacyPaths } from './content/routes';
-export { profile } from './content/profile';
+import { PortfolioContext, defaultsForSite, portfolio } from './content/portfolio';
+export { legacyPaths } from './content/routes';
+export { portfolio };
+export const { sitePaths, profile } = defaultsForSite;
 
 const AdminPlaceholder = () => null;
 
@@ -25,6 +27,6 @@ const serverPages: AppPages = {
   Admin: AdminPlaceholder,
 };
 
-export function render(url: string, origin?: string) {
-  return renderToString(<StaticRouter location={url}><App origin={origin} pages={serverPages} /></StaticRouter>);
+export function render(url: string, origin?: string, content = defaultsForSite) {
+  return renderToString(<PortfolioContext.Provider value={content}><StaticRouter location={url}><App origin={origin} pages={serverPages} /></StaticRouter></PortfolioContext.Provider>);
 }

@@ -1,8 +1,9 @@
+import { usePortfolio } from '../content/portfolio';
 import { Plus } from '@phosphor-icons/react';
 import { AnimatePresence, m } from 'motion/react';
 import { useState } from 'react';
 import { Action, useReducedMotion } from './UI';
-import { findProject, projectPath } from '../content/projects';
+import { projectPath } from '../content/projects';
 import type { Service } from '../content/services';
 
 /**
@@ -11,6 +12,7 @@ import type { Service } from '../content/services';
  * jumping. Reduced motion renders the panel without any animation.
  */
 function ServiceRow({ service, index }: { service: Service; index: number }) {
+  const { findProject } = usePortfolio();
   const [open, setOpen] = useState(index === 0);
   const reduced = useReducedMotion();
   const panelId = 'service-panel-' + service.slug;

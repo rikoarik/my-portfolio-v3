@@ -1,3 +1,4 @@
+import { usePortfolio } from './content/portfolio';
 import { LanguageProvider, useLanguage } from './content/language';
 import { Suspense, type ComponentType } from 'react';
 import { Navigate, Route, Routes, useLocation } from 'react-router';
@@ -29,7 +30,7 @@ function LegacyInterest() {
 function Metadata({ origin }: { origin?: string }) {
   const { pathname } = useLocation();
   const { t } = useLanguage();
-  const meta = getMetadata(pathname, origin);
+  const meta = getMetadata(usePortfolio(), pathname, origin);
   const title = meta.title.split(' — ').map(t).join(' — ');
   return <>
     <title>{title}</title>

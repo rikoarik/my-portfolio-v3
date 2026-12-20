@@ -1,6 +1,7 @@
 import { createCipheriv, createDecipheriv, createHmac, randomBytes } from 'node:crypto';
 import { readFile } from 'node:fs/promises';
-import { get, put } from '@vercel/blob';
+import { blobStore, RevisionConflict } from './blob-store.ts';
+export { RevisionConflict, entityTag } from './blob-store.ts';
 import { baseUrl, validateSettings } from './ai-input.ts';
 import type { AiSettings } from '../src/cms/types.ts';
 
@@ -8,35 +9,7 @@ export type Env = Record<string, string | undefined>;
 type Settings = Pick<AiSettings, 'baseUrl' | 'model' | 'rules' | 'knowledge'> & { apiKey: string };
 const path = 'portfolio/ai-settings.v1';
 
-// Compression can add W/ to the GET tag. Blob's conditional PUT expects
-// the original quoted tag returned by PUT and HEAD.
-export function entityTag(value: string) {
-  const tag = value.replace(/^W\//, '');
-  if (!tag) throw new Error('Missing storage version');
-  return tag;
-}
-
-function blobStore(token: string) {
-  return {
-    async load() {
-      const result = await get(path, { access: 'private', useCache: false, token });
-      if (!result) return null;
-      if (result.statusCode !== 200) throw new Error('Storage unavailable');
-      return { text: await new Response(result.stream).text(), etag: entityTag(result.blob.etag) };
-    },
-    async write(text: string, etag?: string) {
-      const saved = await put(path, text, {
-        access: 'private', token, addRandomSuffix: false, ifMatch: etag,
-        allowOverwrite: !!etag, contentType: 'application/octet-stream',
-      });
-      return entityTag(saved.etag);
-    },
-  };
-}
-
-export class RevisionConflict extends Error {}
-
-export function productionAi(env: Env, store = blobStore(env.BLOB_READ_WRITE_TOKEN || '')) {
+export function productionAi(env: Env, store = blobStore(env.BLOB_READ_WRITE_TOKEN || '', path)) {
   const secret = Buffer.from(env.CMS_CONFIG_KEY || '', 'base64url');
   if (secret.length !== 32 || !env.BLOB_READ_WRITE_TOKEN) throw new Error('Storage not configured');
   const key = createHmac('sha256', secret).update('portfolio-settings-v1').digest();

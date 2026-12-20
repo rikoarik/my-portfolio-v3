@@ -1,3 +1,4 @@
+import { portfolio, PortfolioContext } from './content/portfolio';
 import { lazy, useLayoutEffect } from 'react';
 import { createRoot } from 'react-dom/client';
 import { BrowserRouter } from 'react-router';
@@ -37,12 +38,14 @@ function preloadInitialRoute(pathname: string): Promise<unknown> | undefined {
 const root = document.getElementById('root');
 if (!root) throw new Error('Missing application root');
 
+const content = portfolio(JSON.parse(document.getElementById('cms-content')?.textContent || '{}'));
+
 function ClientApp({ origin }: { origin?: string }) {
   useLayoutEffect(() => {
     document.getElementById('site-loader')?.dispatchEvent(new Event('portfolio:ready'));
   }, []);
 
-  return <BrowserRouter useTransitions><App origin={origin} pages={clientPages} /></BrowserRouter>;
+  return <PortfolioContext.Provider value={content}><BrowserRouter useTransitions><App origin={origin} pages={clientPages} /></BrowserRouter></PortfolioContext.Provider>;
 }
 
 function mount() {

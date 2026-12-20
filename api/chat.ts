@@ -1,8 +1,11 @@
+import { providerAgent } from '../server/ai-transport.ts';
+import { baseUrl } from '../server/ai-input.ts';
+import { fetch as requestProvider } from 'undici';
 import { productionAi } from '../server/production-ai.ts';
 import { readFile } from 'node:fs/promises';
 import type { IncomingMessage, ServerResponse } from 'node:http';
 import { resolve } from 'node:path';
-import type { Project } from '../src/content/projects.ts';
+import { fileContent, productionContent } from '../server/production-content.ts';
 
 type Turn = { role: 'user' | 'assistant'; content: string };
 type Language = 'id' | 'en';
@@ -11,16 +14,17 @@ type Request = IncomingMessage & { body?: unknown };
 const maxBytes = 24000;
 const read = (path: string) => readFile(resolve(process.cwd(), 'content', path), 'utf8');
 
-async function knowledge(settings?: Config) {
-  const [rules, notes, profile, projects, services, translations] = await Promise.all([
-    settings?.rules ?? read('chat/rules.md'), settings?.knowledge ?? read('chat/knowledge.md'), read('profile.json'),
-    read('projects.json'), read('services.json'), read('id.json'),
+async function knowledge(settings: Config, env: Config) {
+  const [rules, notes, content, translations] = await Promise.all([
+    settings.rules ?? read('chat/rules.md'), settings.knowledge ?? read('chat/knowledge.md'),
+    env.VERCEL && env.BLOB_READ_WRITE_TOKEN ? productionContent(env).read().then(result => result.sections) : fileContent(),
+    read('id.json'),
   ]);
-  const list: Project[] = JSON.parse(projects).projects;
+  const list = content.projects.projects;
   const work = list.map(({ title, slug, status, summary, context, role, technicalApproach }) =>
     ({ title, path: '/work/' + slug, status, summary, context, role, technicalApproach }));
-  const offerings = JSON.parse(services).services.map(({ title, includes }: {title: string; includes: string[]}) => ({ title, includes }));
-  const bio = JSON.parse(profile);
+  const offerings = content.services.services.map(({ title, includes }: {title: string; includes: string[]}) => ({ title, includes }));
+  const bio = content.profile;
   const answers = new Map<string, string>();
   for (const block of notes.split(/^### /m).slice(1)) {
     const key = block.split('\n', 1)[0].trim();
@@ -86,10 +90,11 @@ async function parseInput(req: Request) {
   return { language: language as Language, turns };
 }
 
-async function complete(env: Config, prompt: string, turns: Turn[]) {
-  const url = new URL((env.OPENAI_BASE_URL || 'https://api.openai.com/v1').replace(/\/+$/, '') + '/chat/completions');
-  if (url.protocol !== 'https:' && !(url.protocol === 'http:' && ['127.0.0.1', 'localhost', '[::1]'].includes(url.hostname))) return;
-  const response = await fetch(url, {
+async function complete(env: Config, prompt: string, turns: Turn[], production: boolean) {
+  const endpoint = baseUrl(env.OPENAI_BASE_URL || 'https://api.openai.com/v1', production);
+  const url = new URL(endpoint + '/chat/completions');
+  const response = await requestProvider(url, {
+    dispatcher: production ? providerAgent : undefined,
     method: 'POST', signal: AbortSignal.timeout(35000), redirect: 'error',
     headers: { Authorization: 'Bearer ' + env.OPENAI_API_KEY, 'Content-Type': 'application/json' },
     body: JSON.stringify({
@@ -103,7 +108,8 @@ async function complete(env: Config, prompt: string, turns: Turn[]) {
     console.warn('AI provider HTTP status', response.status);
     return;
   }
-  const choice = (await response.json()).choices?.[0];
+  const data = await response.json() as { choices?: { finish_reason?: string; message?: { content?: unknown } }[] };
+  const choice = data?.choices?.[0];
   const content = choice?.message?.content;
   const answer = Array.isArray(content)
     ? content.filter(part => part?.type === 'text' && typeof part.text === 'string').map(part => part.text).join('')
@@ -135,11 +141,11 @@ export function createChatHandler(env: Config, provider?: () => Promise<Config>)
     if (!settings || (env.VERCEL && (!settings.OPENAI_API_KEY || !settings.OPENAI_MODEL))) {
       return send(503, { error: 'ai_unavailable' });
     }
-    const data = await knowledge(settings).catch(() => undefined);
+    const data = await knowledge(settings, env).catch(() => undefined);
     if (!data) return send(503, { error: 'unavailable' });
     const { language, turns } = input;
     if (settings?.OPENAI_API_KEY && settings.OPENAI_MODEL) {
-      const answer = await complete(settings, data.prompt + '\nSite language: ' + language, turns).catch(error => {
+      const answer = await complete(settings, data.prompt + '\nSite language: ' + language, turns, !!env.VERCEL).catch(error => {
         console.warn('AI provider request failed', error?.name === 'TimeoutError' ? 'timeout' : 'connection or response');
       });
       if (answer) return send(200, { answer, source: 'ai' });

@@ -1,9 +1,10 @@
+import { usePortfolio } from '../content/portfolio';
 import { useLanguage } from '../content/language';
 import { useId, useRef, useState, type KeyboardEvent } from 'react';
 import { ArrowUpRight, Browsers, CreditCard, Database, DeviceMobile, Storefront, type Icon } from '@phosphor-icons/react';
 import { Action } from './UI';
-import { findProject, projectPath } from '../content/projects';
-import { processSteps, type Service } from '../content/services';
+import { projectPath } from '../content/projects';
+import { type Service } from '../content/services';
 
 const serviceIcons: Record<string, Icon> = {
   mobile: DeviceMobile,
@@ -14,6 +15,7 @@ const serviceIcons: Record<string, Icon> = {
 };
 
 export default function ServicesTabs({ services }: { services: Service[] }) {
+  const { findProject } = usePortfolio();
   const { t } = useLanguage();
   const [selection, setSelection] = useState({ index: 0, changed: false });
   const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
@@ -99,6 +101,7 @@ export default function ServicesTabs({ services }: { services: Service[] }) {
 }
 
 export function ServicesProcess() {
+  const { processSteps } = usePortfolio();
   const { t } = useLanguage();
   return <section className="services-process" aria-labelledby="services-process-title" data-editorial-section>
     <div className="services-process-head" data-section-copy>

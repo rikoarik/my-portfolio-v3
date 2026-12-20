@@ -1,5 +1,3 @@
-import profileData from '../../content/profile.json' with { type: 'json' };
-
 export type Profile = {
   name: string;
   role: string;
@@ -36,9 +34,3 @@ export type ExpertiseEntry = {
   name: string;
   detail: string;
 };
-
-export const profile: Profile = profileData.profile;
-export const education: Education = profileData.education;
-export const background: string = profileData.background;
-export const experience: ExperienceEntry[] = profileData.experience;
-export const expertise: ExpertiseEntry[] = profileData.expertise;

@@ -1,3 +1,4 @@
+import { usePortfolio } from '../content/portfolio';
 import { useLanguage } from '../content/language';
 import { Fragment, useEffect, useRef, type CSSProperties } from 'react';
 import { ArrowRight } from '@phosphor-icons/react';
@@ -5,8 +6,7 @@ import { useHomeMotion } from '../components/HomeMotion';
 import WorkShowcase from '../components/WorkShowcase';
 import ToolboxMascot from '../components/ToolboxMascot';
 import { Action, AssetImage, ProjectLink, useReducedMotion } from '../components/UI';
-import { experience, profile } from '../content/profile';
-import { currentProducts, devices, featured, projectPath } from '../content/projects';
+import { devices, projectPath } from '../content/projects';
 
 const heroFrames = [
   { file: 'marble-and-sapling.webp', width: 720, height: 406 },
@@ -256,6 +256,7 @@ function HeroWords({ words, offset = 0 }: { words: string[]; offset?: number }) 
 }
 
 export default function Home() {
+  const { profile, experience, featured, currentProducts } = usePortfolio();
   const { t } = useLanguage();
   const root = useRef<HTMLDivElement>(null);
   const reduced = useReducedMotion();

@@ -73,7 +73,48 @@
       "maxDuration": 45
     },
     "api/admin.ts": {
-      "includeFiles": "content/chat/**"
+      "includeFiles": "content/**"
+    },
+    "api/page.ts": {
+      "includeFiles": "{.ssr/**,content/**}"
     }
-  }
+  },
+  "rewrites": [
+    {
+      "source": "/",
+      "destination": "/api/page?route=/"
+    },
+    {
+      "source": "/work",
+      "destination": "/api/page?route=/work"
+    },
+    {
+      "source": "/services",
+      "destination": "/api/page?route=/services"
+    },
+    {
+      "source": "/about",
+      "destination": "/api/page?route=/about"
+    },
+    {
+      "source": "/interest",
+      "destination": "/api/page?route=/interest"
+    },
+    {
+      "source": "/dexotic",
+      "destination": "/api/page?route=/dexotic"
+    },
+    {
+      "source": "/contact",
+      "destination": "/api/page?route=/contact"
+    },
+    {
+      "source": "/work/:slug",
+      "destination": "/api/page?route=/work/:slug"
+    },
+    {
+      "source": "/sitemap.xml",
+      "destination": "/api/page?route=/sitemap.xml"
+    }
+  ]
 }

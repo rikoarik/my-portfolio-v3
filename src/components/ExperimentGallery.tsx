@@ -1,10 +1,11 @@
+import { usePortfolio } from '../content/portfolio';
 import { ArrowLeft, ArrowRight } from '@phosphor-icons/react';
 import { useRef, useState, type KeyboardEvent, type PointerEvent } from 'react';
 import ProjectCard from './ProjectCard';
 import { useReducedMotion } from './UI';
-import { experiments } from '../content/projects';
 
 export default function ExperimentGallery() {
+  const { experiments } = usePortfolio();
   const track = useRef<HTMLUListElement>(null);
   const gesture = useRef<{ x: number; left: number; pointer: number; moved: boolean } | null>(null);
   const [index, setIndex] = useState(0);

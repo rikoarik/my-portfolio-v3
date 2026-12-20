@@ -156,7 +156,7 @@ export function AssetField({ label, value, onChange, hint, presentation = false 
       <Field label="Height">
         <TextInput type="number" min={1} value={value?.height ?? ''} onChange={event => value && onChange({ ...value, height: Number(event.target.value) || 1 })} />
       </Field>
-      <Field label="File path" className="sm:col-span-2" hint="Uploaded files live under /images/cms/. You can point at any existing image too.">
+      <Field label="File path" className="sm:col-span-2" hint={import.meta.env.PROD ? 'Gunakan tautan gambar hasil unggahan atau alamat gambar di /images/.' : 'Uploaded files live under /images/cms/. You can point at any existing image too.'}>
         <TextInput value={value?.src ?? ''} onChange={event => value && onChange({ ...value, src: event.target.value, small: undefined, medium: undefined, large: undefined })} />
       </Field>
       <Field label="Provenance" className="sm:col-span-2">

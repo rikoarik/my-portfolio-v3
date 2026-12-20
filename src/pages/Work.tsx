@@ -1,14 +1,16 @@
+import { usePortfolio } from '../content/portfolio';
 import { useLanguage } from '../content/language';
 import '../styles/inner.css';
 import { useSearchParams } from 'react-router';
 import MotionShell from '../components/MotionShell';
 import ProjectIndex from '../components/ProjectIndex';
 import { PageIntro } from '../components/UI';
-import { categoryNames, projects } from '../content/projects';
+import { categoryNames } from '../content/projects';
 
 const filters = { all: 'All work', ...categoryNames };
 
 export default function Work() {
+  const { projects } = usePortfolio();
   const { t } = useLanguage();
   const [parameters, setParameters] = useSearchParams();
   const active = parameters.get('category') ?? 'all';

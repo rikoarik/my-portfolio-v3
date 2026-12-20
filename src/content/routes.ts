@@ -1,28 +1,11 @@
-import siteData from '../../content/site.json' with { type: 'json' };
-import { profile } from './profile';
-import { findProject, projects, projectPath, type Project } from './projects';
-
-type PageMeta = {
-  path: string;
-  title: string;
-  description: string;
-};
-
-const pages: PageMeta[] = siteData.pages;
-const pagesByPath = new Map(pages.map(page => [page.path, page]));
-const shareImage = {
-  src: '/images/meta/og-cover.webp',
-  alt: profile.name + ' — ' + profile.role,
-  width: 1200,
-  height: 630,
-};
-
-export const sitePaths = [...new Set([...pages.map(page => page.path), ...projects.map(projectPath)])];
+import type { Project } from './projects';
+import type { Profile } from './profile';
+import type { portfolio } from './portfolio';
 
 /** Old URLs kept reachable; they redirect client-side and stay out of the sitemap. */
 export const legacyPaths = ['/playground'];
 
-function getStructuredData(path: string, url: string, project: Project | undefined, image: string) {
+function getStructuredData(path: string, url: string, project: Project | undefined, image: string, profile: Profile) {
   const context = 'https://schema.org';
   const aboutUrl = new URL('/about', url).href;
   const person = {
@@ -65,7 +48,14 @@ function getStructuredData(path: string, url: string, project: Project | undefin
   }
 }
 
-export function getMetadata(pathname: string, origin?: string) {
+export function getMetadata(content: ReturnType<typeof portfolio>, pathname: string, origin?: string) {
+  const { findProject, pagesByPath, profile } = content;
+  const shareImage = {
+    src: '/images/meta/og-cover.webp',
+    alt: profile.name + ' — ' + profile.role,
+    width: 1200,
+    height: 630,
+  };
   const path = pathname.replace(/\/+$/, '') || '/';
   const item = findProject(path.match(/^\/work\/([^/]+)$/)?.[1]);
   const page = pagesByPath.get(path);
@@ -89,6 +79,6 @@ export function getMetadata(pathname: string, origin?: string) {
     siteName: profile.name,
     noIndex: !indexable,
     canonical,
-    structuredData: canonical ? getStructuredData(path, canonical, item, image) : undefined,
+    structuredData: canonical ? getStructuredData(path, canonical, item, image, profile) : undefined,
   };
 }

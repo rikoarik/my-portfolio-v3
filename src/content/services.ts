@@ -1,5 +1,3 @@
-import serviceData from '../../content/services.json' with { type: 'json' };
-
 /**
  * Services are derived from work that already exists in the portfolio:
  * mobile apps, fintech/payment flows, backend and API work, business software,
@@ -19,6 +17,3 @@ export type ProcessStep = {
   title: string;
   detail: string;
 };
-
-export const services: Service[] = serviceData.services;
-export const processSteps: ProcessStep[] = serviceData.processSteps;

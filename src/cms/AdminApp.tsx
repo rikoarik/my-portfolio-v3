@@ -1,6 +1,7 @@
 import { useCallback, useMemo, useState, useEffect } from 'react';
 import { ArrowSquareOut, CheckCircle, CloudArrowUp, SignOut, WarningCircle, X } from '@phosphor-icons/react';
-import { fetchSession, loadContent, login, logout, publish, saveSection } from './api';
+import { fetchSession, loadContent, login, logout, publish, saveSection, saveContent } from './api';
+import ProductionLogin from './ProductionLogin';
 import AiPanel from './AiPanel';
 import { Button } from './fields';
 import { ProfilePanel, ProjectsPanel, ServicesPanel, SitePanel } from './panels';
@@ -9,9 +10,12 @@ import { SECTION_LABELS, type ContentSections, type SectionKey } from './types';
 type Notice = { tone: 'ok' | 'error'; text: string } | null;
 type Phase = 'loading' | 'login' | 'ready';
 
+const live = import.meta.env.PROD;
 const NAV: SectionKey[] = ['projects', 'profile', 'services', 'site', 'ai'];
 
 export default function AdminApp() {
+  const [revision, setRevision] = useState('');
+  const [busy, setBusy] = useState(false);
   const [phase, setPhase] = useState<Phase>('loading');
   const [configured, setConfigured] = useState(true);
   const [password, setPassword] = useState('');
@@ -23,13 +27,14 @@ export default function AdminApp() {
   const [publishing, setPublishing] = useState(false);
   const [publishOutput, setPublishOutput] = useState<string | null>(null);
 
-  const authenticate = useCallback(async () => {
+  const authenticate = useCallback(async (credential?: string) => {
     try {
-      const session = await fetchSession();
+      const session = live && credential !== undefined ? await login(credential) : await fetchSession();
       setConfigured(session.configured);
       if (!session.authenticated) { setPhase('login'); return; }
-      const content = await loadContent();
-      setSections(content.sections as ContentSections);
+      const content = await loadContent(session);
+      setRevision(content.revision || '');
+      setSections(content.sections);
       setDirty(new Set());
       setPhase('ready');
     } catch (error) {
@@ -43,7 +48,7 @@ export default function AdminApp() {
   useEffect(() => { void authenticate(); }, [authenticate]);
 
   useEffect(() => {
-    if (!notice) return;
+    if (!notice || (live && notice.tone === 'error')) return;
     const timer = setTimeout(() => setNotice(null), 5000);
     return () => clearTimeout(timer);
   }, [notice]);
@@ -69,9 +74,15 @@ export default function AdminApp() {
 
   async function signOut() {
     if (saving || (dirty.size && !confirm('Discard unsaved changes and sign out?'))) return;
-    await logout().catch(() => undefined);
+    try {
+      await logout();
+    } catch {
+      setNotice({ tone: 'error', text: live ? 'Belum berhasil keluar. Coba lagi sebentar.' : 'Sign out failed. Please try again.' });
+      return;
+    }
     setSections(null);
     setDirty(new Set());
+    setNotice(null);
     setPhase('login');
   }
 
@@ -112,13 +123,34 @@ export default function AdminApp() {
     return result;
   }
 
+  const dirtyContent = [...dirty].filter(key => key !== 'ai');
+
+  async function publishContent() {
+    if (!sections || saving || !dirtyContent.length) return;
+    setSaving('all');
+    setNotice(null);
+    try {
+      const changes = Object.fromEntries(dirtyContent.map(key => [key, sections[key]]));
+      const saved = await saveContent(revision, changes);
+      setRevision(saved.revision);
+      setSections({ ...saved.sections, ai: sections.ai });
+      setDirty(new Set(dirty.has('ai') ? ['ai'] : []));
+      setNotice({ tone: 'ok', text: 'Konten sudah tayang. Buka situs untuk melihat hasilnya.' });
+    } catch (error) {
+      setNotice({ tone: 'error', text: error instanceof Error ? error.message : 'Konten belum tersimpan.' });
+    } finally {
+      setSaving(null);
+    }
+  }
+
   async function save(key: SectionKey) {
+    if (live && key !== 'ai') return publishContent();
     if (!sections || saving || !dirty.has(key)) return;
     setSaving(key);
     setNotice(null);
     try {
       const result = await persist(key, sections);
-      setNotice({ tone: 'ok', text: SECTION_LABELS[key] + ' saved at ' + new Date(result.savedAt).toLocaleTimeString() + '.' });
+      setNotice({ tone: 'ok', text: live ? 'Pengaturan AI sudah tersimpan.' : SECTION_LABELS[key] + ' saved at ' + new Date(result.savedAt).toLocaleTimeString() + '.' });
     } catch (error) {
       setNotice({ tone: 'error', text: error instanceof Error ? error.message : 'Save failed.' });
     } finally {
@@ -175,13 +207,22 @@ export default function AdminApp() {
       case 'projects': return <ProjectsPanel value={sections.projects} onChange={value => update('projects', value)} onSlugChange={renameProjectSlug} />;
       case 'profile': return <ProfilePanel value={sections.profile} onChange={value => update('profile', value)} />;
       case 'services': return <ServicesPanel value={sections.services} onChange={value => update('services', value)} />;
-      case 'ai': return <AiPanel value={sections.ai} onChange={value => update('ai', value)} saving={saving === 'ai' || saving === 'all'} />;
+      case 'ai': return <AiPanel production={live} value={sections.ai} onChange={value => update('ai', value)} saving={saving === 'ai' || saving === 'all'} />;
       case 'site': return <SitePanel value={sections.site} onChange={value => update('site', value)} />;
     }
   }, [active, sections, update, renameProjectSlug, saving]);
 
   if (phase === 'loading') {
     return <div className="grid min-h-dvh place-items-center bg-[#f4f3eb] text-[#555b4d]"><p className="animate-pulse text-sm uppercase tracking-[.2em]">Loading content…</p></div>;
+  }
+
+  if (phase === 'login' && live) {
+    return <ProductionLogin busy={busy} error={notice?.text} onLogin={async credential => {
+      setBusy(true);
+      setNotice(null);
+      await authenticate(credential);
+      setBusy(false);
+    }} />;
   }
 
   if (phase === 'login') {
@@ -226,13 +267,17 @@ export default function AdminApp() {
       <div className="mx-auto flex max-w-[1440px] flex-wrap items-center justify-between gap-3 px-4 py-3 md:px-8">
         <div className="flex items-baseline gap-3">
           <a href="/" className="text-xl font-extrabold tracking-[-.085em]">arik<span className="text-[#3d533d]">.</span></a>
-          <span className="text-[.62rem] font-semibold uppercase tracking-[.22em] text-[#555b4d]">Content manager</span>
+          <span className="text-[.62rem] font-semibold uppercase tracking-[.22em] text-[#555b4d]">{live ? 'Produksi' : 'Content manager'}</span>
         </div>
         <div className="flex flex-wrap items-center gap-1.5">
+          {live ? <Button type="button" variant="primary" disabled={!!saving || (active === 'ai' ? !dirty.has('ai') : !dirtyContent.length)} onClick={() => void save(active)}>
+            <CloudArrowUp size={16} /> {saving ? 'Menyimpan…' : active === 'ai' ? 'Simpan AI' : 'Simpan konten' + (dirtyContent.length > 1 ? ' (' + dirtyContent.length + ')' : '')}
+          </Button> : <>
           <span className={'hidden lg:inline mr-1 text-xs ' + (dirty.size ? 'text-[#8a6a3f]' : 'text-[#6b7063]')}>{dirty.size ? dirty.size + ' unsaved section' + (dirty.size > 1 ? 's' : '') : 'All changes saved'}</span>
           <Button type="button" onClick={() => void saveAll()} disabled={!dirty.size || saving !== null}><CloudArrowUp size={15} /> {saving === 'all' ? 'Saving…' : 'Save all'}</Button>
           <Button type="button" variant="primary" onClick={() => void save(active)} disabled={!dirty.has(active) || saving !== null}>{saving === active ? 'Saving…' : 'Save ' + (active === 'site' ? 'page metadata' : active === 'ai' ? 'AI Chat' : SECTION_LABELS[active].toLowerCase())}</Button>
-          <a href="/" target="_blank" rel="noreferrer" className="hidden lg:inline-flex items-center gap-1.5 rounded-[2px] px-3 py-2 text-sm text-[#555b4d] transition hover:bg-[#e8eadc]"><ArrowSquareOut size={15} /> View site</a>
+          </>}
+          <a href="/" target="_blank" rel="noreferrer" className="hidden lg:inline-flex items-center gap-1.5 rounded-[2px] px-3 py-2 text-sm text-[#555b4d] transition hover:bg-[#e8eadc]"><ArrowSquareOut size={15} /> {live ? 'Lihat situs' : 'View site'}</a>
           <Button type="button" variant="quiet" onClick={() => void signOut()} aria-label="Sign out"><SignOut size={15} /></Button>
         </div>
       </div>
@@ -246,7 +291,9 @@ export default function AdminApp() {
             {dirty.has(key) && <span aria-label="Unsaved" className="size-1.5 rounded-full bg-[#b07a3c]" />}
           </button>)}
         </nav>
-        <details className="mt-3 text-xs leading-relaxed text-[#555b4d]">
+        {live ? <p className="mt-3 px-1 text-xs leading-relaxed text-[#555b4d] md:px-3">
+          {active === 'ai' ? 'Pengaturan AI disimpan terpisah.' : 'Begitu disimpan, semua bagian konten yang kamu edit langsung tayang.'}
+        </p> : <details className="mt-3 text-xs leading-relaxed text-[#555b4d]">
           <summary className="cursor-pointer px-3 py-2">Build &amp; file details</summary>
           <div className="space-y-2 px-3 py-2">
             <p>Content in <code>{active === 'ai' ? 'content/chat/*.md' : 'content/*.json'}</code></p>
@@ -254,7 +301,7 @@ export default function AdminApp() {
             <Button type="button" className="w-full" onClick={() => void runPublish()} disabled={publishing || !!saving}>{publishing ? 'Building…' : 'Build site'}</Button>
             <p>Builds the saved files locally. The live site stays unchanged.</p>
           </div>
-        </details>
+        </details>}
       </aside>
 
       <main className="min-w-0"><fieldset className="min-w-0" disabled={!!saving}>{activePanel}</fieldset></main>
@@ -274,6 +321,7 @@ export default function AdminApp() {
     {notice && <div role="status" className={'fixed bottom-4 left-1/2 z-50 flex -translate-x-1/2 items-center gap-2 border px-4 py-2.5 text-sm shadow-lg ' + (notice.tone === 'ok' ? 'border-[#9fb08f] bg-[#eef3e2] text-[#35502f]' : 'border-[#c9a6a0] bg-[#f6e9e5] text-[#8c4a3f]')}>
       {notice.tone === 'ok' ? <CheckCircle size={16} /> : <WarningCircle size={16} />}
       {notice.text}
+      {live && notice.tone === 'error' && <button type="button" aria-label="Tutup pesan" onClick={() => setNotice(null)}><X size={16} /></button>}
     </div>}
   </div>;
 }

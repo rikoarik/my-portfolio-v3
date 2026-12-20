@@ -1,14 +1,15 @@
+import { usePortfolio } from '../content/portfolio';
 import { ArrowUp, ArrowUpRight, ChatCircleDots, Trash, X } from '@phosphor-icons/react';
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router';
 import { useLanguage } from '../content/language';
-import { sitePaths } from '../content/routes';
 import ArikSprout from './ArikSprout';
 import '../styles/chat.css';
 
 type Turn = { role: 'user' | 'assistant'; content: string; source?: 'ai' | 'faq' };
 
 function Answer({ text, close }: { text: string; close: () => void }) {
+  const { sitePaths } = usePortfolio();
   return text.split(/(\/(?:work\/[a-z0-9-]+|[a-z-]+))\b/g).map((part, index) =>
     sitePaths.includes(part)
       ? <Link key={index} to={part} onClick={close}>{part}<ArrowUpRight size={13} aria-hidden /></Link>

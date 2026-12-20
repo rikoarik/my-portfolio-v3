@@ -66,10 +66,5 @@ export const projects = projectData.projects as Project[];
 
 export const memberDevice = image('projects/member-app-ecosystem/device', 'Cropped detail of an illustrative member-fintech app', 240, 384);
 
-const featuredCandidates = projects.filter(project => project.category !== 'products');
-export const featured = (featuredCandidates.length >= 4 ? featuredCandidates : projects).slice(0, 4);
-export const experiments = projects.filter(project => project.category === 'experiments');
 export const products = projects.filter(project => project.category === 'products');
-export const currentProducts = products.slice(0, 4);
-export const findProject = (slug?: string) => projects.find(project => project.slug === slug);
 export const projectPath = (project: Project) => '/work/' + project.slug;

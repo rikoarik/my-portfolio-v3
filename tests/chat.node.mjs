@@ -61,14 +61,16 @@ test('chat completions uses the server prompt, forwards bounded history and repo
   assert.deepEqual(await failure.json(), { error: 'ai_unavailable' });
 });
 
-test('production never substitutes a local FAQ for missing settings or exhausted tokens', async t => {
+test('no FAQ fallback for missing production settings, blocked destinations or exhausted tokens', async t => {
   const unavailable = await serve(t, createChatHandler({ VERCEL: '1' }));
   assert.equal((await send(unavailable, [user('Siapa Arik?')])).status, 503);
   const provider = await serve(t, (_, res) => res.end(JSON.stringify({
     choices: [{ finish_reason: 'length', message: { content: '', reasoning_content: 'internal' } }],
   })));
   const chat = await serve(t, createChatHandler({ VERCEL: '1', OPENAI_BASE_URL: provider, OPENAI_API_KEY: 'test', OPENAI_MODEL: 'test' }));
-  const response = await send(chat, [user('Siapa Arik?')]);
+  assert.equal((await send(chat, [user('Siapa Arik?')])).status, 502);
+  const local = await serve(t, createChatHandler({ OPENAI_BASE_URL: provider, OPENAI_API_KEY: 'test', OPENAI_MODEL: 'test' }));
+  const response = await send(local, [user('Siapa Arik?')]);
   assert.equal(response.status, 502);
   assert.deepEqual(await response.json(), { error: 'ai_unavailable' });
 });
@@ -128,12 +130,40 @@ test('production admin authenticates writes, protects the key and updates chat a
     },
   };
   const open = () => productionAi(env, store);
-  const url = await serve(t, createAdminHandler(env, open));
+  const { productionContent } = await import('../server/production-content.ts');
+  let snapshot;
+  const content = () => productionContent(env, {
+    load: async () => snapshot,
+    async write(text, etag) {
+      assert.equal(snapshot?.etag, etag);
+      snapshot = { text, etag: randomBytes(8).toString('hex') };
+      return snapshot.etag;
+    },
+  });
+  const { adminSessions } = await import('../server/admin-sessions.ts');
+  let sessionRecord;
+  const sessionStore = {
+    load: async () => sessionRecord,
+    async write(text, etag) {
+      assert.equal(sessionRecord?.etag, etag);
+      sessionRecord = { text, etag: randomBytes(8).toString('hex') };
+      return sessionRecord.etag;
+    },
+  };
+  const sessions = adminSessions(env, sessionStore);
+  const url = await serve(t, createAdminHandler(env, open, content, sessions));
   let cookie = '';
   const admin = (method, body, origin = url.replace('http:', 'https:')) => fetch(url + '/api/admin', {
     method, headers: { 'content-type': 'application/json', 'x-cms-request': '1', origin, cookie },
     body: JSON.stringify(body),
   });
+  const cms = (method, body, scope = 'content') => fetch(url + '/api/admin?scope=' + scope, {
+    method, headers: { 'content-type': 'application/json', 'x-cms-request': '1', origin: url.replace('http:', 'https:'), cookie },
+    body: JSON.stringify(body),
+  });
+  assert.equal((await cms('GET')).status, 401);
+  assert.equal((await cms('PUT', {})).status, 401);
+  assert.equal((await cms('POST', {}, 'upload')).status, 401);
   assert.deepEqual(await (await admin('GET')).json(), { authenticated: false });
   assert.equal((await admin('PUT', {})).status, 401);
   assert.equal((await admin('POST', { password }, 'https://other.example')).status, 403);
@@ -151,6 +181,25 @@ test('production admin authenticates writes, protects the key and updates chat a
     rules: 'Custom server instructions', knowledge: '### profile\n- id — Changed response' });
   const updated = (await result.json()).settings;
   assert(updated.hasKey);
+  const { sections, revision } = await (await cms('GET')).json();
+  assert.deepEqual(Object.keys(sections).sort(), ['profile', 'projects', 'services', 'site']);
+  const changes = structuredClone(sections);
+  changes.projects.projects[0].slug = 'updated-project';
+  changes.services.services[0].proof[0].slug = 'updated-project';
+  changes.site.pages[0].title = 'Updated title';
+  changes.profile.profile.name = 'Updated profile';
+  assert.equal((await cms('POST', { full: 'data:image/webp;base64,ZmFrZQ==' }, 'upload')).status, 422);
+  assert.equal((await cms('PUT', { revision, changes: { ai: updated } })).status, 422);
+  const invalid = structuredClone(changes);
+  invalid.profile.profile.github = 'javascript:alert(1)';
+  assert.equal((await cms('PUT', { revision, changes: invalid })).status, 422);
+  assert.equal((await cms('PUT', { revision, changes })).status, 200);
+  assert.deepEqual(await content().published(), changes);
+  assert.equal((await cms('PUT', { revision, changes: sections })).status, 409);
+  const refreshed = await (await cms('GET')).json();
+  assert.equal((await cms('PUT', { revision: refreshed.revision, changes: sections })).status, 200);
+  assert.deepEqual(await content().published(), {});
+  assert.deepEqual((await (await admin('GET')).json()).settings, updated);
   assert(!JSON.stringify(updated).includes('secret-key'));
   assert(!record.text.includes('secret-key'));
   assert(!record.text.includes('Changed response'));
@@ -163,8 +212,19 @@ test('production admin authenticates writes, protects the key and updates chat a
   const chat = await serve(t, createChatHandler({}, open().runtime));
   const faq = await (await send(chat, [user('Siapa Arik?')])).json();
   assert.deepEqual(faq, { answer: 'Changed response', source: 'faq' });
+  const token = cookie.split('=')[1];
+  const otherInstance = adminSessions(env, sessionStore);
+  assert.equal(await otherInstance.has(token), true);
+  assert(!sessionRecord.text.includes(token));
   const logout = await admin('DELETE');
   assert.match(logout.headers.get('set-cookie'), /Max-Age=0/);
+  assert.equal(await otherInstance.has(token), false);
+  assert.deepEqual(await (await admin('GET')).json(), { authenticated: false });
+  assert.equal((await cms('GET')).status, 401);
+  assert.equal((await cms('PUT', {})).status, 401);
+  assert.equal((await cms('POST', {}, 'upload')).status, 401);
+  const again = await admin('POST', { password });
+  cookie = again.headers.get('set-cookie').split(';')[0];
   record.text = 'invalid';
   assert.equal((await admin('GET')).status, 503);
   assert.equal((await send(chat, [user('Siapa Arik?')])).status, 503);
@@ -175,4 +235,53 @@ test('compressed Blob downloads retain the quoted conditional-write version', as
   assert.equal(entityTag('W/"1234"'), '"1234"');
   assert.equal(entityTag('"1234"'), '"1234"');
   assert.throws(() => entityTag(''));
+});
+
+test('production provider transport only selects public destinations', async () => {
+  const { publicAddress } = await import('../server/ai-transport.ts');
+  for (const ip of ['127.0.0.1', '10.0.0.1', '169.254.1.1', '::1', 'fc00::1', '::ffff:127.0.0.1', 'invalid']) {
+    assert.equal(publicAddress(ip), false);
+  }
+  assert.equal(publicAddress('1.1.1.1'), true);
+  assert.equal(publicAddress('2606:4700:4700::1111'), true);
+});
+
+test('CMS fully decodes images and limits variants before upload', async () => {
+  const { webp } = await import('../server/cms-images.ts');
+  const { readFile } = await import('node:fs/promises');
+  const bytes = await readFile('public/images/meta/og-cover.webp');
+  const data = buffer => 'data:image/webp;base64,' + buffer.toString('base64');
+  const image = await webp(data(bytes), 1600);
+  assert.equal(image.toString('ascii', 8, 12), 'WEBP');
+  await assert.rejects(webp(data(bytes), 480));
+  const truncated = bytes.subarray(0, 32);
+  truncated.writeUInt32LE(truncated.length - 8, 4);
+  await assert.rejects(webp(data(truncated), 1600));
+});
+
+test('published content remains inert JSON and round-trips literal text in the template', async () => {
+  const { htmlPage } = await import('../server/template.ts');
+  const template = '<html><head></head><body><!--app-html--></body></html>';
+  const description = 'Use </script> and <em> literally. $&';
+  const content = { site: { pages: [{ path: '/', title: 'About', description }] } };
+  const html = htmlPage({ template, manifest: {} }, '/', '<main></main>', content);
+  const embedded = html.match(/id="cms-content">(.+?)<\/script>/)[1];
+  assert(!embedded.includes('<'));
+  assert.deepEqual(JSON.parse(embedded), content);
+});
+
+test('admin sessions expire and logout preserves other signed-in devices', async () => {
+  const { adminSessions } = await import('../server/admin-sessions.ts');
+  let record;
+  const sessions = adminSessions({}, {
+    load: async () => record,
+    async write(text) { record = { text, etag: 'tag' }; return record.etag; },
+  });
+  await sessions.issue('expired', Date.now() - 1);
+  assert.equal(await sessions.has('expired'), false);
+  await sessions.issue('first', Date.now() + 60_000);
+  await sessions.issue('second', Date.now() + 60_000);
+  await sessions.revoke('first');
+  assert.equal(await sessions.has('first'), false);
+  assert.equal(await sessions.has('second'), true);
 });

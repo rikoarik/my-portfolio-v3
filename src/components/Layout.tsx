@@ -1,9 +1,10 @@
+import type { Profile } from '../content/profile';
+import { usePortfolio } from '../content/portfolio';
 import { useLanguage } from '../content/language';
 import PortfolioChat, { LanguageToggle } from './PortfolioChat';
 import { ArrowRight, ArrowUpRight } from '@phosphor-icons/react';
 import { lazy, Suspense, useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore, type MouseEvent } from 'react';
 import { Link, NavLink, Outlet, useLocation, useNavigationType } from 'react-router';
-import { profile } from '../content/profile';
 import { IrisTransitionProvider, useIrisNavigate } from './IrisTransition';
 import ArikSprout from './ArikSprout';
 import FooterReveal, { useFooterRevealState } from './FooterReveal';
@@ -63,13 +64,14 @@ const mobileMenuItems = [
   { label: 'Get in touch', ariaLabel: 'Get in touch', link: '/contact' },
 ];
 
-const mobileSocialItems = [
+const mobileSocialItems = (profile: Profile) => [
   { label: 'GitHub', link: profile.github },
   { label: 'LinkedIn', link: profile.linkedin },
   { label: 'Instagram', link: profile.instagram },
 ];
 
 function Header() {
+  const { profile } = usePortfolio();
   const { t } = useLanguage();
   const contactLabel = t('Get in touch');
   const handoff = useSiteLinkHandoff();
@@ -96,7 +98,7 @@ function Header() {
           isFixed
           className="site-mobile-menu"
           items={mobileMenuItems.map(item => ({ ...item, label: t(item.label), ariaLabel: t(item.ariaLabel) }))}
-          socialItems={mobileSocialItems}
+          socialItems={mobileSocialItems(profile)}
           displaySocials
           displayItemNumbering
           colors={['#dce9a3', '#ced0c2', '#3d533d']}
@@ -113,7 +115,7 @@ function Header() {
   </header>;
 }
 
-const footerColumns = [
+const footerColumns = (profile: Profile) => [
   {
     title: 'Explore',
     links: [
@@ -150,6 +152,7 @@ const footerCritters: Critter[] = [
 ];
 
 function StaticFooter() {
+  const { profile } = usePortfolio();
   const { t } = useLanguage();
   return <footer className="site-footer portfolio-footer" aria-label={t("Footer")}>
     <div className="shell footer-inner">
@@ -157,7 +160,7 @@ function StaticFooter() {
         <a className="footer-static-contact" href={'mailto:' + profile.email}>{t("Let’s talk")} <ArrowUpRight size={24} aria-hidden="true" /></a>
         <p>{t(profile.role)}</p>
       </div>
-      {footerColumns.map(column => <nav key={column.title} aria-label={t(column.title)} className="footer-links">
+      {footerColumns(profile).map(column => <nav key={column.title} aria-label={t(column.title)} className="footer-links">
         <p>{t(column.title)}</p>
         {column.links.map(({ label, href }) => href.startsWith('/') ? <Link key={href} to={href}>{t(label)}</Link> : <a key={href} href={href}>{t(label)}</a>)}
       </nav>)}
@@ -167,6 +170,7 @@ function StaticFooter() {
 }
 
 function Footer() {
+  const { profile } = usePortfolio();
   const { t } = useLanguage();
   const handoff = useSiteLinkHandoff();
   const reveal = useFooterRevealState();
@@ -196,7 +200,7 @@ function Footer() {
               wordmark="arik."
               name={profile.name}
               tagline={t(profile.role)}
-              columns={footerColumns.map(column => ({ title: t(column.title), links: column.links.map(link => ({ ...link, label: t(link.label) })) }))}
+              columns={footerColumns(profile).map(column => ({ title: t(column.title), links: column.links.map(link => ({ ...link, label: t(link.label) })) }))}
               legal={[]}
               copyright={'© ' + new Date().getFullYear() + ' ' + profile.name}
               critters={footerCritters}

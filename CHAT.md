@@ -4,9 +4,9 @@ Tombol **Tanya AI** di kanan bawah membuka percakapan dalam bahasa situs. Piliha
 
 ## Mengatur chat produksi
 
-1. Buka [admin produksi](https://arkdev.my.id/admin) dan masukkan kata sandi produksi. Sesi berlaku selama empat jam.
+1. Buka [admin produksi](https://arkdev.my.id/admin) dan masukkan kata sandi produksi. Pilih **AI Chat**. Sesi berlaku selama empat jam.
 2. Isi **Base URL** HTTPS sampai versi API, **Model**, dan **API key**. Kolom kunci kosong mempertahankan kunci lama. Untuk berpindah penyedia, masukkan kunci baru atau pilih hapus kunci.
-3. Buka **Rules** atau **Knowledge** dan pilih bagian yang ingin diedit. Gunakan **Markdown lengkap** untuk menambah atau mengganti judul bagian. Pilih **Simpan**. Pengaturan berlaku untuk pertanyaan berikutnya tanpa deploy ulang. Jika ada konflik versi, salin dulu perubahan, muat ulang dan terapkan kembali.
+3. Buka **Rules** atau **Knowledge** dan pilih bagian yang ingin diedit. Gunakan **Markdown lengkap** untuk menambah atau mengganti judul bagian. Pilih **Simpan AI**. Pengaturan berlaku untuk pertanyaan berikutnya tanpa deploy ulang. Jika ada konflik versi, salin dulu perubahan, muat ulang dan terapkan kembali.
 4. Keluar dari admin. Coba chat di halaman publik. Label **AI** menandakan jawaban dari penyedia. Jika AI tidak tersedia, pertanyaan tetap di kolom pesan untuk dikirim ulang.
 
 Koneksi dan kedua teks Markdown disimpan sebagai satu berkas terenkripsi AES-256-GCM di Vercel Blob privat. Sebelum penyimpanan pertama, server menggunakan environment dan Markdown bawaan. Sesudahnya admin produksi menjadi sumber data untuk kelima pengaturan, termasuk kunci yang sengaja dihapus. Berkas dalam Git tetap menjadi acuan awal. Pengaturan lokal dan produksi berdiri sendiri.
@@ -53,7 +53,7 @@ Jalankan ulang `npm run dev` setelah mengubah konfigurasi. Untuk pratinjau produ
 
 - [Aturan](content/chat/rules.md) mengatur bahasa, nada, batas topik, dan cara menjawab ketika fakta belum tersedia. Asisten menyebut Arik sebagai orang ketiga, membedakan kontribusi dari fitur produk, dan tidak menjanjikan harga atau ketersediaan.
 - [Pengetahuan](content/chat/knowledge.md) memuat klarifikasi peran dan FAQ. Untuk memperbarui jawaban lokal, pertahankan judul `###` beserta nama topik dan format satu baris `- id — ...` serta `- en — ...`. Kunci topik proyek memakai slug dari portofolio. Pencocokan pertanyaan umum ada di `topics` pada [handler](api/chat.ts).
-- Profil, pendidikan, pengalaman, proyek, serta layanan diambil dari [profile.json](content/profile.json), [projects.json](content/projects.json), dan [services.json](content/services.json). Isi hanya dengan informasi publik. Fakta ini dan kedua berkas Markdown ikut dikirim ke penyedia saat AI aktif.
+- Di produksi, chat membaca profil, pendidikan, pengalaman, proyek, dan layanan yang sudah disimpan lewat [CMS](CMS.md). Data awalnya berasal dari [profile.json](content/profile.json), [projects.json](content/projects.json), dan [services.json](content/services.json). Isi hanya dengan informasi publik. Fakta ini dan kedua berkas Markdown ikut dikirim ke penyedia saat AI aktif.
 - [Kamus Indonesia](content/id.json) memakai teks Inggris sebagai kunci. Saat mengubah teks Inggris, sesuaikan kuncinya juga. Jika belum ada terjemahan, situs menampilkan teks Inggris.
 - Saran awal chat diatur di [PortfolioChat.tsx](src/components/PortfolioChat.tsx). Saran dipisahkan dari sumber fakta agar pertanyaan tertentu bisa dihapus tanpa menghilangkan riwayat proyek.
 

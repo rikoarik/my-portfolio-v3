@@ -1,4 +1,4 @@
-import { portfolio, PortfolioContext } from './content/portfolio';
+import { defaultsForSite, portfolio, PortfolioContext } from './content/portfolio';
 import { lazy, useLayoutEffect } from 'react';
 import { createRoot } from 'react-dom/client';
 import { BrowserRouter } from 'react-router';
@@ -38,9 +38,9 @@ function preloadInitialRoute(pathname: string): Promise<unknown> | undefined {
 const root = document.getElementById('root');
 if (!root) throw new Error('Missing application root');
 
-const content = portfolio(JSON.parse(document.getElementById('cms-content')?.textContent || '{}'));
+declare const __DEPLOYMENT_HOSTS__: string[];
 
-function ClientApp({ origin }: { origin?: string }) {
+function ClientApp({ origin, content }: { origin?: string; content: ReturnType<typeof portfolio> }) {
   useLayoutEffect(() => {
     document.getElementById('site-loader')?.dispatchEvent(new Event('portfolio:ready'));
   }, []);
@@ -49,14 +49,24 @@ function ClientApp({ origin }: { origin?: string }) {
 }
 
 function mount() {
+  const content = portfolio(JSON.parse(document.getElementById('cms-content')?.textContent || '{}'));
   // Pre-rendered pages provide correct content and metadata on direct entry.
   document.head.querySelectorAll('[data-prerender], title').forEach(node => node.remove());
-  createRoot(root!).render(<ClientApp origin={root!.dataset.siteOrigin} />);
+  createRoot(root!).render(<ClientApp origin={root!.dataset.siteOrigin} content={content} />);
 }
 
-const preload = preloadInitialRoute(window.location.pathname);
-if (preload) {
-  void preload.then(mount, mount);
+// Deter unmodified mirrors before loading interactive pages, especially the CMS.
+// Authentication and authorization remain server-side.
+const official = new URL(defaultsForSite.profile.portfolio);
+const allowedHosts = [official.hostname, 'www.' + official.hostname, ...__DEPLOYMENT_HOSTS__,
+  'localhost', '127.0.0.1', '[::1]'];
+if (import.meta.env.PROD && !allowedHosts.includes(location.hostname)) {
+  const link = document.createElement('a');
+  link.href = official.href;
+  link.textContent = defaultsForSite.profile.name + ' — ' + official.hostname;
+  document.body.replaceChildren(link);
 } else {
-  mount();
+  const preload = preloadInitialRoute(window.location.pathname);
+  if (preload) void preload.then(mount, mount);
+  else mount();
 }

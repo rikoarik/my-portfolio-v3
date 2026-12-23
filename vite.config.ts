@@ -16,12 +16,19 @@ export default defineConfig(({ mode }) => {
   const ai = aiSettings(root, env);
   const chat = createChatHandler({}, ai.runtime);
   return {
+    define: {
+      __DEPLOYMENT_HOSTS__: JSON.stringify([
+        process.env.VERCEL_URL, process.env.VERCEL_BRANCH_URL, process.env.VERCEL_PROJECT_PRODUCTION_URL,
+      ].filter(Boolean)),
+    },
     server: { fs: { deny: ['.env', '.env.*', '*.{crt,pem}', '**/.git/**', '**/content/chat/**'] } },
     resolve: {
       alias: { '@': resolve(root, 'src') },
     },
     build: {
       manifest: true,
+      sourcemap: false,
+      minify: true,
     },
     plugins: [
       react(),

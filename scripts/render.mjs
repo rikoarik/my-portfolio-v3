@@ -1,6 +1,7 @@
 import { htmlPage, sitemapXml } from '../server/template.ts';
 import { mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { compile, build } from './vite-build.mjs';
+import { checkPublicFiles, robotsTxt } from './site-protection.mjs';
 
 function canonicalOrigin(portfolioUrl) {
   const isPreview = process.env.VERCEL_ENV === 'preview' || process.env.VERCEL_ENV === 'development';
@@ -35,10 +36,8 @@ try {
   }
 
   if (origin && !dynamic) await writeFile('dist/sitemap.xml', sitemapXml(sitePaths, origin));
-  const robots = origin
-    ? ['User-agent: *', 'Allow: /', '', 'User-agent: GPTBot', 'Disallow: /', '', 'Sitemap: ' + new URL('/sitemap.xml', origin).href, ''].join('\n')
-    : 'User-agent: *\nDisallow: /\n';
-  await writeFile('dist/robots.txt', robots);
+  await writeFile('dist/robots.txt', robotsTxt(origin));
+  await checkPublicFiles('dist');
   console.log(dynamic ? 'Built CMS page renderer.' : 'Pre-rendered ' + sitePaths.length + ' routes and a custom 404.');
 } finally {
   if (!dynamic) await rm('.ssr', { recursive: true, force: true });

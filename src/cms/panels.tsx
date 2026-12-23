@@ -374,7 +374,7 @@ export function SitePanel({ value, onChange }: { value: ContentSections['site'];
       {value.pages.map((page, index) => selected === index && <div key={page.path} className="space-y-4">
         <div className="rounded-lg border border-[#ced0c2] bg-white p-4">
           <p className="mb-2 text-xs text-[#555b4d]">Search preview</p>
-          <p className="text-sm">arkdev.my.id{page.path}</p>
+          <p className="text-sm">arklabs.my.id{page.path}</p>
           <p className="text-lg text-[#23458e]">{page.title}</p>
           <p className="text-sm text-[#555b4d]">{page.description}</p>
         </div>

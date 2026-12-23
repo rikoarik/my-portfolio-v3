@@ -2,7 +2,7 @@
 
 ## Edit the live site
 
-Sign in to [production admin](https://arkdev.my.id/admin) with the production password. Open **Projects**, **Profile**, **Services** or **Pages & SEO**. Dots mark sections with unsaved changes. **Simpan konten** publishes all changed content sections together, including links affected by a project slug change. The project status field is a public label. Even a project labeled Draft will appear once you save.
+Sign in to [production admin](https://arklabs.my.id/admin) with the production password. Open **Projects**, **Profile**, **Services** or **Pages & SEO**. Dots mark sections with unsaved changes. **Simpan konten** publishes all changed content sections together, including links affected by a project slug change. The project status field is a public label. Even a project labeled Draft will appear once you save.
 
 Use **Lihat situs** or reload a public page to check the result. The public HTML, project routes, sitemap and chat context read the published content without a rebuild. If another session saved first, copy your edits before reloading. **AI Chat** has a separate **Simpan AI** button. See [AI configuration](CHAT.md) for access and recovery.
 

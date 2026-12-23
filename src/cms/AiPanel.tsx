@@ -14,7 +14,7 @@ export default function AiPanel({ value, onChange, saving, production }: Props) 
   return <fieldset disabled={saving} className="min-w-0 space-y-5">
     <div>
       <h1 className="text-2xl font-semibold tracking-[-.04em]">AI Chat</h1>
-      <p className="mt-1 text-sm text-[#555b4d]">{production ? 'Begitu kamu klik Simpan, chat langsung pakai pengaturan baru.' : 'Ini khusus chat lokal. Untuk mengubah chat di website, buka arkdev.my.id/admin.'}</p>
+      <p className="mt-1 text-sm text-[#555b4d]">{production ? 'Begitu kamu klik Simpan, chat langsung pakai pengaturan baru.' : 'Ini khusus chat lokal. Untuk mengubah chat di website, buka arklabs.my.id/admin.'}</p>
     </div>
     <details className="border border-[#ced0c2] bg-white/45" open={showConnection}>
       <summary className="cursor-pointer px-4 py-3 text-sm font-medium">

@@ -4,7 +4,7 @@ Tombol **Tanya AI** di kanan bawah membuka percakapan dalam bahasa situs. Piliha
 
 ## Mengatur chat produksi
 
-1. Buka [admin produksi](https://arkdev.my.id/admin) dan masukkan kata sandi produksi. Pilih **AI Chat**. Sesi berlaku selama empat jam.
+1. Buka [admin produksi](https://arklabs.my.id/admin) dan masukkan kata sandi produksi. Pilih **AI Chat**. Sesi berlaku selama empat jam.
 2. Isi **Base URL** HTTPS sampai versi API, **Model**, dan **API key**. Kolom kunci kosong mempertahankan kunci lama. Untuk berpindah penyedia, masukkan kunci baru atau pilih hapus kunci.
 3. Buka **Rules** atau **Knowledge** dan pilih bagian yang ingin diedit. Gunakan **Markdown lengkap** untuk menambah atau mengganti judul bagian. Pilih **Simpan AI**. Pengaturan berlaku untuk pertanyaan berikutnya tanpa deploy ulang. Jika ada konflik versi, salin dulu perubahan, muat ulang dan terapkan kembali.
 4. Keluar dari admin. Coba chat di halaman publik. Label **AI** menandakan jawaban dari penyedia. Jika AI tidak tersedia, pertanyaan tetap di kolom pesan untuk dikirim ulang.
